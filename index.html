@@ -47,7 +47,7 @@
       line-height: 1.55;
     }
 
-    /* Barra Amministratore Attiva */
+    /* Barra Amministratore Attiva in Alto */
     .admin-ribbon {
       display: none;
       background: linear-gradient(90deg, #0f172a, #0369a1);
@@ -56,7 +56,7 @@
       border-bottom: 2px solid #38bdf8;
       position: sticky;
       top: 0;
-      z-index: 150;
+      z-index: 160;
     }
 
     .admin-ribbon.visible {
@@ -71,13 +71,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .admin-ribbon-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
     .adm-btn {
@@ -101,8 +102,33 @@
 
     .adm-btn-green { background: #10b981; color: #052e16; }
     .adm-btn-blue { background: #38bdf8; color: #082f49; }
+    .adm-btn-amber { background: #fbbf24; color: #451a03; }
     .adm-btn-dark { background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.25); }
     .adm-btn-red { background: #ef4444; color: #ffffff; }
+
+    /* Notifica Toast Pubblicazione Live */
+    .sync-toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #38bdf8;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      z-index: 400;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: 380px;
+    }
+
+    .sync-toast.show {
+      display: flex;
+    }
 
     /* Top Bar */
     .top-bar {
@@ -135,11 +161,11 @@
     .nav-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 13px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
     }
 
     .logo {
@@ -189,19 +215,47 @@
       color: #ffffff;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .nav-cta {
       background: var(--primary);
       color: #ffffff;
       text-decoration: none;
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 8px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       transition: background 0.2s;
     }
 
     .nav-cta:hover {
       background: var(--primary-dark);
+    }
+
+    .nav-admin-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s;
+    }
+
+    .nav-admin-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+      color: #ffffff;
     }
 
     /* Hero Section */
@@ -1142,29 +1196,22 @@
       color: var(--text-secondary);
     }
 
+    .gh-step-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.85rem;
+      color: #0c4a6e;
+      line-height: 1.5;
+    }
+
     footer {
       background: #060a14;
       color: #94a3b8;
       text-align: center;
       padding: 28px 20px;
       font-size: 0.82rem;
-    }
-
-    .admin-trigger {
-      background: none;
-      border: 1px solid #334155;
-      color: #94a3b8;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      margin-top: 12px;
-      font-family: inherit;
-    }
-
-    .admin-trigger:hover {
-      color: #ffffff;
-      border-color: #38bdf8;
     }
 
     @media (max-width: 820px) {
@@ -1187,7 +1234,7 @@
         grid-template-columns: 1fr;
       }
       body.is-admin header {
-        top: 82px;
+        top: 86px;
       }
     }
   </style>
@@ -1197,14 +1244,19 @@
   <!-- Barra Pannello Admin (Visibile dopo il login con zekys) -->
   <div class="admin-ribbon" id="admin-ribbon">
     <div class="admin-ribbon-inner">
-      <div>🛠️ <strong>Pannello Admin Attivo</strong> — Utente: <strong>zekys</strong></div>
+      <div>🛠️ <strong>Pannello Admin (zekys)</strong> • <span id="gh-status-pill">⚪ GitHub non collegato</span></div>
       <div class="admin-ribbon-actions">
         <button class="adm-btn adm-btn-green" onclick="openEditorModal(null)">+ Nuovo Annuncio</button>
-        <button class="adm-btn adm-btn-blue" onclick="exportUpdatedHtml()">📥 Scarica index.html Aggiornato</button>
-        <button class="adm-btn adm-btn-dark" onclick="resetToDefaultProducts()">Ripristina Base</button>
+        <button class="adm-btn adm-btn-blue" onclick="pushCatalogToGitHub(true)">🚀 Pubblica Online Ora</button>
+        <button class="adm-btn adm-btn-amber" onclick="openGithubSettingsModal()">⚙️ Collega GitHub</button>
         <button class="adm-btn adm-btn-red" onclick="logoutAdmin()">Esci</button>
       </div>
     </div>
+  </div>
+
+  <!-- Toast Stato Pubblicazione -->
+  <div class="sync-toast" id="sync-toast">
+    <span id="sync-toast-text">Pubblicazione in corso...</span>
   </div>
 
   <div class="top-bar">
@@ -1223,7 +1275,10 @@
         <li><a href="#metodo">Standard Qualità</a></li>
         <li><a href="#contatti">Canali &amp; Contatti</a></li>
       </ul>
-      <a href="https://linktr.ee/stranostore" target="_blank" rel="noopener" class="nav-cta">Linktree &amp; Shop ↗</a>
+      <div class="nav-right">
+        <a href="https://linktr.ee/stranostore" target="_blank" rel="noopener" class="nav-cta">Linktree &amp; Shop ↗</a>
+        <button class="nav-admin-btn" id="top-admin-btn" onclick="openLoginModal()">🔒 Admin</button>
+      </div>
     </div>
   </header>
 
@@ -1473,7 +1528,6 @@
   <footer>
     <p><strong>StranoStore Tech</strong> • Attivo dal 2016 • 35 Recensioni Verificate (Subito 5,0★ &amp; Vinted 4,8★)</p>
     <p style="margin-top: 4px;">Contatto diretto: Stranofrancesco10@gmail.com</p>
-    <button class="admin-trigger" id="footer-admin-btn" onclick="openLoginModal()">🔒 Area Admin</button>
   </footer>
 
   <!-- Modal Dettaglio Prodotto -->
@@ -1505,6 +1559,43 @@
         </div>
         <p id="login-error" style="color:#dc2626; font-size:0.82rem; font-weight:600; display:none;">Credenziali non valide.</p>
         <button type="submit" class="btn btn-primary" style="width:100%;">Accedi al Pannello</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Collegamento Automatico GitHub (Setup 1 volta sola) -->
+  <div class="modal-backdrop" id="gh-modal" onclick="closeModalOnBg(event, 'gh-modal')">
+    <div class="modal-card" style="max-width: 560px;">
+      <div class="modal-header">
+        <strong>⚙️ Pubblicazione Automatica su GitHub</strong>
+        <button class="modal-close" onclick="closeModal('gh-modal')">✕</button>
+      </div>
+      <form class="modal-body" onsubmit="saveGithubConfig(event)">
+        <div class="gh-step-box">
+          <strong>Come collegarlo in 20 secondi (solo la prima volta):</strong><br />
+          1. <a href="https://github.com/settings/tokens/new?scopes=repo&description=StranoStore%20Admin" target="_blank" rel="noopener" style="color:#0284c7; font-weight:700;">Clicca qui per creare il tuo Token su GitHub ↗</a> (seleziona <em>No expiration</em> e spunta <strong>repo</strong>, poi clicca <em>Generate token</em>).<br />
+          2. Copia il codice che inizia con <code>ghp_...</code> e incollalo qui sotto: da questo momento ogni modifica o foto salvata aggiornerà subito il sito pubblico!
+        </div>
+
+        <div class="admin-form">
+          <div class="full">
+            <label>GitHub Personal Access Token *</label>
+            <input type="password" id="gh-token" required placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+          </div>
+          <div>
+            <label>Utente GitHub (Owner)</label>
+            <input type="text" id="gh-owner" required placeholder="stranostore" />
+          </div>
+          <div>
+            <label>Nome Repository</label>
+            <input type="text" id="gh-repo" required placeholder="stranostore" />
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn" style="background:#e2e8f0; color:#0f172a;" onclick="closeModal('gh-modal')">Chiudi</button>
+          <button type="submit" class="btn btn-primary">Salva e Collega GitHub</button>
+        </div>
       </form>
     </div>
   </div>
@@ -1570,11 +1661,11 @@
 
           <!-- Caricamento Foto -->
           <div class="full">
-            <label>📸 Foto dell'articolo (Carica da PC/Telefono oppure inserisci URL/nome file)</label>
+            <label>📸 Foto dell'articolo (Carica da PC/Telefono oppure incolla URL)</label>
             <div class="upload-zone">
               <input type="file" id="ed-photo-files" accept="image/*" multiple onchange="handlePhotoFiles(event)" />
               <div style="display:flex; gap:8px;">
-                <input type="text" id="ed-photo-url" placeholder="Oppure incolla link foto / nome file GitHub (es. ipad.jpg)" />
+                <input type="text" id="ed-photo-url" placeholder="Oppure incolla link foto (es. https://...)" />
                 <button type="button" class="adm-btn adm-btn-blue" onclick="addPhotoUrl()">+ Aggiungi</button>
               </div>
               <div class="preview-strip" id="ed-photo-previews"></div>
@@ -1584,7 +1675,7 @@
 
           <!-- Caricamento Video -->
           <div class="full">
-            <label>🎬 Video Test / Dimostrazione (Carica file MP4 oppure incolla link TikTok / YouTube / MP4)</label>
+            <label>🎬 Video Test / Dimostrazione (Carica file MP4 oppure incolla link TikTok / MP4)</label>
             <div class="upload-zone">
               <input type="file" id="ed-video-file" accept="video/mp4,video/webm,video/*" onchange="handleVideoFile(event)" />
               <input type="text" id="ed-video-url" placeholder="Oppure incolla link video TikTok (es. https://www.tiktok.com/@stranostore/video/...) o file .mp4" />
@@ -1615,20 +1706,18 @@
 
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
           <button type="button" class="btn" style="background:#e2e8f0; color:#0f172a;" onclick="closeModal('editor-modal')">Annulla</button>
-          <button type="submit" class="btn btn-primary">💾 Salva Annuncio</button>
+          <button type="submit" class="btn btn-primary" id="save-editor-btn">💾 Salva e Pubblica Online</button>
         </div>
       </form>
     </div>
   </div>
 
 <script>
-  // Cattura il template HTML pulito prima del rendering per l'esportazione su GitHub
-  const CLEAN_TEMPLATE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-
   const ADMIN_USER = "zekys";
   const ADMIN_PASS = "zekys142";
-  const STORAGE_KEY_PRODUCTS = "stranostore_products_v2";
+  const STORAGE_KEY_PRODUCTS = "stranostore_products_v3";
   const STORAGE_KEY_AUTH = "stranostore_admin_logged";
+  const STORAGE_KEY_GH = "stranostore_github_cfg";
 
   const STORE_EMAIL = "Stranofrancesco10@gmail.com";
   const LINKTREE_URL = "https://linktr.ee/stranostore";
@@ -1723,45 +1812,210 @@
   ];
   // === END_PRODUCTS_DATA ===
 
-  let PRODUCTS = loadProducts();
+  let PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
   let isAdminLoggedIn = localStorage.getItem(STORAGE_KEY_AUTH) === "true";
   let editorPhotos = [];
+  let pendingVideoFile = null;
   let editorVideoData = "";
 
   let activeCategory = "Tutti";
   let searchQuery = "";
   let sortOrder = "featured";
 
-  function loadProducts() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  function showToast(msg, duration = 4200) {
+    const t = document.getElementById("sync-toast");
+    document.getElementById("sync-toast-text").textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    if (duration > 0) {
+      t._timer = setTimeout(() => t.classList.remove("show"), duration);
+    }
   }
 
-  function persistProducts() {
+  // Rileva automaticamente utente e repository GitHub dall'URL
+  function detectRepoFromUrl() {
+    const host = window.location.hostname || "";
+    const parts = (window.location.pathname || "").split("/").filter(Boolean);
+    let owner = "stranostore";
+    let repo = "stranostore";
+    if (host.endsWith(".github.io")) {
+      owner = host.split(".")[0];
+      repo = (parts.length > 0 && parts[0] !== "index.html") ? parts[0] : `${owner}.github.io`;
+    }
+    return { owner, repo };
+  }
+
+  function getGithubConfig() {
+    const detected = detectRepoFromUrl();
     try {
-      localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(PRODUCTS));
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_GH) || "{}");
+      return {
+        token: saved.token || "",
+        owner: saved.owner || detected.owner,
+        repo: saved.repo || detected.repo
+      };
     } catch (e) {
-      alert("Attenzione: spazio locale del browser pieno (probabilmente per un video molto pesante). Usa 'Scarica index.html Aggiornato' per salvare tutto nel file, oppure inserisci il link TikTok del video.");
+      return { token: "", owner: detected.owner, repo: detected.repo };
+    }
+  }
+
+  function openGithubSettingsModal() {
+    const cfg = getGithubConfig();
+    document.getElementById("gh-token").value = cfg.token;
+    document.getElementById("gh-owner").value = cfg.owner;
+    document.getElementById("gh-repo").value = cfg.repo;
+    document.getElementById("gh-modal").classList.add("open");
+  }
+
+  function saveGithubConfig(e) {
+    e.preventDefault();
+    const token = document.getElementById("gh-token").value.trim();
+    const owner = document.getElementById("gh-owner").value.trim();
+    const repo = document.getElementById("gh-repo").value.trim();
+    localStorage.setItem(STORAGE_KEY_GH, JSON.stringify({ token, owner, repo }));
+    closeModal("gh-modal");
+    updateAdminUI();
+    showToast("✅ GitHub collegato! Ora ogni modifica viene pubblicata online automaticamente.");
+  }
+
+  function base64ToUtf8(b64) {
+    const clean = b64.replace(/\s/g, "");
+    const binStr = atob(clean);
+    const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binStr = "";
+    for (let i = 0; i < bytes.length; i++) {
+      binStr += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binStr);
+  }
+
+  function arrayBufferToBase64(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let binStr = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binStr += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binStr);
+  }
+
+  // Carica eventuale file video direttamente nella cartella media/ su GitHub
+  async function uploadBinaryFileToGitHub(file, pathInRepo) {
+    const cfg = getGithubConfig();
+    if (!cfg.token) return null;
+    const buffer = await file.arrayBuffer();
+    const base64Content = arrayBufferToBase64(buffer);
+
+    const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${pathInRepo}`;
+    const res = await fetch(apiUrl, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${cfg.token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `Caricamento media ${pathInRepo}`,
+        content: base64Content
+      })
+    });
+
+    if (!res.ok) {
+      throw new Error("Errore caricamento video su GitHub (" + res.status + ")");
+    }
+    return pathInRepo;
+  }
+
+  // Pubblica automaticamente il catalogo aggiornato direttamente su GitHub Pages
+  async function pushCatalogToGitHub(manualClick = false) {
+    const cfg = getGithubConfig();
+    if (!cfg.token) {
+      if (manualClick) {
+        openGithubSettingsModal();
+      } else {
+        showToast("⚠️ Collega il Token GitHub (pulsante giallo in alto) per pubblicare online automaticamente!", 5500);
+      }
+      return false;
+    }
+
+    showToast("⏳ Pubblicazione diretta su GitHub in corso...", 0);
+
+    try {
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/index.html`;
+      const getRes = await fetch(apiUrl + `?t=${Date.now()}`, {
+        headers: {
+          "Authorization": `Bearer ${cfg.token}`,
+          "Accept": "application/vnd.github+json"
+        }
+      });
+
+      if (!getRes.ok) {
+        throw new Error(`Impossibile leggere index.html su GitHub (Errore ${getRes.status}). Controlla Token e nome Repository.`);
+      }
+
+      const fileData = await getRes.json();
+      const currentSha = fileData.sha;
+      const currentHtml = base64ToUtf8(fileData.content);
+
+      const startMarker = "// === START_PRODUCTS_DATA ===";
+      const endMarker = "// === END_PRODUCTS_DATA ===";
+      const sIdx = currentHtml.indexOf(startMarker);
+      const eIdx = currentHtml.indexOf(endMarker);
+
+      if (sIdx === -1 || eIdx === -1) {
+        throw new Error("Marcatori catalogo non trovati nel file su GitHub.");
+      }
+
+      const updatedBlock = `${startMarker}\n  const DEFAULT_PRODUCTS = ${JSON.stringify(PRODUCTS, null, 2)};\n  `;
+      const newHtml = currentHtml.slice(0, sIdx) + updatedBlock + currentHtml.slice(eIdx);
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          "Authorization": `Bearer ${cfg.token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: "Aggiornamento automatico catalogo StranoStore",
+          content: utf8ToBase64(newHtml),
+          sha: currentSha
+        })
+      });
+
+      if (!putRes.ok) {
+        throw new Error(`Errore salvataggio su GitHub (Errore ${putRes.status}).`);
+      }
+
+      localStorage.removeItem(STORAGE_KEY_PRODUCTS);
+      showToast("✅ Pubblicato online con successo! Il sito pubblico si aggiorna in ~30 secondi.", 5000);
+      return true;
+    } catch (err) {
+      showToast("❌ " + err.message, 6500);
+      return false;
     }
   }
 
   function updateAdminUI() {
     const ribbon = document.getElementById("admin-ribbon");
-    const footerBtn = document.getElementById("footer-admin-btn");
+    const topBtn = document.getElementById("top-admin-btn");
+    const ghStatus = document.getElementById("gh-status-pill");
+    const cfg = getGithubConfig();
+
     if (isAdminLoggedIn) {
       ribbon.classList.add("visible");
       document.body.classList.add("is-admin");
-      footerBtn.textContent = "🛠️ Pannello Admin Attivo (zekys)";
+      topBtn.textContent = "🛠️ zekys";
+      ghStatus.textContent = cfg.token ? `🟢 Collegato a ${cfg.owner}/${cfg.repo}` : "🟠 Collega Token GitHub";
     } else {
       ribbon.classList.remove("visible");
       document.body.classList.remove("is-admin");
-      footerBtn.textContent = "🔒 Area Admin";
+      topBtn.textContent = "🔒 Admin";
     }
     renderProducts();
   }
@@ -1786,6 +2040,9 @@
       localStorage.setItem(STORAGE_KEY_AUTH, "true");
       closeModal("login-modal");
       updateAdminUI();
+      if (!getGithubConfig().token) {
+        openGithubSettingsModal();
+      }
     } else {
       document.getElementById("login-error").style.display = "block";
     }
@@ -1797,39 +2054,6 @@
     updateAdminUI();
   }
 
-  function resetToDefaultProducts() {
-    if (!confirm("Vuoi ripristinare gli annunci originali salvati nel codice?")) return;
-    localStorage.removeItem(STORAGE_KEY_PRODUCTS);
-    PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-    renderProducts();
-  }
-
-  // Esporta l'intero file index.html pronto da caricare su GitHub
-  function exportUpdatedHtml() {
-    const startMarker = "// === START_PRODUCTS_DATA ===";
-    const endMarker = "// === END_PRODUCTS_DATA ===";
-    const sIdx = CLEAN_TEMPLATE_HTML.indexOf(startMarker);
-    const eIdx = CLEAN_TEMPLATE_HTML.indexOf(endMarker);
-
-    if (sIdx === -1 || eIdx === -1) {
-      alert("Errore durante la generazione del file.");
-      return;
-    }
-
-    const newBlock = `${startMarker}\n  const DEFAULT_PRODUCTS = ${JSON.stringify(PRODUCTS, null, 2)};\n  `;
-    const finalHtml = CLEAN_TEMPLATE_HTML.slice(0, sIdx) + newBlock + CLEAN_TEMPLATE_HTML.slice(eIdx);
-
-    const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "index.html";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }
-
   // =========================================================================
   // EDITOR ANNUNCI (CREA / MODIFICA / FOTO / VIDEO)
   // =========================================================================
@@ -1838,6 +2062,7 @@
     const isEdit = productId !== null;
     document.getElementById("editor-modal-title").textContent = isEdit ? "✏️ Modifica Annuncio" : "➕ Crea Nuovo Annuncio";
     document.getElementById("edit-id").value = isEdit ? productId : "";
+    pendingVideoFile = null;
 
     if (isEdit) {
       const p = PRODUCTS.find(item => item.id === productId);
@@ -1856,9 +2081,7 @@
       editorPhotos = Array.isArray(p.images) ? [...p.images] : (p.image ? [p.image] : []);
       editorVideoData = p.videoUrl || "";
       document.getElementById("ed-video-url").value = editorVideoData.startsWith("data:") ? "" : editorVideoData;
-      document.getElementById("ed-video-status").textContent = editorVideoData
-        ? (editorVideoData.startsWith("data:") ? "✓ File video caricato e allegato all'annuncio." : "✓ Link video collegato.")
-        : "";
+      document.getElementById("ed-video-status").textContent = editorVideoData ? "✓ Video già presente nell'annuncio." : "";
     } else {
       document.getElementById("ed-title").value = "";
       document.getElementById("ed-cat").value = "Smartphone & Tablet";
@@ -1901,7 +2124,7 @@
           c.height = h;
           const ctx = c.getContext("2d");
           ctx.drawImage(img, 0, 0, w, h);
-          resolve(c.toDataURL("image/jpeg", 0.82));
+          resolve(c.toDataURL("image/jpeg", 0.80));
         };
         img.src = ev.target.result;
       };
@@ -1944,2318 +2167,86 @@
   function handleVideoFile(e) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    const statusEl = document.getElementById("ed-video-status");
-    statusEl.textContent = "Caricamento video in corso...";
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      editorVideoData = ev.target.result;
-      statusEl.textContent = `✓ Video "${file.name}" caricato (${(file.size / (1024 * 1024)).toFixed(1)} MB).`;
-    };
-    reader.readAsDataURL(file);
+    pendingVideoFile = file;
+    document.getElementById("ed-video-status").textContent = `✓ Video "${file.name}" selezionato (${(file.size / (1024 * 1024)).toFixed(1)} MB) — verrà caricato online al salvataggio.`;
   }
 
-  function saveProductFromEditor(e) {
+  async function saveProductFromEditor(e) {
     e.preventDefault();
-    const editIdVal = document.getElementById("edit-id").value;
-    const title = document.getElementById("ed-title").value.trim();
-    const category = document.getElementById("ed-cat").value;
-    const status = document.getElementById("ed-status").value;
-    const price = Number(document.getElementById("ed-price").value) || 0;
-    const oldPriceRaw = document.getElementById("ed-oldprice").value.trim();
-    const oldPrice = oldPriceRaw ? Number(oldPriceRaw) : null;
-    const grade = document.getElementById("ed-grade").value.trim() || "Grado A • Testato";
-    const deviceType = document.getElementById("ed-devicetype").value;
-    const specs = document.getElementById("ed-specs").value
-      .split(",")
-      .map(s => s.trim())
-      .filter(Boolean);
-    const diagnostics = document.getElementById("ed-diag").value
-      .split("\n")
-      .map(s => s.trim())
-      .filter(Boolean);
-    const marketplaceUrl = document.getElementById("ed-url").value.trim();
-    const description = document.getElementById("ed-desc").value.trim() || "Dispositivo verificato al banco e pronto all'uso.";
+    const saveBtn = document.getElementById("save-editor-btn");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "⏳ Salvataggio...";
 
-    const typedVideoUrl = document.getElementById("ed-video-url").value.trim();
-    const finalVideoUrl = typedVideoUrl || editorVideoData || "";
+    try {
+      const editIdVal = document.getElementById("edit-id").value;
+      const title = document.getElementById("ed-title").value.trim();
+      const category = document.getElementById("ed-cat").value;
+      const status = document.getElementById("ed-status").value;
+      const price = Number(document.getElementById("ed-price").value) || 0;
+      const oldPriceRaw = document.getElementById("ed-oldprice").value.trim();
+      const oldPrice = oldPriceRaw ? Number(oldPriceRaw) : null;
+      const grade = document.getElementById("ed-grade").value.trim() || "Grado A • Testato";
+      const deviceType = document.getElementById("ed-devicetype").value;
+      const specs = document.getElementById("ed-specs").value.split(",").map(s => s.trim()).filter(Boolean);
+      const diagnostics = document.getElementById("ed-diag").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const marketplaceUrl = document.getElementById("ed-url").value.trim();
+      const description = document.getElementById("ed-desc").value.trim() || "Dispositivo verificato al banco e pronto all'uso.";
 
-    const itemObj = {
-      id: editIdVal ? Number(editIdVal) : (PRODUCTS.reduce((m, p) => Math.max(m, p.id), 0) + 1),
-      title,
-      category,
-      status,
-      grade,
-      price,
-      oldPrice,
-      images: [...editorPhotos],
-      videoUrl: finalVideoUrl,
-      deviceType,
-      specs: specs.length ? specs : ["Testato OK"],
-      diagnostics: diagnostics.length ? diagnostics : ["Testato al banco"],
-      description,
-      marketplaceUrl
-    };
+      let finalVideoUrl = document.getElementById("ed-video-url").value.trim() || editorVideoData || "";
 
-    if (editIdVal) {
-      const idx = PRODUCTS.findIndex(p => p.id === Number(editIdVal));
-      if (idx !== -1) PRODUCTS[idx] = itemObj;
-    } else {
-      PRODUCTS.unshift(itemObj);
-    }
+      if (pendingVideoFile) {
+        showToast("⏳ Caricamento video su GitHub in corso...", 0);
+        const ext = (pendingVideoFile.name.split(".").pop() || "mp4").toLowerCase();
+        const repoVideoPath = `media/video_${Date.now()}.${ext}`;
+        const uploadedPath = await uploadBinaryFileToGitHub(pendingVideoFile, repoVideoPath);
+        if (uploadedPath) {
+          finalVideoUrl = uploadedPath;
+        }
+      }
 
-    persistProducts();
-    closeModal("editor-modal");
-    renderProducts();
-  }
+      const itemObj = {
+        id: editIdVal ? Number(editIdVal) : (PRODUCTS.reduce((m, p) => Math.max(m, p.id), 0) + 1),
+        title,
+        category,
+        status,
+        grade,
+        price,
+        oldPrice,
+        images: [...editorPhotos],
+        videoUrl: finalVideoUrl,
+        deviceType,
+        specs: specs.length ? specs : ["Testato OK"],
+        diagnostics: diagnostics.length ? diagnostics : ["Testato al banco"],
+        description,
+        marketplaceUrl
+      };
 
-  function deleteProduct(id) {
-    if (!isAdminLoggedIn) return;
-    const p = PRODUCTS.find(item => item.id === id);
-    if (!p) return;
-    if (!confirm(`Vuoi eliminare definitivamente "${p.title}"?`)) return;
-    PRODUCTS = PRODUCTS.filter(item => item.id !== id);
-    persistProducts();
-    renderProducts();
-  }
+      if (editIdVal) {
+        const idx = PRODUCTS.findIndex(p => p.id === Number(editIdVal));
+        if (idx !== -1) PRODUCTS[idx] = itemObj;
+      } else {
+        PRODUCTS.unshift(itemObj);
+      }
 
-  // =========================================================================
-  // RENDERING CATALOGO & SCHEDA PRODOTTO
-  // =========================================================================
-  function getDeviceSVG(type) {
-    if (type === "tablet") {
-      return `<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
-    }
-    if (type === "console") {
-      return `<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/></svg>`;
-    }
-    if (type === "accessory") {
-      return `<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`;
-    }
-    return `<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
-  }
-
-  function renderProducts() {
-    const grid = document.getElementById("products-grid");
-    const countEl = document.getElementById("results-count");
-
-    let filtered = PRODUCTS.filter(p => {
-      const matchCat = activeCategory === "Tutti" || p.category === activeCategory;
-      const q = searchQuery.toLowerCase();
-      const matchText = !q ||
-        p.title.toLowerCase().includes(q) ||
-        (p.specs || []).some(s => s.toLowerCase().includes(q)) ||
-        p.category.toLowerCase().includes(q);
-      return matchCat && matchText;
-    });
-
-    if (sortOrder === "price-asc") {
-      filtered.sort((a, b) => a.price - b.price);
-    } else if (sortOrder === "price-desc") {
-      filtered.sort((a, b) => b.price - a.price);
-    }
-
-    countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "articolo trovato" : "articoli trovati"}`;
-
-    if (filtered.length === 0) {
-      grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; background:#fff; border-radius:14px; border:1px solid #e2e8f0;">
-        <p style="font-weight:700; margin-bottom:6px;">Nessun articolo corrisponde alla ricerca.</p>
-        <p style="font-size:0.88rem; color:#64748b;">Prova a cambiare filtro o scrivimi via email per richieste specifiche.</p>
-      </div>`;
-      return;
-    }
-
-    grid.innerHTML = filtered.map(p => {
-      const statusClass = p.status === "Disponibile"
-        ? "status-available"
-        : p.status === "In Arrivo"
-          ? "status-incoming"
-          : "status-sold";
-
-      const imgs = Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []);
-      const mainImg = imgs[0] || "";
-      const specsHtml = (p.specs || []).slice(0, 3).map(s => `<span class="spec-chip">${s}</span>`).join("");
-      const oldPriceHtml = p.oldPrice ? `<span class="old-price">${p.oldPrice} €</span>` : "";
-      const videoBadge = p.videoUrl ? `<span class="video-pill">🎬 Video Test</span>` : "";
-      const photoCount = imgs.length > 1 ? `<span class="photo-count-badge">📷 ${imgs.length} foto</span>` : "";
-
-      const adminControls = isAdminLoggedIn ? `
-        <div class="card-admin-bar">
-          <button type="button" class="btn-edit-card" onclick="openEditorModal(${p.id})">✏️ Modifica</button>
-          <button type="button" class="btn-del-card" onclick="deleteProduct(${p.id})">🗑️ Elimina</button>
-        </div>
-      ` : "";
-
-      return `
-        <article class="product-card">
-          <div class="product-media" onclick="openProductModal(${p.id})">
-            <span class="status-badge ${statusClass}">${p.status}</span>
-            ${videoBadge}
-            ${photoCount}
-            <span class="grade-badge">${p.grade}</span>
-            ${mainImg
-              ? `<img src="${mainImg}" alt="${p.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                 <div style="display:none; align-items:center; justify-content:center; width:100%; height:100%;">${getDeviceSVG(p.deviceType)}</div>`
-              : `<div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%;">${getDeviceSVG(p.deviceType)}</div>`
-            }
-          </div>
-          <div class="product-body">
-            <div class="product-cat">${p.category}</div>
-            <h3 class="product-title" onclick="openProductModal(${p.id})">${p.title}</h3>
-            <div class="specs-row">${specsHtml}</div>
-            <div class="product-footer">
-              <div class="price-box">
-                ${oldPriceHtml}
-                <span class="current-price">${p.price} €</span>
-              </div>
-              <button class="card-btn" onclick="openProductModal(${p.id})">Scheda &amp; Acquista</button>
-            </div>
-          </div>
-          ${adminControls}
-        </article>
-      `;
-    }).join("");
-  }
-
-  function switchModalImage(src, thumbEl) {
-    const main = document.getElementById("modal-active-photo");
-    if (main) main.src = src;
-    document.querySelectorAll(".modal-thumb").forEach(t => t.classList.remove("active"));
-    if (thumbEl) thumbEl.classList.add("active");
-  }
-
-  function buildVideoSection(videoUrl) {
-    if (!videoUrl) return "";
-    const isDirectVideo = videoUrl.startsWith("data:video") || /\.(mp4|webm|ogg)(\?.*)?$/i.test(videoUrl);
-    if (isDirectVideo) {
-      return `
-        <div class="video-box">
-          <strong style="font-size:0.88rem;">🎬 Video Test di Funzionamento</strong>
-          <video controls playsinline src="${videoUrl}"></video>
-        </div>
-      `;
-    }
-    return `
-      <div class="video-box" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap;">
-        <div>
-          <strong style="font-size:0.92rem; display:block;">🎬 Video Dimostrativo Disponibile</strong>
-          <span style="font-size:0.8rem; color:#94a3b8;">Guarda il test completo dell'articolo pubblicato sui nostri canali.</span>
-        </div>
-        <a href="${videoUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:9px 16px;">Guarda Video ↗</a>
-      </div>
-    `;
-  }
-
-  function openProductModal(id) {
-    const p = PRODUCTS.find(item => item.id === id);
-    if (!p) return;
-
-    document.getElementById("modal-cat").textContent = `${p.category} • ${p.status}`;
-
-    const imgs = Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []);
-    let galleryHtml = "";
-    if (imgs.length > 0) {
-      const thumbsHtml = imgs.length > 1
-        ? `<div class="modal-thumbs">${imgs.map((src, idx) => `<img src="${src}" class="modal-thumb ${idx === 0 ? 'active' : ''}" onclick="switchModalImage('${src.replace(/'/g, "\\'")}', this)" />`).join("")}</div>`
-        : "";
-      galleryHtml = `
-        <div class="modal-gallery">
-          <img id="modal-active-photo" class="modal-main-img" src="${imgs[0]}" alt="${p.title}" onerror="this.parentElement.style.display='none';" />
-          ${thumbsHtml}
-        </div>
-      `;
-    }
-
-    const videoHtml = buildVideoSection(p.videoUrl);
-
-    const mailSubject = encodeURIComponent(`Interesse acquisto: ${p.title} (${p.price} €)`);
-    const mailBody = encodeURIComponent(`Ciao StranoStore,\n\nsono interessato all'articolo "${p.title}" a ${p.price} €.\nVorrei avere conferma sulla disponibilità e sulle modalità di acquisto.\n\nGrazie!`);
-    const mailHref = `mailto:${STORE_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
-
-    const targetShopUrl = p.marketplaceUrl || LINKTREE_URL;
-    const targetShopLabel = p.marketplaceUrl ? "Acquista sull'Annuncio Ufficiale ↗" : "Vedi su Subito / Vinted (Linktree) ↗";
-
-    const diagHtml = (p.diagnostics || []).map(d => `<li>${d}</li>`).join("");
-    const specsHtml = (p.specs || []).map(s => `<span class="spec-chip">${s}</span>`).join("");
-
-    document.getElementById("modal-body-content").innerHTML = `
-      ${galleryHtml}
-      ${videoHtml}
-      <div>
-        <h2 style="font-size:1.45rem; margin-bottom:6px;">${p.title}</h2>
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
-          <span style="font-size:1.6rem; font-weight:800; color:var(--primary);">${p.price} €</span>
-          ${p.oldPrice ? `<span style="text-decoration:line-through; color:var(--text-muted);">${p.oldPrice} €</span>` : ""}
-          <span style="background:#f1f5f9; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:600;">${p.grade}</span>
-        </div>
-        <p style="color:var(--text-secondary); font-size:0.94rem;">${p.description}</p>
-      </div>
-
-      <div class="specs-row">${specsHtml}</div>
-
-      <div class="diag-box">
-        <h4>🔧 Report Diagnostica &amp; Controlli Eseguiti</h4>
-        <ul class="diag-list">${diagHtml}</ul>
-      </div>
-
-      <div class="modal-actions">
-        <a href="${targetShopUrl}" target="_blank" rel="noopener" class="btn btn-primary">${targetShopLabel}</a>
-        <a href="${mailHref}" class="btn btn-glass" style="color:#0f172a; border-color:#cbd5e1;">
-          ✉️ Prenota / Richiedi Info via Email
-        </a>
-      </div>
-    `;
-
-    document.getElementById("product-modal").classList.add("open");
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.remove("open");
-  }
-
-  function closeModalOnBg(e, id) {
-    if (e.target.id === id) closeModal(id);
-  }
-
-  document.querySelectorAll(".cat-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCategory = btn.dataset.cat;
+      closeModal("editor-modal");
       renderProducts();
-    });
-  });
-
-  document.getElementById("search-input").addEventListener("input", (e) => {
-    searchQuery = e.target.value;
-    renderProducts();
-  });
-
-  document.getElementById("sort-select").addEventListener("change", (e) => {
-    sortOrder = e.target.value;
-    renderProducts();
-  });
-
-  updateAdminUI();
-</script>
-</body>
-</html><!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StranoStore Tech | Elettronica Selezionata &amp; Testata al Banco (Dal 2016)</title>
-  <meta name="description" content="StranoStore Tech: smartphone, tablet, PC gaming, console e componenti hardware testati al banco. 35 recensioni verificate tra Subito (5,0/5) e Vinted (4,8/5)." />
-  <style>
-    :root {
-      --bg-body: #f4f6f9;
-      --bg-surface: #ffffff;
-      --bg-dark: #0b1120;
-      --bg-dark-card: #131c31;
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --primary-light: #e0f2fe;
-      --gold: #f59e0b;
-      --success: #059669;
-      --success-bg: #d1fae5;
-      --warning: #d97706;
-      --warning-bg: #fef3c7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --text-main: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #94a3b8;
-      --border: #e2e8f0;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.1);
-      --radius: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-body);
-      color: var(--text-main);
-      line-height: 1.55;
-    }
-
-    /* Barra Amministratore Attiva */
-    .admin-ribbon {
-      display: none;
-      background: linear-gradient(90deg, #0f172a, #0369a1);
-      color: #ffffff;
-      padding: 10px 20px;
-      border-bottom: 2px solid #38bdf8;
-      position: sticky;
-      top: 0;
-      z-index: 150;
-    }
-
-    .admin-ribbon.visible {
-      display: block;
-    }
-
-    .admin-ribbon-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.86rem;
-    }
-
-    .admin-ribbon-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .adm-btn {
-      border: none;
-      border-radius: 7px;
-      padding: 7px 13px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.12s, opacity 0.15s;
-    }
-
-    .adm-btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    .adm-btn-green { background: #10b981; color: #052e16; }
-    .adm-btn-blue { background: #38bdf8; color: #082f49; }
-    .adm-btn-dark { background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.25); }
-    .adm-btn-red { background: #ef4444; color: #ffffff; }
-
-    /* Top Bar */
-    .top-bar {
-      background: #060a14;
-      color: #cbd5e1;
-      font-size: 0.78rem;
-      text-align: center;
-      padding: 7px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .top-bar strong {
-      color: #fbbf24;
-    }
-
-    /* Navbar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11, 17, 32, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    body.is-admin header {
-      top: 48px;
-    }
-
-    .nav-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -0.3px;
-    }
-
-    .logo-icon {
-      width: 34px;
-      height: 34px;
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 900;
-      font-size: 1rem;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
-    }
-
-    .logo span {
-      color: #38bdf8;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: #ffffff;
-    }
-
-    .nav-cta {
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-
-    .nav-cta:hover {
-      background: var(--primary-dark);
-    }
-
-    /* Hero Section */
-    .hero {
-      background: radial-gradient(circle at top right, #0c4a6e 0%, #0b1120 62%);
-      color: #ffffff;
-      padding: 54px 20px 60px;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .hero-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.28fr 0.92fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .hero-pill.gold {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(245, 158, 11, 0.4);
-      color: #fcd34d;
-    }
-
-    .hero h1 {
-      font-size: 2.5rem;
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.6px;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 span {
-      color: #38bdf8;
-    }
-
-    .hero p {
-      color: #cbd5e1;
-      font-size: 1.02rem;
-      max-width: 600px;
-      margin-bottom: 24px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: all 0.18s ease;
-      font-family: inherit;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    /* Trust Card nel Hero */
-    .hero-panel {
-      background: rgba(19, 28, 49, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .panel-title {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #38bdf8;
-      font-weight: 700;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .check-badge {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .check-row h4 {
-      font-size: 0.94rem;
-      color: #f8fafc;
-      margin-bottom: 2px;
-    }
-
-    .check-row p {
-      font-size: 0.82rem;
-      color: #94a3b8;
-      margin: 0;
-    }
-
-    /* Barra Statistiche Verificate */
-    .stats-strip {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      padding: 22px 20px;
-    }
-
-    .stats-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      text-align: center;
-    }
-
-    .stat-item {
-      padding: 6px 10px;
-      border-right: 1px solid var(--border);
-    }
-
-    .stat-item:last-child {
-      border-right: none;
-    }
-
-    .stat-num {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--bg-dark);
-      display: block;
-    }
-
-    .stat-num.gold {
-      color: #d97706;
-    }
-
-    .stat-label {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    /* Container Principale */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 44px 20px;
-    }
-
-    /* Barra Filtri & Ricerca */
-    .controls-bar {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .cat-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .cat-btn {
-      background: #f1f5f9;
-      color: var(--text-secondary);
-      border: 1px solid transparent;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-      font-family: inherit;
-    }
-
-    .cat-btn:hover {
-      background: #e2e8f0;
-      color: var(--text-main);
-    }
-
-    .cat-btn.active {
-      background: var(--bg-dark);
-      color: #ffffff;
-    }
-
-    .search-sort {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .search-input, .sort-select {
-      padding: 9px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-family: inherit;
-      background: #ffffff;
-      color: var(--text-main);
-    }
-
-    .search-input {
-      min-width: 230px;
-    }
-
-    .search-input:focus, .sort-select:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    /* Griglia Prodotti */
-    .results-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-      gap: 24px;
-    }
-
-    .product-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: #bae6fd;
-    }
-
-    .product-media {
-      position: relative;
-      height: 210px;
-      background: linear-gradient(145deg, #f8fafc 0%, #eef2f6 100%);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .product-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .status-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      z-index: 2;
-    }
-
-    .status-available {
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    .status-incoming {
-      background: var(--warning-bg);
-      color: var(--warning);
-    }
-
-    .status-sold {
-      background: #e2e8f0;
-      color: #475569;
-    }
-
-    .video-pill {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(15, 23, 42, 0.88);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      z-index: 2;
-    }
-
-    .grade-badge {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #f8fafc;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      z-index: 2;
-    }
-
-    .photo-count-badge {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(15, 23, 42, 0.78);
-      color: #ffffff;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      z-index: 2;
-    }
-
-    .product-body {
-      padding: 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .product-cat {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .product-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-
-    .product-title:hover {
-      color: var(--primary);
-    }
-
-    .specs-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .spec-chip {
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 0.76rem;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 5px;
-    }
-
-    .product-footer {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid #f1f5f9;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .price-box {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .old-price {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-decoration: line-through;
-    }
-
-    .current-price {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .card-btn {
-      background: var(--bg-dark);
-      color: #ffffff;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s;
-      font-family: inherit;
-    }
-
-    .card-btn:hover {
-      background: var(--primary);
-    }
-
-    /* Controlli Admin sulle singole card */
-    .card-admin-bar {
-      display: flex;
-      gap: 8px;
-      padding: 10px 18px;
-      background: #f8fafc;
-      border-top: 1px dashed #cbd5e1;
-    }
-
-    .card-admin-bar button {
-      flex: 1;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid transparent;
-      font-family: inherit;
-    }
-
-    .btn-edit-card {
-      background: #e0f2fe;
-      color: #0369a1;
-      border-color: #bae6fd !important;
-    }
-
-    .btn-edit-card:hover {
-      background: #bae6fd;
-    }
-
-    .btn-del-card {
-      background: #fee2e2;
-      color: #b91c1c;
-      border-color: #fecaca !important;
-    }
-
-    .btn-del-card:hover {
-      background: #fecaca;
-    }
-
-    /* Sezione Recensioni Reali */
-    .reviews-section {
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 56px 20px;
-    }
-
-    .section-head {
-      max-width: 1200px;
-      margin: 0 auto 32px;
-      text-align: center;
-    }
-
-    .section-head span {
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-    }
-
-    .section-head h2 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin-top: 6px;
-    }
-
-    .section-head p {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      max-width: 660px;
-      margin: 8px auto 0;
-    }
-
-    .reviews-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 20px;
-    }
-
-    .review-card {
-      background: var(--bg-body);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .review-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .stars {
-      color: #f59e0b;
-      font-size: 0.95rem;
-      letter-spacing: 1px;
-    }
-
-    .verified-tag {
-      background: var(--success-bg);
-      color: var(--success);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 5px;
-    }
-
-    .verified-tag.vinted {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-
-    .review-quote {
-      font-size: 0.94rem;
-      color: var(--text-main);
-      font-style: italic;
-    }
-
-    .review-meta {
-      border-top: 1px solid #e2e8f0;
-      padding-top: 10px;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .review-meta strong {
-      color: var(--bg-dark);
-      display: block;
-    }
-
-    /* Sezione Standard di Qualità */
-    .process-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-    }
-
-    .process-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .process-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .process-card h3 {
-      font-size: 1.06rem;
-      margin-bottom: 8px;
-    }
-
-    .process-card p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    /* Sezione Contatti & Canali Ufficiali */
-    .contact-box {
-      max-width: 860px;
-      margin: 0 auto;
-      background: var(--bg-dark);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 38px 28px;
-      text-align: center;
-      box-shadow: var(--shadow-md);
-    }
-
-    .contact-box h2 {
-      font-size: 1.7rem;
-      margin-bottom: 10px;
-    }
-
-    .contact-box p {
-      color: #cbd5e1;
-      font-size: 0.95rem;
-      max-width: 580px;
-      margin: 0 auto 24px;
-    }
-
-    .channels-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .email-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #ffffff;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-
-    .email-pill:hover {
-      background: var(--primary);
-      border-color: var(--primary);
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 17, 32, 0.78);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 250;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: #ffffff;
-      border-radius: 16px;
-      max-width: 720px;
-      width: 100%;
-      max-height: 92vh;
-      overflow-y: auto;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
-      border: 1px solid var(--border);
-    }
-
-    .modal-header {
-      padding: 16px 22px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      background: #ffffff;
-      z-index: 5;
-    }
-
-    .modal-close {
-      background: #f1f5f9;
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      font-size: 1.2rem;
-      cursor: pointer;
-      color: var(--text-secondary);
-    }
-
-    .modal-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Galleria Media nel Dettaglio Prodotto */
-    .modal-gallery {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .modal-main-img {
-      width: 100%;
-      max-height: 320px;
-      object-fit: contain;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: block;
-    }
-
-    .modal-thumbs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .modal-thumb {
-      width: 64px;
-      height: 64px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    .modal-thumb.active {
-      border-color: var(--primary);
-    }
-
-    .video-box {
-      background: #0f172a;
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .video-box video {
-      width: 100%;
-      max-height: 320px;
-      border-radius: 8px;
-      background: #000;
-    }
-
-    .diag-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .diag-box h4 {
-      font-size: 0.9rem;
-      color: var(--bg-dark);
-      margin-bottom: 10px;
-    }
-
-    .diag-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-      font-size: 0.85rem;
-      color: #334155;
-    }
-
-    .diag-list li::before {
-      content: "✓ ";
-      color: var(--success);
-      font-weight: 800;
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 6px;
-    }
-
-    /* Form Editor Admin */
-    .admin-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .admin-form .full {
-      grid-column: 1 / -1;
-    }
-
-    .admin-form label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: var(--text-main);
-    }
-
-    .admin-form input, .admin-form select, .admin-form textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.88rem;
-    }
-
-    .upload-zone {
-      border: 2px dashed #94a3b8;
-      background: #f8fafc;
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .preview-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .preview-chip {
-      position: relative;
-      width: 68px;
-      height: 68px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid #cbd5e1;
-    }
-
-    .preview-chip img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .preview-chip button {
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      background: rgba(220, 38, 38, 0.9);
-      color: #fff;
-      border: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    .hint-text {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-    }
-
-    footer {
-      background: #060a14;
-      color: #94a3b8;
-      text-align: center;
-      padding: 28px 20px;
-      font-size: 0.82rem;
-    }
-
-    .admin-trigger {
-      background: none;
-      border: 1px solid #334155;
-      color: #94a3b8;
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      margin-top: 12px;
-      font-family: inherit;
-    }
-
-    .admin-trigger:hover {
-      color: #ffffff;
-      border-color: #38bdf8;
-    }
-
-    @media (max-width: 820px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-      .hero h1 {
-        font-size: 2rem;
-      }
-      .stats-inner {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .stat-item:nth-child(2) {
-        border-right: none;
-      }
-      .admin-form {
-        grid-template-columns: 1fr;
-      }
-      body.is-admin header {
-        top: 82px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Barra Pannello Admin (Visibile dopo il login con zekys) -->
-  <div class="admin-ribbon" id="admin-ribbon">
-    <div class="admin-ribbon-inner">
-      <div>🛠️ <strong>Pannello Admin Attivo</strong> — Utente: <strong>zekys</strong></div>
-      <div class="admin-ribbon-actions">
-        <button class="adm-btn adm-btn-green" onclick="openEditorModal(null)">+ Nuovo Annuncio</button>
-        <button class="adm-btn adm-btn-blue" onclick="exportUpdatedHtml()">📥 Scarica index.html Aggiornato</button>
-        <button class="adm-btn adm-btn-dark" onclick="resetToDefaultProducts()">Ripristina Base</button>
-        <button class="adm-btn adm-btn-red" onclick="logoutAdmin()">Esci</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="top-bar">
-    ★ <strong>35 Recensioni Verificate (Subito 5,0★ &amp; Vinted 4,8★)</strong> • Spedizioni in tutta Italia ed Europa • Risposta entro 1 ora
-  </div>
-
-  <header>
-    <div class="nav-inner">
-      <a href="#" class="logo">
-        <div class="logo-icon">S</div>
-        STRANO<span>STORE</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#catalogo">Catalogo</a></li>
-        <li><a href="#recensioni">Recensioni (35)</a></li>
-        <li><a href="#metodo">Standard Qualità</a></li>
-        <li><a href="#contatti">Canali &amp; Contatti</a></li>
-      </ul>
-      <a href="https://linktr.ee/stranostore" target="_blank" rel="noopener" class="nav-cta">Linktree &amp; Shop ↗</a>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-inner">
-      <div>
-        <div class="hero-badges">
-          <span class="hero-pill gold">★ 5,0★ Subito • 4,8★ Vinted (35 Feedback)</span>
-          <span class="hero-pill">🎬 I pezzi visti su TikTok</span>
-        </div>
-        <h1>Elettronica testata al banco, <span>pronta all'uso.</span></h1>
-        <p>
-          Smartphone, tablet, notebook gaming, console e accessori verificati con competenza tecnica. Oltre 85 annunci gestiti dal 2016 con spedizioni rapide in Italia, Francia, Spagna e Portogallo.
-        </p>
-        <div class="hero-actions">
-          <a href="#catalogo" class="btn btn-primary">Esplora i Pezzi Disponibili</a>
-          <a href="https://linktr.ee/stranostore" target="_blank" rel="noopener" class="btn btn-glass">TikTok • Vinted • Subito ↗</a>
-        </div>
-      </div>
-
-      <div class="hero-panel">
-        <div class="panel-title">Perché acquistare da StranoStore</div>
-        <div class="check-row">
-          <div class="check-badge">✓</div>
-          <div>
-            <h4>Reputazione Verificata su Subito e Vinted</h4>
-            <p>35 recensioni complessive (5,0/5 su Subito e 4,8/5 dagli utenti Vinted) su notebook RTX, console, tablet e top di gamma.</p>
-          </div>
-        </div>
-        <div class="check-row">
-          <div class="check-badge">✓</div>
-          <div>
-            <h4>Test Visibili in Video &amp; al Banco</h4>
-            <p>Ogni dispositivo viene testato sotto carico, controllato nelle porte/batteria e ripristinato senza blocchi iCloud o Google.</p>
-          </div>
-        </div>
-        <div class="check-row">
-          <div class="check-badge">✓</div>
-          <div>
-            <h4>Spedizione Protetta &amp; Acquisto Tutelato</h4>
-            <p>Imballaggio rinforzato in scatola rigida e acquisto sicuro tramite TuttoSubito, Vinted o prenotazione via email.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Barra Statistiche Verificate -->
-  <div class="stats-strip">
-    <div class="stats-inner">
-      <div class="stat-item">
-        <span class="stat-num gold">35 Feedback</span>
-        <span class="stat-label">5,0★ Subito &amp; 4,8★ Vinted</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">Dal 2016</span>
-        <span class="stat-label">10 Anni di Attività</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">Italia &amp; UE</span>
-        <span class="stat-label">Spedizioni in IT, FR, ES, PT</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">&lt; 1 Ora</span>
-        <span class="stat-label">Tempo Medio di Risposta</span>
-      </div>
-    </div>
-  </div>
-
-  <main class="container" id="catalogo">
-    <div class="controls-bar">
-      <div class="cat-pills" id="category-filters">
-        <button class="cat-btn active" data-cat="Tutti">Tutti</button>
-        <button class="cat-btn" data-cat="Smartphone & Tablet">Smartphone &amp; Tablet</button>
-        <button class="cat-btn" data-cat="PC & Gaming">PC &amp; Gaming</button>
-        <button class="cat-btn" data-cat="Console & Accessori">Console &amp; Accessori</button>
-      </div>
-
-      <div class="search-sort">
-        <input type="text" id="search-input" class="search-input" placeholder="Cerca modello o specifica..." />
-        <select id="sort-select" class="sort-select">
-          <option value="featured">Ordina: In evidenza</option>
-          <option value="price-asc">Prezzo: crescente</option>
-          <option value="price-desc">Prezzo: decrescente</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="results-meta">
-      <span id="results-count">Caricamento catalogo...</span>
-      <span>Dispositivi testati e garantiti conformi alla descrizione</span>
-    </div>
-
-    <div class="products-grid" id="products-grid"></div>
-  </main>
-
-  <!-- Sezione Recensioni Reali Verificate -->
-  <section class="reviews-section" id="recensioni">
-    <div class="section-head">
-      <span>Feedback Verificati • Subito &amp; Vinted</span>
-      <h2>Cosa dicono chi ha fatto affari con StranoStore</h2>
-      <p>Recensioni reali lasciate da acquirenti e venditori in Italia ed Europa su hardware gaming, notebook, monitor e dispositivi mobili.</p>
-    </div>
-
-    <div class="reviews-grid">
-      <div class="review-card">
-        <div>
-          <div class="review-top">
-            <span class="stars">★★★★★ 5,0</span>
-            <span class="verified-tag">Subito • TuttoSubito</span>
-          </div>
-          <p class="review-quote" style="margin-top: 12px;">
-            “Tutto perfetto e corrispondente alla descrizione.”
-          </p>
-        </div>
-        <div class="review-meta">
-          <strong>Antonina S. • Acquirente</strong>
-          Notebook Gaming i7-12700H RTX 3060
-        </div>
-      </div>
-
-      <div class="review-card">
-        <div>
-          <div class="review-top">
-            <span class="stars">★★★★★ 5,0</span>
-            <span class="verified-tag">Subito • TuttoSubito</span>
-          </div>
-          <p class="review-quote" style="margin-top: 12px;">
-            “Gentilissimo e veloce a spedire, consiglio vivamente.”
-          </p>
-        </div>
-        <div class="review-meta">
-          <strong>Eduard • Acquirente</strong>
-          AOC Monitor 27" Curvo 240Hz
-        </div>
-      </div>
-
-      <div class="review-card">
-        <div>
-          <div class="review-top">
-            <span class="stars">★★★★★ 5,0</span>
-            <span class="verified-tag vinted">Vinted • Spedizione Rapida</span>
-          </div>
-          <p class="review-quote" style="margin-top: 12px;">
-            “Tutto perfetto! Spedizione veloce e prodotto conforme alla descrizione!”
-          </p>
-        </div>
-        <div class="review-meta">
-          <strong>Silvia • Acquirente Verificata</strong>
-          Ordine concluso su Vinted
-        </div>
-      </div>
-
-      <div class="review-card">
-        <div>
-          <div class="review-top">
-            <span class="stars">★★★★★ 5,0</span>
-            <span class="verified-tag vinted">Vinted • Francia</span>
-          </div>
-          <p class="review-quote" style="margin-top: 12px;">
-            “Articolo corrispondente alla foto. Scambio e assistenza molto apprezzabili. Grazie di tutto!”
-          </p>
-        </div>
-        <div class="review-meta">
-          <strong>Susana • Acquirente Internazionale (FR)</strong>
-          Spedizione Europea Verificata
-        </div>
-      </div>
-
-      <div class="review-card">
-        <div>
-          <div class="review-top">
-            <span class="stars">★★★★★ 5,0</span>
-            <span class="verified-tag">Subito • TuttoSubito</span>
-          </div>
-          <p class="review-quote" style="margin-top: 12px;">
-            “È stato super disponibile e soprattutto molto paziente.”
-          </p>
-        </div>
-        <div class="review-meta">
-          <strong>Mattia • Acquirente</strong>
-          MSI PC Gaming 240Hz 32GB RAM
-        </div>
-      </div>
-
-      <div class="review-card">
-        <div>
-          <div class="review-top">
-            <span class="stars">★★★★★ 5,0</span>
-            <span class="verified-tag vinted">Vinted • Italia</span>
-          </div>
-          <p class="review-quote" style="margin-top: 12px;">
-            “Articolo come nuovo e spedizione veloce.”
-          </p>
-        </div>
-        <div class="review-meta">
-          <strong>Andrea F. • Acquirente Verificato</strong>
-          Ordine concluso su Vinted
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sezione Metodo -->
-  <section class="container" id="metodo">
-    <div class="section-head">
-      <span>Controllo Qualità</span>
-      <h2>Il Metodo StranoStore</h2>
-    </div>
-    <div class="process-grid">
-      <div class="process-card">
-        <div class="process-num">01</div>
-        <h3>Diagnostica Elettronica</h3>
-        <p>Verifica completa di scheda madre, porte USB/Type-C, ricarica, pannello display, sensori e stabilità sotto stress.</p>
-      </div>
-      <div class="process-card">
-        <div class="process-num">02</div>
-        <h3>Pulizia &amp; Manutenzione</h3>
-        <p>Igienizzazione accurata della scocca, pulizia dissipatori e controllo temperature su notebook, PC e console.</p>
-      </div>
-      <div class="process-card">
-        <div class="process-num">03</div>
-        <h3>Scatola Rigida &amp; Protezione Antiurto</h3>
-        <p>Ogni spedizione in Italia o Europa viene imballata in scatola rigida con pluriball e tracciamento completo.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contatti & Canali Ufficiali -->
-  <section class="container" id="contatti" style="padding-top: 10px;">
-    <div class="contact-box">
-      <h2>I nostri canali ufficiali e contatto diretto</h2>
-      <p>
-        Segui i test su TikTok, acquista in sicurezza tramite Vinted e Subito oppure scrivimi via email per prenotare un articolo o richiedere foto dettagliate.
-      </p>
-      <div class="channels-row">
-        <a href="mailto:Stranofrancesco10@gmail.com?subject=Richiesta%20informazioni%20StranoStore" class="email-pill">
-          ✉️ Stranofrancesco10@gmail.com
-        </a>
-        <a href="https://linktr.ee/stranostore" target="_blank" rel="noopener" class="email-pill">
-          🔗 Tutti i Link (TikTok • Vinted • Subito) ↗
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p><strong>StranoStore Tech</strong> • Attivo dal 2016 • 35 Recensioni Verificate (Subito 5,0★ &amp; Vinted 4,8★)</p>
-    <p style="margin-top: 4px;">Contatto diretto: Stranofrancesco10@gmail.com</p>
-    <button class="admin-trigger" id="footer-admin-btn" onclick="openLoginModal()">🔒 Area Admin</button>
-  </footer>
-
-  <!-- Modal Dettaglio Prodotto -->
-  <div class="modal-backdrop" id="product-modal" onclick="closeModalOnBg(event, 'product-modal')">
-    <div class="modal-card">
-      <div class="modal-header">
-        <strong id="modal-cat" style="color: var(--primary); font-size: 0.85rem; text-transform: uppercase;">Categoria</strong>
-        <button class="modal-close" onclick="closeModal('product-modal')">✕</button>
-      </div>
-      <div class="modal-body" id="modal-body-content"></div>
-    </div>
-  </div>
-
-  <!-- Modal Login Admin -->
-  <div class="modal-backdrop" id="login-modal" onclick="closeModalOnBg(event, 'login-modal')">
-    <div class="modal-card" style="max-width: 420px;">
-      <div class="modal-header">
-        <strong>🔐 Accesso Pannello Gestione</strong>
-        <button class="modal-close" onclick="closeModal('login-modal')">✕</button>
-      </div>
-      <form class="modal-body" onsubmit="handleAdminLogin(event)">
-        <div>
-          <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:4px;">Nome Utente</label>
-          <input type="text" id="login-user" required placeholder="Inserisci nome utente" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;" />
-        </div>
-        <div>
-          <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:4px;">Password</label>
-          <input type="password" id="login-pass" required placeholder="Inserisci password" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;" />
-        </div>
-        <p id="login-error" style="color:#dc2626; font-size:0.82rem; font-weight:600; display:none;">Credenziali non valide.</p>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Accedi al Pannello</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal Crea / Modifica Annuncio -->
-  <div class="modal-backdrop" id="editor-modal" onclick="closeModalOnBg(event, 'editor-modal')">
-    <div class="modal-card">
-      <div class="modal-header">
-        <strong id="editor-modal-title">Nuovo Annuncio</strong>
-        <button class="modal-close" onclick="closeModal('editor-modal')">✕</button>
-      </div>
-      <form class="modal-body" onsubmit="saveProductFromEditor(event)">
-        <input type="hidden" id="edit-id" value="" />
-
-        <div class="admin-form">
-          <div class="full">
-            <label>Titolo Dispositivo *</label>
-            <input type="text" id="ed-title" required placeholder="Es. Apple iPad Pro 11 (2018) 64GB Wi-Fi" />
-          </div>
-
-          <div>
-            <label>Categoria *</label>
-            <select id="ed-cat">
-              <option value="Smartphone & Tablet">Smartphone &amp; Tablet</option>
-              <option value="PC & Gaming">PC &amp; Gaming</option>
-              <option value="Console & Accessori">Console &amp; Accessori</option>
-            </select>
-          </div>
-
-          <div>
-            <label>Stato Disponibilità *</label>
-            <select id="ed-status">
-              <option value="Disponibile">Disponibile</option>
-              <option value="In Arrivo">In Arrivo</option>
-              <option value="Venduto">Venduto</option>
-            </select>
-          </div>
-
-          <div>
-            <label>Prezzo di Vendita (€) *</label>
-            <input type="number" id="ed-price" required placeholder="245" />
-          </div>
-
-          <div>
-            <label>Prezzo Riferimento barrato (€ - opzionale)</label>
-            <input type="number" id="ed-oldprice" placeholder="310" />
-          </div>
-
-          <div>
-            <label>Grado / Stato Batteria</label>
-            <input type="text" id="ed-grade" placeholder="Grado A • Batteria 94%" />
-          </div>
-
-          <div>
-            <label>Icona segnaposto (se senza foto)</label>
-            <select id="ed-devicetype">
-              <option value="phone">Smartphone</option>
-              <option value="tablet">Tablet / iPad</option>
-              <option value="console">Console / Gaming</option>
-              <option value="accessory">Accessorio / Penna / Altro</option>
-            </select>
-          </div>
-
-          <!-- Caricamento Foto -->
-          <div class="full">
-            <label>📸 Foto dell'articolo (Carica da PC/Telefono oppure inserisci URL/nome file)</label>
-            <div class="upload-zone">
-              <input type="file" id="ed-photo-files" accept="image/*" multiple onchange="handlePhotoFiles(event)" />
-              <div style="display:flex; gap:8px;">
-                <input type="text" id="ed-photo-url" placeholder="Oppure incolla link foto / nome file GitHub (es. ipad.jpg)" />
-                <button type="button" class="adm-btn adm-btn-blue" onclick="addPhotoUrl()">+ Aggiungi</button>
-              </div>
-              <div class="preview-strip" id="ed-photo-previews"></div>
-              <span class="hint-text">Puoi caricare più foto: la prima sarà la copertina principale dell'annuncio.</span>
-            </div>
-          </div>
-
-          <!-- Caricamento Video -->
-          <div class="full">
-            <label>🎬 Video Test / Dimostrazione (Carica file MP4 oppure incolla link TikTok / YouTube / MP4)</label>
-            <div class="upload-zone">
-              <input type="file" id="ed-video-file" accept="video/mp4,video/webm,video/*" onchange="handleVideoFile(event)" />
-              <input type="text" id="ed-video-url" placeholder="Oppure incolla link video TikTok (es. https://www.tiktok.com/@stranostore/video/...) o file .mp4" />
-              <div id="ed-video-status" class="hint-text"></div>
-            </div>
-          </div>
-
-          <div class="full">
-            <label>Specifiche brevi (separate da virgola)</label>
-            <input type="text" id="ed-specs" placeholder="64 GB, Display 120Hz, Face ID OK, No iCloud" />
-          </div>
-
-          <div class="full">
-            <label>Controlli diagnostici eseguiti (uno per riga)</label>
-            <textarea id="ed-diag" rows="3" placeholder="Display testato senza graffi&#10;Batteria verificata al 94%&#10;Ripristinato e libero da iCloud"></textarea>
-          </div>
-
-          <div class="full">
-            <label>Link diretto annuncio Subito / Vinted (se vuoto usa il tuo Linktree)</label>
-            <input type="url" id="ed-url" placeholder="https://www.subito.it/... oppure https://www.vinted.it/..." />
-          </div>
-
-          <div class="full">
-            <label>Descrizione dettagliata</label>
-            <textarea id="ed-desc" rows="2" placeholder="Dispositivo testato al banco, completamente ripristinato..."></textarea>
-          </div>
-        </div>
-
-        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
-          <button type="button" class="btn" style="background:#e2e8f0; color:#0f172a;" onclick="closeModal('editor-modal')">Annulla</button>
-          <button type="submit" class="btn btn-primary">💾 Salva Annuncio</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-<script>
-  // Cattura il template HTML pulito prima del rendering per l'esportazione su GitHub
-  const CLEAN_TEMPLATE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-
-  const ADMIN_USER = "zekys";
-  const ADMIN_PASS = "zekys142";
-  const STORAGE_KEY_PRODUCTS = "stranostore_products_v2";
-  const STORAGE_KEY_AUTH = "stranostore_admin_logged";
-
-  const STORE_EMAIL = "Stranofrancesco10@gmail.com";
-  const LINKTREE_URL = "https://linktr.ee/stranostore";
-
-  // === START_PRODUCTS_DATA ===
-  const DEFAULT_PRODUCTS = [
-    {
-      id: 1,
-      title: "Apple iPad Pro 11\" (2018) 64GB Wi-Fi",
-      category: "Smartphone & Tablet",
-      status: "In Arrivo",
-      grade: "Grado A • Batteria 94%",
-      price: 245,
-      oldPrice: 310,
-      images: ["ipad.png"],
-      videoUrl: "",
-      deviceType: "tablet",
-      specs: ["64 GB", "Display ProMotion 120Hz", "Batteria 94%", "No iCloud"],
-      diagnostics: [
-        "Display Liquid Retina senza crepe o pixel bruciati",
-        "Face ID e fotocamere testate",
-        "Batteria verificata al 94% di capacità reale",
-        "Porta USB-C e ricarica rapida OK",
-        "Ripristinato e scollegato da iCloud"
-      ],
-      description: "iPad Pro 11 pollici in condizioni eccellenti, ideale per studio, lavoro e disegno. Completo di diagnostica hardware e completamente ripristinato.",
-      marketplaceUrl: ""
-    },
-    {
-      id: 2,
-      title: "Apple Pencil (2ª Generazione) Originale",
-      category: "Console & Accessori",
-      status: "In Arrivo",
-      grade: "Come Nuova",
-      price: 59,
-      oldPrice: 89,
-      images: ["pencil.png"],
-      videoUrl: "",
-      deviceType: "accessory",
-      specs: ["Aggancio Magnetico", "Ricarica Wireless", "Doppio Tap", "Punta Integra"],
-      diagnostics: [
-        "Accoppiamento magnetico istantaneo verificato",
-        "Sensibilità alla pressione e inclinazione testata",
-        "Ricarica induttiva regolare",
-        "Punta originale in ottimo stato"
-      ],
-      description: "Apple Pencil di seconda generazione originale Apple, testata su iPad Pro. Nessun segno di usura rilevante.",
-      marketplaceUrl: ""
-    },
-    {
-      id: 3,
-      title: "Sony PlayStation 4 Slim 500GB + DualShock 4",
-      category: "Console & Accessori",
-      status: "Disponibile",
-      grade: "Revisionata • Silenziosa",
-      price: 129,
-      oldPrice: 165,
-      images: ["ps4.png"],
-      videoUrl: "",
-      deviceType: "console",
-      specs: ["500 GB", "1 Controller Originale", "Cavi Inclusi", "Pulizia Interna"],
-      diagnostics: [
-        "Lettore Blu-Ray testato con dischi originali",
-        "Pulizia interna ventola e dissipatore eseguita",
-        "Uscita HDMI e porte USB funzionanti",
-        "Controller DualShock 4 senza drift sugli analogici"
-      ],
-      description: "Console PS4 Slim revisionata internamente per garantire silenziosità e temperature ottimali. Pronta da collegare alla TV.",
-      marketplaceUrl: ""
-    },
-    {
-      id: 4,
-      title: "Apple iPhone 11 Pro Max 256GB",
-      category: "Smartphone & Tablet",
-      status: "Disponibile",
-      grade: "Grado A • 256 GB",
-      price: 215,
-      oldPrice: 280,
-      images: ["iphone.png"],
-      videoUrl: "",
-      deviceType: "phone",
-      specs: ["256 GB", "Display OLED 6.5\"", "Face ID OK", "No Blocchi"],
-      diagnostics: [
-        "Schermo Super Retina XDR originale e reattivo",
-        "Face ID e tripla fotocamera testati",
-        "Altoparlanti stereo e microfoni puliti",
-        "IMEI pulito e libero da account iCloud"
-      ],
-      description: "iPhone 11 Pro Max versione capiente da 256GB. Testato in ogni componente e pronto per qualsiasi SIM.",
-      marketplaceUrl: ""
-    }
-  ];
-  // === END_PRODUCTS_DATA ===
-
-  let PRODUCTS = loadProducts();
-  let isAdminLoggedIn = localStorage.getItem(STORAGE_KEY_AUTH) === "true";
-  let editorPhotos = [];
-  let editorVideoData = "";
-
-  let activeCategory = "Tutti";
-  let searchQuery = "";
-  let sortOrder = "featured";
-
-  function loadProducts() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-  }
-
-  function persistProducts() {
-    try {
-      localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(PRODUCTS));
-    } catch (e) {
-      alert("Attenzione: spazio locale del browser pieno (probabilmente per un video molto pesante). Usa 'Scarica index.html Aggiornato' per salvare tutto nel file, oppure inserisci il link TikTok del video.");
+      await pushCatalogToGitHub(false);
+    } catch (err) {
+      showToast("❌ " + err.message, 6500);
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "💾 Salva e Pubblica Online";
     }
   }
 
-  function updateAdminUI() {
-    const ribbon = document.getElementById("admin-ribbon");
-    const footerBtn = document.getElementById("footer-admin-btn");
-    if (isAdminLoggedIn) {
-      ribbon.classList.add("visible");
-      document.body.classList.add("is-admin");
-      footerBtn.textContent = "🛠️ Pannello Admin Attivo (zekys)";
-    } else {
-      ribbon.classList.remove("visible");
-      document.body.classList.remove("is-admin");
-      footerBtn.textContent = "🔒 Area Admin";
-    }
-    renderProducts();
-  }
-
-  function openLoginModal() {
-    if (isAdminLoggedIn) {
-      openEditorModal(null);
-      return;
-    }
-    document.getElementById("login-error").style.display = "none";
-    document.getElementById("login-user").value = "";
-    document.getElementById("login-pass").value = "";
-    document.getElementById("login-modal").classList.add("open");
-  }
-
-  function handleAdminLogin(e) {
-    e.preventDefault();
-    const u = document.getElementById("login-user").value.trim();
-    const p = document.getElementById("login-pass").value.trim();
-    if (u === ADMIN_USER && p === ADMIN_PASS) {
-      isAdminLoggedIn = true;
-      localStorage.setItem(STORAGE_KEY_AUTH, "true");
-      closeModal("login-modal");
-      updateAdminUI();
-    } else {
-      document.getElementById("login-error").style.display = "block";
-    }
-  }
-
-  function logoutAdmin() {
-    isAdminLoggedIn = false;
-    localStorage.removeItem(STORAGE_KEY_AUTH);
-    updateAdminUI();
-  }
-
-  function resetToDefaultProducts() {
-    if (!confirm("Vuoi ripristinare gli annunci originali salvati nel codice?")) return;
-    localStorage.removeItem(STORAGE_KEY_PRODUCTS);
-    PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-    renderProducts();
-  }
-
-  // Esporta l'intero file index.html pronto da caricare su GitHub
-  function exportUpdatedHtml() {
-    const startMarker = "// === START_PRODUCTS_DATA ===";
-    const endMarker = "// === END_PRODUCTS_DATA ===";
-    const sIdx = CLEAN_TEMPLATE_HTML.indexOf(startMarker);
-    const eIdx = CLEAN_TEMPLATE_HTML.indexOf(endMarker);
-
-    if (sIdx === -1 || eIdx === -1) {
-      alert("Errore durante la generazione del file.");
-      return;
-    }
-
-    const newBlock = `${startMarker}\n  const DEFAULT_PRODUCTS = ${JSON.stringify(PRODUCTS, null, 2)};\n  `;
-    const finalHtml = CLEAN_TEMPLATE_HTML.slice(0, sIdx) + newBlock + CLEAN_TEMPLATE_HTML.slice(eIdx);
-
-    const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "index.html";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }
-
-  // =========================================================================
-  // EDITOR ANNUNCI (CREA / MODIFICA / FOTO / VIDEO)
-  // =========================================================================
-  function openEditorModal(productId) {
-    if (!isAdminLoggedIn) return;
-    const isEdit = productId !== null;
-    document.getElementById("editor-modal-title").textContent = isEdit ? "✏️ Modifica Annuncio" : "➕ Crea Nuovo Annuncio";
-    document.getElementById("edit-id").value = isEdit ? productId : "";
-
-    if (isEdit) {
-      const p = PRODUCTS.find(item => item.id === productId);
-      if (!p) return;
-      document.getElementById("ed-title").value = p.title || "";
-      document.getElementById("ed-cat").value = p.category || "Smartphone & Tablet";
-      document.getElementById("ed-status").value = p.status || "Disponibile";
-      document.getElementById("ed-price").value = p.price || "";
-      document.getElementById("ed-oldprice").value = p.oldPrice || "";
-      document.getElementById("ed-grade").value = p.grade || "";
-      document.getElementById("ed-devicetype").value = p.deviceType || "phone";
-      document.getElementById("ed-specs").value = (p.specs || []).join(", ");
-      document.getElementById("ed-diag").value = (p.diagnostics || []).join("\n");
-      document.getElementById("ed-url").value = p.marketplaceUrl || "";
-      document.getElementById("ed-desc").value = p.description || "";
-      editorPhotos = Array.isArray(p.images) ? [...p.images] : (p.image ? [p.image] : []);
-      editorVideoData = p.videoUrl || "";
-      document.getElementById("ed-video-url").value = editorVideoData.startsWith("data:") ? "" : editorVideoData;
-      document.getElementById("ed-video-status").textContent = editorVideoData
-        ? (editorVideoData.startsWith("data:") ? "✓ File video caricato e allegato all'annuncio." : "✓ Link video collegato.")
-        : "";
-    } else {
-      document.getElementById("ed-title").value = "";
-      document.getElementById("ed-cat").value = "Smartphone & Tablet";
-      document.getElementById("ed-status").value = "Disponibile";
-      document.getElementById("ed-price").value = "";
-      document.getElementById("ed-oldprice").value = "";
-      document.getElementById("ed-grade").value = "Grado A • Testato";
-      document.getElementById("ed-devicetype").value = "phone";
-      document.getElementById("ed-specs").value = "";
-      document.getElementById("ed-diag").value = "Hardware e connettori verificati al banco\nPulizia e igienizzazione completata\nLibero da account o blocchi";
-      document.getElementById("ed-url").value = "";
-      document.getElementById("ed-desc").value = "";
-      editorPhotos = [];
-      editorVideoData = "";
-      document.getElementById("ed-video-url").value = "";
-      document.getElementById("ed-video-status").textContent = "";
-    }
-
-    document.getElementById("ed-photo-files").value = "";
-    document.getElementById("ed-video-file").value = "";
-    renderEditorPhotoPreviews();
-    document.getElementById("editor-modal").classList.add("open");
-  }
-
-  function compressImageFile(file) {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxW = 900;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxW) {
-            h = Math.round((h * maxW) / w);
-            w = maxW;
-          }
-          const c = document.createElement("canvas");
-          c.width = w;
-          c.height = h;
-          const ctx = c.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          resolve(c.toDataURL("image/jpeg", 0.82));
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  async function handlePhotoFiles(e) {
-    const files = Array.from(e.target.files || []);
-    for (const f of files) {
-      const dataUrl = await compressImageFile(f);
-      editorPhotos.push(dataUrl);
-    }
-    renderEditorPhotoPreviews();
-  }
-
-  function addPhotoUrl() {
-    const val = document.getElementById("ed-photo-url").value.trim();
-    if (!val) return;
-    editorPhotos.push(val);
-    document.getElementById("ed-photo-url").value = "";
-    renderEditorPhotoPreviews();
-  }
-
-  function removeEditorPhoto(idx) {
-    editorPhotos.splice(idx, 1);
-    renderEditorPhotoPreviews();
-  }
-
-  function renderEditorPhotoPreviews() {
-    const box = document.getElementById("ed-photo-previews");
-    box.innerHTML = editorPhotos.map((src, i) => `
-      <div class="preview-chip" title="${i === 0 ? 'Copertina' : 'Foto ' + (i + 1)}">
-        <img src="${src}" alt="Foto ${i + 1}" />
-        <button type="button" onclick="removeEditorPhoto(${i})">✕</button>
-      </div>
-    `).join("");
-  }
-
-  function handleVideoFile(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const statusEl = document.getElementById("ed-video-status");
-    statusEl.textContent = "Caricamento video in corso...";
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      editorVideoData = ev.target.result;
-      statusEl.textContent = `✓ Video "${file.name}" caricato (${(file.size / (1024 * 1024)).toFixed(1)} MB).`;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function saveProductFromEditor(e) {
-    e.preventDefault();
-    const editIdVal = document.getElementById("edit-id").value;
-    const title = document.getElementById("ed-title").value.trim();
-    const category = document.getElementById("ed-cat").value;
-    const status = document.getElementById("ed-status").value;
-    const price = Number(document.getElementById("ed-price").value) || 0;
-    const oldPriceRaw = document.getElementById("ed-oldprice").value.trim();
-    const oldPrice = oldPriceRaw ? Number(oldPriceRaw) : null;
-    const grade = document.getElementById("ed-grade").value.trim() || "Grado A • Testato";
-    const deviceType = document.getElementById("ed-devicetype").value;
-    const specs = document.getElementById("ed-specs").value
-      .split(",")
-      .map(s => s.trim())
-      .filter(Boolean);
-    const diagnostics = document.getElementById("ed-diag").value
-      .split("\n")
-      .map(s => s.trim())
-      .filter(Boolean);
-    const marketplaceUrl = document.getElementById("ed-url").value.trim();
-    const description = document.getElementById("ed-desc").value.trim() || "Dispositivo verificato al banco e pronto all'uso.";
-
-    const typedVideoUrl = document.getElementById("ed-video-url").value.trim();
-    const finalVideoUrl = typedVideoUrl || editorVideoData || "";
-
-    const itemObj = {
-      id: editIdVal ? Number(editIdVal) : (PRODUCTS.reduce((m, p) => Math.max(m, p.id), 0) + 1),
-      title,
-      category,
-      status,
-      grade,
-      price,
-      oldPrice,
-      images: [...editorPhotos],
-      videoUrl: finalVideoUrl,
-      deviceType,
-      specs: specs.length ? specs : ["Testato OK"],
-      diagnostics: diagnostics.length ? diagnostics : ["Testato al banco"],
-      description,
-      marketplaceUrl
-    };
-
-    if (editIdVal) {
-      const idx = PRODUCTS.findIndex(p => p.id === Number(editIdVal));
-      if (idx !== -1) PRODUCTS[idx] = itemObj;
-    } else {
-      PRODUCTS.unshift(itemObj);
-    }
-
-    persistProducts();
-    closeModal("editor-modal");
-    renderProducts();
-  }
-
-  function deleteProduct(id) {
+  async function deleteProduct(id) {
     if (!isAdminLoggedIn) return;
     const p = PRODUCTS.find(item => item.id === id);
     if (!p) return;
-    if (!confirm(`Vuoi eliminare definitivamente "${p.title}"?`)) return;
+    if (!confirm(`Vuoi eliminare "${p.title}" e aggiornare subito il sito online?`)) return;
     PRODUCTS = PRODUCTS.filter(item => item.id !== id);
-    persistProducts();
     renderProducts();
+    await pushCatalogToGitHub(false);
   }
 
   // =========================================================================
