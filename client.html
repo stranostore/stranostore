@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FarmWorld Client v0.2</title>
+  <title>FarmWorld Client - Pixel RPG Edition</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,9 +12,9 @@
       user-select: none;
     }
     body {
-      background: #0f172a;
-      color: #f1f5f9;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #141b24;
+      color: #f8fafc;
+      font-family: 'Courier New', Courier, monospace;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -22,11 +22,11 @@
       overflow: hidden;
     }
 
-    /* Barra titolo stile client desktop */
+    /* Barra titolo finestra */
     #client-titlebar {
       width: 100%;
-      background: #020617;
-      border-bottom: 1px solid #334155;
+      background: #0b0f15;
+      border-bottom: 2px solid #2b384b;
       padding: 6px 14px;
       display: flex;
       justify-content: space-between;
@@ -40,23 +40,25 @@
     .save-btn {
       background: #2563eb;
       color: #fff;
-      border: none;
-      padding: 4px 10px;
-      border-radius: 5px;
+      border: 2px solid #1d4ed8;
+      padding: 3px 10px;
+      border-radius: 4px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
     }
     .save-btn:hover {
       background: #3b82f6;
     }
 
-    /* HUD Superiore */
+    /* HUD Superiore stile RPG */
     #hud-top {
       width: 960px;
       max-width: 99vw;
-      background: #1e252d;
-      border: 2px solid #334155;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 4px solid #1e293b;
       border-bottom: none;
       margin-top: 6px;
       border-radius: 8px 8px 0 0;
@@ -65,6 +67,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
+      font-weight: 700;
     }
     .stats-group {
       display: flex;
@@ -74,16 +77,15 @@
     .stat-box {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 600;
+      gap: 5px;
     }
     .bar-bg {
-      width: 85px;
+      width: 82px;
       height: 11px;
-      background: #0f172a;
-      border-radius: 6px;
+      background: #cbd5e1;
+      border: 2px solid #1e293b;
+      border-radius: 2px;
       overflow: hidden;
-      border: 1px solid #475569;
     }
     .bar-fill {
       height: 100%;
@@ -92,39 +94,75 @@
     .res-group {
       display: flex;
       gap: 14px;
-      font-weight: 700;
-      color: #e2e8f0;
+      background: #e2e8f0;
+      padding: 3px 10px;
+      border-radius: 4px;
+      border: 2px solid #94a3b8;
     }
     .day-badge {
-      background: #2b3544;
+      background: #1e293b;
+      color: #fde047;
       padding: 4px 10px;
-      border-radius: 6px;
-      color: #fbbf24;
-      font-weight: 700;
+      border-radius: 4px;
     }
 
-    /* Area Canvas */
+    /* Area Gioco */
     #canvas-wrap {
       position: relative;
       width: 960px;
       max-width: 99vw;
-      border: 2px solid #334155;
-      background: #2d5a27;
+      border-left: 4px solid #1e293b;
+      border-right: 4px solid #1e293b;
+      background: #58a848;
     }
     canvas {
       display: block;
       width: 100%;
       height: auto;
       cursor: crosshair;
+      image-rendering: pixelated;
     }
 
-    /* Barra Strumenti e Crafting Inferiore */
+    /* Box dialoghi stile Pokémon in basso sul canvas */
+    #rpg-dialog {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 640px;
+      max-width: 92%;
+      background: #ffffff;
+      color: #0f172a;
+      border: 4px solid #1e293b;
+      outline: 2px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dialog-arrow {
+      color: #dc2626;
+      animation: bounce 0.6s infinite alternate;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(3px); }
+    }
+
+    /* Barra Strumenti Inferiore */
     #hud-bottom {
       width: 960px;
       max-width: 99vw;
-      background: #1e252d;
-      border: 2px solid #334155;
-      border-top: none;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 4px solid #1e293b;
       border-radius: 0 0 8px 8px;
       padding: 7px 12px;
       display: flex;
@@ -137,64 +175,55 @@
       gap: 6px;
     }
     .slot-btn {
-      background: #29323d;
+      background: #e2e8f0;
       border: 2px solid #475569;
-      color: #fff;
-      padding: 5px 9px;
-      border-radius: 7px;
+      color: #0f172a;
+      padding: 5px 8px;
+      border-radius: 5px;
       cursor: pointer;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
+      font-family: inherit;
       display: flex;
       flex-direction: column;
       align-items: center;
       min-width: 78px;
     }
     .slot-btn.active {
-      border-color: #38bdf8;
-      background: #1e3a5f;
+      border-color: #dc2626;
+      background: #fee2e2;
+      box-shadow: inset 0 -2px 0 #dc2626;
     }
     .slot-btn small {
       font-size: 10px;
-      color: #94a3b8;
+      color: #475569;
     }
     .craft-btn {
-      background: #3f2e21;
-      border: 2px solid #78553a;
-      color: #fde68a;
-      padding: 5px 9px;
-      border-radius: 7px;
+      background: #fef3c7;
+      border: 2px solid #b45309;
+      color: #78350f;
+      padding: 5px 8px;
+      border-radius: 5px;
       cursor: pointer;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
+      font-family: inherit;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
+    .craft-btn:hover {
+      background: #fde68a;
+    }
     .craft-btn small {
       font-size: 10px;
-      color: #cbd5e1;
+      color: #92400e;
     }
 
-    #toast {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid #475569;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      color: #f8fafc;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
     #gameover-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(10, 12, 16, 0.88);
+      background: rgba(10, 14, 20, 0.9);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -203,17 +232,18 @@
       z-index: 20;
     }
     #gameover-overlay h2 {
-      font-size: 30px;
+      font-size: 28px;
       color: #ef4444;
     }
     #gameover-overlay button {
       background: #22c55e;
       color: #052e16;
-      border: none;
+      border: 3px solid #14532d;
       padding: 10px 22px;
       font-size: 15px;
-      font-weight: 700;
-      border-radius: 8px;
+      font-weight: 800;
+      font-family: inherit;
+      border-radius: 6px;
       cursor: pointer;
     }
   </style>
@@ -221,22 +251,22 @@
 <body>
 
   <div id="client-titlebar">
-    <div>🌾 <strong>FarmWorld Client v0.2</strong> — Connesso come: <strong id="client-player-name">Ospite</strong></div>
+    <div>🌾 <strong>FarmWorld Pixel RPG v0.3</strong> — Allenatore: <strong id="client-player-name">Ospite</strong></div>
     <div>
-      <button class="save-btn" onclick="saveProgress(true)">💾 Salva Partita</button>
+      <button class="save-btn" onclick="saveProgress(true)">💾 SALVA PARTITA</button>
     </div>
   </div>
 
   <div id="hud-top">
     <div class="stats-group">
-      <div class="stat-box">❤️
-        <div class="bar-bg"><div id="bar-hp" class="bar-fill" style="width:100%; background:#ef4444;"></div></div>
+      <div class="stat-box">❤️ PS
+        <div class="bar-bg"><div id="bar-hp" class="bar-fill" style="width:100%; background:#22c55e;"></div></div>
       </div>
-      <div class="stat-box">🍖
+      <div class="stat-box">🍖 Fame
         <div class="bar-bg"><div id="bar-hunger" class="bar-fill" style="width:100%; background:#f59e0b;"></div></div>
       </div>
-      <div class="stat-box">⚡
-        <div class="bar-bg"><div id="bar-energy" class="bar-fill" style="width:100%; background:#38bdf8;"></div></div>
+      <div class="stat-box">⚡ Energia
+        <div class="bar-bg"><div id="bar-energy" class="bar-fill" style="width:100%; background:#3b82f6;"></div></div>
       </div>
     </div>
 
@@ -247,16 +277,19 @@
       <span>🍎 <span id="res-food">2</span></span>
     </div>
 
-    <div class="day-badge" id="day-display">☀️ Giorno 1</div>
+    <div class="day-badge" id="day-display">☀️ GIORNO 1</div>
   </div>
 
   <div id="canvas-wrap">
-    <canvas id="gameCanvas" width="960" height="540"></canvas>
-    <div id="toast">Usa WASD per muoverti e Clicca per raccogliere/coltivare</div>
+    <canvas id="gameCanvas" width="960" height="528"></canvas>
+    <div id="rpg-dialog">
+      <span id="dialog-text">Usa WASD o le Frecce per esplorare!</span>
+      <span class="dialog-arrow">▼</span>
+    </div>
     <div id="gameover-overlay">
-      <h2>Sei stato sopraffatto!</h2>
+      <h2>SEI ESAUSTO!</h2>
       <p id="gameover-stats">Sei sopravvissuto fino al Giorno 1.</p>
-      <button onclick="resetGame()">Ricomincia Partita</button>
+      <button onclick="resetGame()">RICOMINCIA AVVENTURA</button>
     </div>
   </div>
 
@@ -266,13 +299,13 @@
       <button class="slot-btn" id="tool-1" onclick="selectTool(1)">⛏️ Zappa<small>[2] Ara terra</small></button>
       <button class="slot-btn" id="tool-2" onclick="selectTool(2)">🌱 Semi<small>[3] Pianta</small></button>
       <button class="slot-btn" id="tool-3" onclick="selectTool(3)">💧 Annaffia<small>[4] Crescita</small></button>
-      <button class="slot-btn" id="tool-4" onclick="selectTool(4)">🍎 Mangia<small>[5] +Fame/Vita</small></button>
+      <button class="slot-btn" id="tool-4" onclick="selectTool(4)">🍎 Mangia<small>[5] +PS/Fame</small></button>
     </div>
 
     <div class="crafting">
       <button class="craft-btn" onclick="craftCampfire()">🔥 Falò<small>5🪵 3🪨</small></button>
-      <button class="craft-btn" onclick="craftFence()">🚧 Staccionata<small>3🪵</small></button>
-      <button class="craft-btn" onclick="upgradeTool()">⬆️ Migliora<small>10🪵 8🪨</small></button>
+      <button class="craft-btn" onclick="craftFence()">🚧 Steccato<small>3🪵</small></button>
+      <button class="craft-btn" onclick="upgradeTool()">⬆️ Potenzia<small>10🪵 8🪨</small></button>
     </div>
   </div>
 
@@ -292,19 +325,485 @@
 
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
 
-  const TILE = 40;
-  const COLS = 24;
-  const ROWS = 13;
+  const TILE = 48; // 16x16 pixel scalati x3
+  const COLS = 20;
+  const ROWS = 11;
 
+  // =========================================================
+  // GENERATORE SPRITE PIXEL ART 16-BIT (Stile Pokémon GBA/DS)
+  // =========================================================
+  function bakePixelArt(palette, rows) {
+    const h = rows.length;
+    const w = rows[0].length;
+    const off = document.createElement('canvas');
+    off.width = w;
+    off.height = h;
+    const octx = off.getContext('2d');
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const ch = rows[y][x];
+        if (ch !== '.' && palette[ch]) {
+          octx.fillStyle = palette[ch];
+          octx.fillRect(x, y, 1, 1);
+        }
+      }
+    }
+    return off;
+  }
+
+  const SPRITES = {};
+
+  // 1. Erba base e con fiori (stile percorsi Pokémon)
+  SPRITES.grass1 = bakePixelArt(
+    { g: '#58b048', l: '#6cc458', d: '#489838' },
+    [
+      'gggggggggggggggg',
+      'gglggggggggggggg',
+      'ggggggggggdggggg',
+      'gggggggggggggggg',
+      'gggggdgggggggglg',
+      'gggggggggggggggg',
+      'gggggggggggggggg',
+      'gglggggggggggggg',
+      'ggggggggggggdggg',
+      'gggggggggggggggg',
+      'ggggggdggggggggg',
+      'gggggggggggglggg',
+      'gggggggggggggggg',
+      'ggdggggggggggggg',
+      'gggggggggggggggg',
+      'ggggggggglgggggg'
+    ]
+  );
+
+  SPRITES.grassFlower = bakePixelArt(
+    { g: '#58b048', l: '#6cc458', w: '#ffffff', y: '#facc15', d: '#3c8430' },
+    [
+      'gggggggggggggggg',
+      'gggggggggggggggg',
+      'ggggwggggggggggg',
+      'gggwywgggggggggg',
+      'ggggwggggggggggg',
+      'ggggdggggggwgggg',
+      'ggggggggggwywggg',
+      'gggggggggggwgggg',
+      'gggggggggggggggg',
+      'gggggggggggggggg',
+      'gggwgggggggggggg',
+      'ggwywggggglggggg',
+      'gggwgggggggggggg',
+      'gggggggggggggggg',
+      'gggggggggggggggg',
+      'gggggggggggggggg'
+    ]
+  );
+
+  // 2. Acqua animata (2 frame)
+  SPRITES.water1 = bakePixelArt(
+    { b: '#3890d8', c: '#60b8f0', w: '#d8f4ff' },
+    [
+      'bbbbbbbbbbbbbbbb',
+      'bbwwcbbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbcwwcbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbcwwcbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbcwwcbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbwwcbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbcwwcbb',
+      'bbbbbbbbbbbbbbbb'
+    ]
+  );
+
+  SPRITES.water2 = bakePixelArt(
+    { b: '#3890d8', c: '#60b8f0', w: '#d8f4ff' },
+    [
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbcwwcbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbwwcbbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbcwwcbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbcwwcbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbcwwcbb',
+      'bbbbbbbbbbbbbbbb',
+      'bbbwwcbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb'
+    ]
+  );
+
+  // 3. Terra arata (asciutta e bagnata)
+  SPRITES.soilDry = bakePixelArt(
+    { b: '#a86c3c', d: '#845028', l: '#c4844c' },
+    [
+      'dddddddddddddddd',
+      'llllllllllllllll',
+      'bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd',
+      'llllllllllllllll',
+      'bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd',
+      'llllllllllllllll',
+      'bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd',
+      'llllllllllllllll',
+      'bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd',
+      'llllllllllllllll',
+      'bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd'
+    ]
+  );
+
+  SPRITES.soilWet = bakePixelArt(
+    { b: '#5c381c', d: '#3e2410', l: '#744826' },
+    [
+      'dddddddddddddddd',
+      'llllllllllllllll',
+      'bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd',
+      'llllllllllllllll',
+      'bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd',
+      'llllllllllllllll',
+      'bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd',
+      'llllllllllllllll',
+      'bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd',
+      'llllllllllllllll',
+      'bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd'
+    ]
+  );
+
+  // 4. Grande Albero stile Pokémon (24x28 pixel -> scalato 72x84)
+  SPRITES.tree = bakePixelArt(
+    { o: '#183018', d: '#286028', m: '#3c8c34', l: '#64bc48', t: '#6c4424', s: '#482814' },
+    [
+      '........oooooooo........',
+      '......oolllllllloo......',
+      '.....ollllllllllllo.....',
+      '....ollllmmmmmmllllo....',
+      '...olllmmmmmmmmmmlllo...',
+      '..ollmmmmmmmmmmmmmmllo..',
+      '..olmmmmmmmmmmmmmmmmlo..',
+      '.olmmmmmmmmmmmmmmmmmmlo.',
+      '.ommmmmmmmmmmmmmmmmmmmo.',
+      '.odmmmmmmmmmmmmmmmmmmdo.',
+      '.oodmmmmmmmmmmmmmmmmdoo.',
+      'ooollllllllllllllllllooo',
+      'ollllmmmmmmmmmmmmmmllllo',
+      'olmmmmmmmmmmmmmmmmmmmmlo',
+      'ommmmmmmmmmmmmmmmmmmmmmo',
+      'odmmmmmmmmmmmmmmmmmmmmdo',
+      'oodmmmmmmmmmmmmmmmmmmdoo',
+      '.ooddmmmmmmmmmmmmmmddoo.',
+      '..oooddddddddddddddooo..',
+      '....oooooooooooooooo....',
+      '........ootttsoo........',
+      '........ootttsoo........',
+      '........ootttsoo........',
+      '........ootttsoo........',
+      '.......ooottttsooo......',
+      '......ooooooooooooo.....',
+      '........................',
+      '........................'
+    ]
+  );
+
+  // 5. Roccia pixel art (16x16)
+  SPRITES.rock = bakePixelArt(
+    { o: '#242830', l: '#b8c4d0', m: '#84909c', d: '#545e68' },
+    [
+      '................',
+      '................',
+      '.....oooooo.....',
+      '...oolllllmoo...',
+      '..olllllmmmmmo..',
+      '.ollllmmmmmmmmo.',
+      '.olllmmmmmmmddo.',
+      'ollmmmmmmmmddddo',
+      'olmmmmmmmmdddddo',
+      'ommmmmmmmdddddo.',
+      '.odddmddddddddo.',
+      '.oodddddddddoo..',
+      '...ooooooooo....',
+      '................',
+      '................',
+      '................'
+    ]
+  );
+
+  // 6. Cespuglio Bacche (maturo e vuoto)
+  SPRITES.bushRipe = bakePixelArt(
+    { o: '#183418', d: '#245824', m: '#388434', l: '#5cb044', r: '#ef233c', w: '#ffb3c1' },
+    [
+      '................',
+      '................',
+      '....oooooooo....',
+      '..oolllllllloo..',
+      '.ollmmmmmmmmllo.',
+      '.olmmrwmmmmmmmo.',
+      'olmmmrrwmmrwmmmo',
+      'ommmmmmmmmrrmmmo',
+      'odmmmmrwmmmmmmmo',
+      'oodmmmrrmmmrwmdo',
+      '.oodddddmmmrrmo.',
+      '..ooodddddddoo..',
+      '....oooooooo....',
+      '................',
+      '................',
+      '................'
+    ]
+  );
+
+  SPRITES.bushEmpty = bakePixelArt(
+    { o: '#183418', d: '#245824', m: '#388434', l: '#5cb044' },
+    [
+      '................',
+      '................',
+      '....oooooooo....',
+      '..oolllllllloo..',
+      '.ollmmmmmmmmllo.',
+      '.olmmmmmmmmmmmo.',
+      'olmmmmmmmmmmmmmo',
+      'ommmmmmmmmmmmmmo',
+      'odmmmmmmmmmmmmmo',
+      'oodmmmmmmmmmmmdo',
+      '.oodddddddddmmo.',
+      '..ooodddddddoo..',
+      '....oooooooo....',
+      '................',
+      '................',
+      '................'
+    ]
+  );
+
+  // 7. Colture (4 stadi)
+  SPRITES.crop0 = bakePixelArt(
+    { o: '#1a3a1a', l: '#84cc16' },
+    [
+      '................','................','................','................',
+      '................','......oo..oo....','.....ollo.ollo..','......oo...oo...',
+      '................','................','......oo..oo....','.....ollo.ollo..',
+      '......oo...oo...','................','................','................'
+    ]
+  );
+  SPRITES.crop1 = bakePixelArt(
+    { o: '#1a3a1a', m: '#22c55e', l: '#84cc16' },
+    [
+      '................','................','................','.....oo....oo...',
+      '....ollo..ollo..','....ommo..ommo..','.....oo....oo...','................',
+      '....oo....oo....','...ollo..ollo...','...ommo..ommo...','....oo....oo....',
+      '................','................','................','................'
+    ]
+  );
+  SPRITES.crop2 = bakePixelArt(
+    { o: '#1a3a1a', m: '#16a34a', l: '#4ade80', y: '#fde047' },
+    [
+      '................','................','....ooo....ooo..','...olylo..olylo.',
+      '...ommmo..ommmo.','....ooo....ooo..','................','...ooo....ooo...',
+      '..olylo..olylo..','..ommmo..ommmo..','...ooo....ooo...','................',
+      '................','................','................','................'
+    ]
+  );
+  SPRITES.crop3 = bakePixelArt(
+    { o: '#271a0c', m: '#16a34a', p: '#f97316', h: '#fdba74' },
+    [
+      '................','......oooo......','.....ommmmo.....','....ooppppoo....',
+      '...ophppppppo...','...ophppppppo...','...oppppppppo...','....ooppppoo....',
+      '......oooo......','................','................','................',
+      '................','................','................','................'
+    ]
+  );
+
+  // 8. Steccato & Falò (2 frame)
+  SPRITES.fence = bakePixelArt(
+    { o: '#2c180c', l: '#c88448', m: '#9c5c2c', d: '#6c3c18' },
+    [
+      '................','................','...ooo....ooo...',
+      '..olllo..olllo..','..ommmo..ommmo..','ooolllooooollloo',
+      'ollllllllllllllo','ommmmmmmmmmmmmmo','ooddddoooooddddo',
+      '..ommmo..ommmo..','..ommmo..ommmo..','..oddmo..oddmo..',
+      '...ooo....ooo...','................','................','................'
+    ]
+  );
+
+  SPRITES.campfire1 = bakePixelArt(
+    { o: '#1c1917', s: '#78716c', w: '#78350f', r: '#ef4444', a: '#f97316', y: '#fde047' },
+    [
+      '................','.......oo.......','......orao......','.....orayao.....',
+      '.....orayao.....','....orayyyao....','....ooraayoo....','...oowwoowwoo...',
+      '..oossowwossoo..','.ossssoooosssso.','.ossssoooosssso.','..oooooooooooo..',
+      '................','................','................','................'
+    ]
+  );
+
+  SPRITES.campfire2 = bakePixelArt(
+    { o: '#1c1917', s: '#78716c', w: '#78350f', r: '#ef4444', a: '#f97316', y: '#fde047' },
+    [
+      '........oo......','.......orao.....','......orayao....','.....orayyyao...',
+      '....orayyyrao...','.....oraayao....','.....oorraoo....','...oowwoowwoo...',
+      '..oossowwossoo..','.ossssoooosssso.','.ossssoooosssso.','..oooooooooooo..',
+      '................','................','................','................'
+    ]
+  );
+
+  // 9. Allenatore / Contadino Pixel Art (16x20)
+  const charPalette = {
+    o: '#141820', // contorno nero
+    r: '#e63946', // cappellino rosso stile Pokémon
+    w: '#ffffff', // visiera/dettagli bianchi
+    h: '#3d2516', // capelli
+    s: '#f4c095', // pelle
+    b: '#2563eb', // giacca blu
+    c: '#60a5fa', // riflesso giacca
+    p: '#1e293b', // pantaloni
+    k: '#dc2626'  // scarpe
+  };
+
+  SPRITES.playerDown0 = bakePixelArt(charPalette, [
+    '....oooooooo....',
+    '...orrrrrrrro...',
+    '..orrrwwwwrrro..',
+    '..orrrrrrrrrro..',
+    '..ohhhhhhhhhho..',
+    '..ohssssssssho..',
+    '..ohsossossso...',
+    '...osssssssso...',
+    '....oooooooo....',
+    '...obbbbbbbbo...',
+    '..osbcbbbbcbso..',
+    '..osbbbbbbbbso..',
+    '..osbbbbbbbbs...',
+    '...oppppppppo...',
+    '....opp..ppo....',
+    '....opp..ppo....',
+    '....okk..kko....',
+    '....ooo..ooo....',
+    '................',
+    '................'
+  ]);
+
+  SPRITES.playerDown1 = bakePixelArt(charPalette, [
+    '....oooooooo....',
+    '...orrrrrrrro...',
+    '..orrrwwwwrrro..',
+    '..orrrrrrrrrro..',
+    '..ohhhhhhhhhho..',
+    '..ohssssssssho..',
+    '..ohsossossso...',
+    '...osssssssso...',
+    '....oooooooo....',
+    '...obbbbbbbbo...',
+    '..osbcbbbbcbso..',
+    '..osbbbbbbbbso..',
+    '...oppppppppo...',
+    '....opp..ppo....',
+    '....okk..ppo....',
+    '....ooo..kko....',
+    '.........ooo....',
+    '................',
+    '................',
+    '................'
+  ]);
+
+  SPRITES.playerUp0 = bakePixelArt(charPalette, [
+    '....oooooooo....',
+    '...orrrrrrrro...',
+    '..orrrrrrrrrro..',
+    '..orrrrrrrrrro..',
+    '..ohhhhhhhhhho..',
+    '..ohhhhhhhhhho..',
+    '..ohhhhhhhhhho..',
+    '...ohhhhhhhho...',
+    '....oooooooo....',
+    '...obbbbbbbbo...',
+    '..osbbbbbbbbso..',
+    '..osbbbbbbbbso..',
+    '..osbbbbbbbbso..',
+    '...oppppppppo...',
+    '....opp..ppo....',
+    '....opp..ppo....',
+    '....okk..kko....',
+    '....ooo..ooo....',
+    '................',
+    '................'
+  ]);
+
+  SPRITES.playerSide0 = bakePixelArt(charPalette, [
+    '....oooooooo....',
+    '...orrrrrrrro...',
+    '..orrrrrrwwwwo..',
+    '..orrrrrrrrrro..',
+    '...ohhhhhhhho...',
+    '...ohssssssho...',
+    '...ohsssssoso...',
+    '....osssssso....',
+    '.....oooooo.....',
+    '....obbbbbbo....',
+    '....obbcbbso....',
+    '....obbbbbso....',
+    '....oppppppo....',
+    '.....oppppo.....',
+    '.....oppppo.....',
+    '.....okkkko.....',
+    '.....oooooo.....',
+    '................',
+    '................',
+    '................'
+  ]);
+
+  // 10. Ombra Notturna Pixel Art
+  SPRITES.enemy = bakePixelArt(
+    { o: '#090d16', p: '#312e81', l: '#4f46e5', e: '#ef4444', w: '#fecaca' },
+    [
+      '....oooooooo....',
+      '..ooppllllppoo..',
+      '.oppllllllllppo.',
+      '.opllllllllllpo.',
+      'opllllllllllllpo',
+      'oplllewllwelllpo',
+      'opllleellleellpo',
+      'oppllllllllllppo',
+      'opppllllllllpppo',
+      '.oppppllllppppo.',
+      '.ooppppppppppoo.',
+      '..oooppppppooo..',
+      '...oo.oooo.oo...',
+      '................',
+      '................',
+      '................'
+    ]
+  );
+
+  // =========================================================
+  // LOGICA DI GIOCO
+  // =========================================================
   let map = [];
+  let flowerMap = [];
   let objects = [];
   let enemies = [];
   let floatingTexts = [];
+  let particles = [];
 
   const keys = {};
   let mouse = { x: 0, y: 0, gx: -1, gy: -1 };
-  let toastTimeout = null;
+  let dialogTimeout = null;
 
   const savedData = (currentUser && currentUser.save) ? currentUser.save : {
     day: 1, wood: 0, stone: 0, seeds: 4, food: 2, toolLevel: 1
@@ -312,8 +811,8 @@
 
   const player = {
     x: 480,
-    y: 260,
-    speed: 2.6,
+    y: 264,
+    speed: 2.8,
     hp: 100,
     hunger: 100,
     energy: 100,
@@ -323,7 +822,10 @@
     food: savedData.food,
     tool: 0,
     toolLevel: savedData.toolLevel || 1,
-    swingTimer: 0
+    swingTimer: 0,
+    dir: 'down',
+    walkTick: 0,
+    moving: false
   };
 
   let gameTime = 0;
@@ -345,52 +847,75 @@
         toolLevel: player.toolLevel
       };
       localStorage.setItem('farmworld_users', JSON.stringify(db));
-      if (manual) showToast('💾 Progressi salvati sul tuo profilo!');
+      if (manual) showDialog('💾 Partita salvata sul tuo profilo allenatore!');
     }
   }
 
-  function showToast(msg) {
-    const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.style.opacity = 1;
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => { el.style.opacity = 0; }, 2200);
+  function showDialog(msg) {
+    const box = document.getElementById('rpg-dialog');
+    document.getElementById('dialog-text').textContent = msg;
+    box.style.opacity = 1;
+    clearTimeout(dialogTimeout);
+    dialogTimeout = setTimeout(() => { box.style.opacity = 0; }, 2500);
   }
 
   function addFloatingText(x, y, text, color = '#fff') {
     floatingTexts.push({ x, y, text, color, life: 55 });
   }
 
+  function spawnParticles(x, y, color, count = 6) {
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x, y,
+        vx: (Math.random() - 0.5) * 3,
+        vy: -Math.random() * 2.5 - 0.5,
+        color,
+        life: 25 + Math.random() * 15
+      });
+    }
+  }
+
   function initWorld() {
     map = [];
+    flowerMap = [];
     objects = [];
     enemies = [];
     floatingTexts = [];
+    particles = [];
 
     for (let r = 0; r < ROWS; r++) {
       const row = [];
+      const fRow = [];
       for (let c = 0; c < COLS; c++) {
-        if (c >= 18 && c <= 21 && r >= 8 && r <= 10) row.push(1);
-        else row.push(0);
+        // Laghetto stile Percorso Pokémon in basso a destra
+        if (c >= 15 && c <= 18 && r >= 7 && r <= 9) {
+          row.push(1);
+        } else {
+          row.push(0);
+        }
+        fRow.push(Math.random() < 0.22);
       }
       map.push(row);
+      flowerMap.push(fRow);
     }
 
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         if (map[r][c] === 1) continue;
-        if (Math.abs(c - 12) <= 2 && Math.abs(r - 6) <= 2) continue;
+        // Area centrale libera attorno allo spawn
+        if (Math.abs(c - 10) <= 2 && Math.abs(r - 5) <= 2) continue;
+
         const rand = Math.random();
         if (rand < 0.14) objects.push({ gx: c, gy: r, type: 'tree', hp: 3 });
         else if (rand < 0.21) objects.push({ gx: c, gy: r, type: 'rock', hp: 3 });
-        else if (rand < 0.26) objects.push({ gx: c, gy: r, type: 'berry', ripe: true, timer: 0 });
+        else if (rand < 0.27) objects.push({ gx: c, gy: r, type: 'berry', ripe: true, timer: 0 });
       }
     }
   }
 
   function resetGame() {
     player.x = 480;
-    player.y = 260;
+    player.y = 264;
     player.hp = 100;
     player.hunger = 100;
     player.energy = 100;
@@ -418,12 +943,12 @@
   }
 
   function eatFood() {
-    if (player.food <= 0) return showToast('Non hai cibo! Raccogli bacche o coltiva.');
+    if (player.food <= 0) return showDialog('Non hai bacche o cibo nello zaino!');
     player.food--;
     player.hunger = Math.min(100, player.hunger + 30);
-    player.hp = Math.min(100, player.hp + 15);
+    player.hp = Math.min(100, player.hp + 20);
     player.energy = Math.min(100, player.energy + 25);
-    addFloatingText(player.x, player.y - 20, '+30 Fame  +15 Vita', '#4ade80');
+    addFloatingText(player.x, player.y - 24, '+20 PS  +30 Fame', '#4ade80');
   }
 
   function getObjAt(gx, gy) {
@@ -440,33 +965,33 @@
   }
 
   function craftCampfire() {
-    if (player.wood < 5 || player.stone < 3) return showToast('Servono 5 Legno e 3 Pietra!');
+    if (player.wood < 5 || player.stone < 3) return showDialog('Servono 5 Legno e 3 Pietra per costruire un Falò!');
     const gx = Math.floor(player.x / TILE);
     const gy = Math.floor(player.y / TILE);
-    if (getObjAt(gx, gy) || map[gy][gx] === 1) return showToast('Spostati su una casella libera.');
+    if (getObjAt(gx, gy) || map[gy][gx] === 1) return showDialog('Spostati su un prato libero per accendere il Falò.');
     player.wood -= 5;
     player.stone -= 3;
     objects.push({ gx, gy, type: 'campfire', fuel: 3600 });
-    showToast('Falò acceso!');
+    showDialog('Hai acceso un Falò! La sua luce tiene lontane le ombre.');
   }
 
   function craftFence() {
-    if (player.wood < 3) return showToast('Servono 3 Legno!');
+    if (player.wood < 3) return showDialog('Servono 3 Legno per costruire uno Steccato!');
     const gx = mouse.gx >= 0 ? mouse.gx : Math.floor(player.x / TILE);
     const gy = mouse.gy >= 0 ? mouse.gy : Math.floor(player.y / TILE);
     const dist = Math.hypot((gx + 0.5) * TILE - player.x, (gy + 0.5) * TILE - player.y);
-    if (dist > 85 || getObjAt(gx, gy) || map[gy][gx] === 1) return showToast('Punta una casella libera vicina.');
+    if (dist > 95 || getObjAt(gx, gy) || map[gy][gx] === 1) return showDialog('Punta una casella vicina libera per lo Steccato.');
     player.wood -= 3;
     objects.push({ gx, gy, type: 'fence', hp: 5 });
   }
 
   function upgradeTool() {
-    if (player.toolLevel >= 2) return showToast('Attrezzi già al massimo!');
-    if (player.wood < 10 || player.stone < 8) return showToast('Servono 10 Legno e 8 Pietra!');
+    if (player.toolLevel >= 2) return showDialog('I tuoi attrezzi sono già potenziati al massimo!');
+    if (player.wood < 10 || player.stone < 8) return showDialog('Servono 10 Legno e 8 Pietra per potenziare!');
     player.wood -= 10;
     player.stone -= 8;
     player.toolLevel = 2;
-    showToast('Attrezzi potenziati!');
+    showDialog('Attrezzi potenziati! Raccogli risorse al doppio della velocità.');
   }
 
   canvas.addEventListener('mousemove', (e) => {
@@ -483,14 +1008,15 @@
 
     for (let i = enemies.length - 1; i >= 0; i--) {
       const en = enemies[i];
-      if (Math.hypot(en.x - mouse.x, en.y - mouse.y) < 35 &&
-          Math.hypot(en.x - player.x, en.y - player.y) < 85) {
+      if (Math.hypot(en.x - mouse.x, en.y - mouse.y) < 38 &&
+          Math.hypot(en.x - player.x, en.y - player.y) < 95) {
         en.hp -= player.toolLevel;
-        addFloatingText(en.x, en.y - 15, `-${player.toolLevel}`, '#ef4444');
+        spawnParticles(en.x, en.y, '#818cf8', 6);
+        addFloatingText(en.x, en.y - 18, `-${player.toolLevel}`, '#ef4444');
         if (en.hp <= 0) {
           enemies.splice(i, 1);
           player.food++;
-          addFloatingText(en.x, en.y, '+1 Cibo', '#4ade80');
+          addFloatingText(en.x, en.y, '+1 Bacca', '#4ade80');
         }
         return;
       }
@@ -502,8 +1028,8 @@
 
     const tileCenterX = (gx + 0.5) * TILE;
     const tileCenterY = (gy + 0.5) * TILE;
-    if (Math.hypot(tileCenterX - player.x, tileCenterY - player.y) > 85) {
-      return showToast('Troppo lontano!');
+    if (Math.hypot(tileCenterX - player.x, tileCenterY - player.y) > 95) {
+      return showDialog('È troppo lontano! Avvicinati di più.');
     }
 
     const obj = getObjAt(gx, gy);
@@ -511,48 +1037,54 @@
 
     if (player.tool === 0) {
       if (obj && obj.type === 'tree') {
-        if (player.energy < 4) return showToast('Troppo stanco!');
+        if (player.energy < 4) return showDialog('Sei troppo stanco! Mangia una bacca.');
         player.energy -= 4;
         obj.hp -= player.toolLevel;
+        spawnParticles(tileCenterX, tileCenterY - 12, '#4ade80', 7);
         if (obj.hp <= 0) {
           objects = objects.filter(o => o !== obj);
           const gain = 2 + player.toolLevel;
           player.wood += gain;
-          if (Math.random() < 0.4) player.seeds++;
-          addFloatingText(tileCenterX, tileCenterY, `+${gain} Legno`, '#a3e635');
+          if (Math.random() < 0.45) player.seeds++;
+          addFloatingText(tileCenterX, tileCenterY, `+${gain} Legno`, '#bef264');
         }
       } else if (obj && obj.type === 'rock') {
-        if (player.energy < 5) return showToast('Troppo stanco!');
+        if (player.energy < 5) return showDialog('Sei troppo stanco! Mangia una bacca.');
         player.energy -= 5;
         obj.hp -= player.toolLevel;
+        spawnParticles(tileCenterX, tileCenterY, '#cbd5e1', 7);
         if (obj.hp <= 0) {
           objects = objects.filter(o => o !== obj);
           const gain = 2 + player.toolLevel;
           player.stone += gain;
-          addFloatingText(tileCenterX, tileCenterY, `+${gain} Pietra`, '#cbd5e1');
+          addFloatingText(tileCenterX, tileCenterY, `+${gain} Pietra`, '#e2e8f0');
         }
       } else if (obj && obj.type === 'berry' && obj.ripe) {
         obj.ripe = false;
         obj.timer = 1200;
         player.food += 2;
-        addFloatingText(tileCenterX, tileCenterY, '+2 Bacche', '#f43f5e');
+        spawnParticles(tileCenterX, tileCenterY, '#ef4444', 6);
+        addFloatingText(tileCenterX, tileCenterY, '+2 Bacche', '#fda4af');
       } else if (obj && obj.type === 'crop' && obj.stage >= 3) {
         objects = objects.filter(o => o !== obj);
         map[gy][gx] = 2;
         player.food += 3;
         player.seeds += 2;
+        spawnParticles(tileCenterX, tileCenterY, '#f97316', 8);
         addFloatingText(tileCenterX, tileCenterY, '+3 Raccolto +2 Semi', '#4ade80');
       }
     } else if (player.tool === 1 && tileType === 0 && !obj) {
-      if (player.energy < 3) return showToast('Troppo stanco!');
+      if (player.energy < 3) return showDialog('Sei troppo stanco! Mangia una bacca.');
       player.energy -= 3;
       map[gy][gx] = 2;
+      spawnParticles(tileCenterX, tileCenterY, '#a86c3c', 5);
     } else if (player.tool === 2 && (tileType === 2 || tileType === 3) && !obj) {
-      if (player.seeds <= 0) return showToast('Non hai semi!');
+      if (player.seeds <= 0) return showDialog('Non hai più semi nello zaino!');
       player.seeds--;
       objects.push({ gx, gy, type: 'crop', stage: 0, growth: 0 });
     } else if (player.tool === 3 && (tileType === 2 || tileType === 3)) {
       map[gy][gx] = 3;
+      spawnParticles(tileCenterX, tileCenterY, '#38bdf8', 6);
     }
   });
 
@@ -564,29 +1096,34 @@
 
   function spawnNightEnemy() {
     const edge = Math.floor(Math.random() * 4);
-    let x = 20, y = 20;
-    if (edge === 0) { x = Math.random() * canvas.width; y = 10; }
-    if (edge === 1) { x = Math.random() * canvas.width; y = canvas.height - 10; }
-    if (edge === 2) { x = 10; y = Math.random() * canvas.height; }
-    if (edge === 3) { x = canvas.width - 10; y = Math.random() * canvas.height; }
-    enemies.push({ x, y, hp: 3, speed: 1.15, attackCooldown: 0 });
+    let x = 24, y = 24;
+    if (edge === 0) { x = Math.random() * canvas.width; y = 12; }
+    if (edge === 1) { x = Math.random() * canvas.width; y = canvas.height - 12; }
+    if (edge === 2) { x = 12; y = Math.random() * canvas.height; }
+    if (edge === 3) { x = canvas.width - 12; y = Math.random() * canvas.height; }
+    enemies.push({ x, y, hp: 3, speed: 1.2, attackCooldown: 0 });
   }
 
   function update() {
     if (isGameOver) return;
 
     let dx = 0, dy = 0;
-    if (keys['w'] || keys['arrowup']) dy -= 1;
-    if (keys['s'] || keys['arrowdown']) dy += 1;
-    if (keys['a'] || keys['arrowleft']) dx -= 1;
-    if (keys['d'] || keys['arrowright']) dx += 1;
+    if (keys['w'] || keys['arrowup']) { dy -= 1; player.dir = 'up'; }
+    if (keys['s'] || keys['arrowdown']) { dy += 1; player.dir = 'down'; }
+    if (keys['a'] || keys['arrowleft']) { dx -= 1; player.dir = 'left'; }
+    if (keys['d'] || keys['arrowright']) { dx += 1; player.dir = 'right'; }
 
     if (dx !== 0 || dy !== 0) {
+      player.moving = true;
+      player.walkTick++;
       const len = Math.hypot(dx, dy);
       dx = (dx / len) * player.speed;
       dy = (dy / len) * player.speed;
-      if (!isSolidAt(player.x + dx, player.y)) player.x = Math.max(16, Math.min(canvas.width - 16, player.x + dx));
-      if (!isSolidAt(player.x, player.y + dy)) player.y = Math.max(16, Math.min(canvas.height - 16, player.y + dy));
+      if (!isSolidAt(player.x + dx, player.y)) player.x = Math.max(20, Math.min(canvas.width - 20, player.x + dx));
+      if (!isSolidAt(player.x, player.y + dy)) player.y = Math.max(20, Math.min(canvas.height - 20, player.y + dy));
+    } else {
+      player.moving = false;
+      player.walkTick = 0;
     }
 
     if (player.swingTimer > 0) player.swingTimer--;
@@ -596,18 +1133,18 @@
       gameTime = 0;
       dayCount++;
       enemies = [];
-      saveProgress(false); // Salvataggio automatico a ogni nuovo giorno
-      showToast(`☀️ Giorno ${dayCount} — Partita salvata!`);
+      saveProgress(false);
+      showDialog(`☀️ È spuntato il Giorno ${dayCount}! Partita salvata.`);
     }
     const wasNight = isNight;
     isNight = gameTime > DAY_LENGTH * 0.65;
-    if (!wasNight && isNight) showToast('🌙 Cala la notte!');
+    if (!wasNight && isNight) showDialog('🌙 Cala la notte! Resta vicino a un Falò!');
 
     if (isNight && enemies.length < 2 + dayCount && Math.random() < 0.012) spawnNightEnemy();
 
-    player.hunger = Math.max(0, player.hunger - 0.012);
+    player.hunger = Math.max(0, player.hunger - 0.011);
     if (player.hunger === 0) player.hp = Math.max(0, player.hp - 0.05);
-    else if (player.hunger > 70 && player.hp < 100) player.hp = Math.min(100, player.hp + 0.01);
+    else if (player.hunger > 70 && player.hp < 100) player.hp = Math.min(100, player.hp + 0.012);
     player.energy = Math.min(100, player.energy + 0.025);
 
     for (let i = objects.length - 1; i >= 0; i--) {
@@ -622,8 +1159,11 @@
           o.stage++;
           if (watered) map[o.gy][o.gx] = 2;
         }
-      } else if (o.type === 'campfire' && --o.fuel <= 0) {
-        objects.splice(i, 1);
+      } else if (o.type === 'campfire') {
+        if (Math.random() < 0.15) {
+          spawnParticles((o.gx + 0.5) * TILE, (o.gy + 0.4) * TILE, '#fde047', 1);
+        }
+        if (--o.fuel <= 0) objects.splice(i, 1);
       }
     }
 
@@ -637,9 +1177,9 @@
         const cfx = (cf.gx + 0.5) * TILE;
         const cfy = (cf.gy + 0.5) * TILE;
         const dCamp = Math.hypot(en.x - cfx, en.y - cfy);
-        if (dCamp < 120) {
-          en.x += ((en.x - cfx) / (dCamp || 1)) * 1.5;
-          en.y += ((en.y - cfy) / (dCamp || 1)) * 1.5;
+        if (dCamp < 135) {
+          en.x += ((en.x - cfx) / (dCamp || 1)) * 1.6;
+          en.y += ((en.y - cfy) / (dCamp || 1)) * 1.6;
           repelled = true;
         }
       }
@@ -650,16 +1190,22 @@
         if (!isSolidAt(en.x, en.y + vy)) en.y += vy;
       }
       if (en.attackCooldown > 0) en.attackCooldown--;
-      if (distPlayer < 26 && en.attackCooldown === 0) {
+      if (distPlayer < 28 && en.attackCooldown === 0) {
         player.hp = Math.max(0, player.hp - 12);
         en.attackCooldown = 60;
-        addFloatingText(player.x, player.y - 20, '-12 Vita!', '#ef4444');
+        addFloatingText(player.x, player.y - 24, '-12 PS!', '#ef4444');
       }
     }
 
     for (let i = floatingTexts.length - 1; i >= 0; i--) {
-      floatingTexts[i].y -= 0.4;
+      floatingTexts[i].y -= 0.45;
       if (--floatingTexts[i].life <= 0) floatingTexts.splice(i, 1);
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      particles[i].x += particles[i].vx;
+      particles[i].y += particles[i].vy;
+      if (--particles[i].life <= 0) particles.splice(i, 1);
     }
 
     if (player.hp <= 0) {
@@ -675,103 +1221,171 @@
     document.getElementById('res-stone').textContent = player.stone;
     document.getElementById('res-seeds').textContent = player.seeds;
     document.getElementById('res-food').textContent = player.food;
-    document.getElementById('day-display').textContent = isNight ? `🌙 Notte ${dayCount}` : `☀️ Giorno ${dayCount}`;
+    document.getElementById('day-display').textContent = isNight ? `🌙 NOTTE ${dayCount}` : `☀️ GIORNO ${dayCount}`;
+  }
+
+  function drawPlayerSprite() {
+    // Ombra ovale stile Pokémon
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+    ctx.beginPath();
+    ctx.ellipse(player.x, player.y + 16, 14, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const step = Math.floor(player.walkTick / 10) % 2 === 1;
+    const w = 48;
+    const h = 60;
+    const drawX = Math.round(player.x - w / 2);
+    const drawY = Math.round(player.y - h + 20);
+
+    ctx.save();
+    if (player.dir === 'up') {
+      if (step) {
+        ctx.translate(player.x, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(SPRITES.playerUp0, -w / 2, drawY, w, h);
+      } else {
+        ctx.drawImage(SPRITES.playerUp0, drawX, drawY, w, h);
+      }
+    } else if (player.dir === 'right') {
+      ctx.drawImage(SPRITES.playerSide0, drawX, drawY - (step ? 2 : 0), w, h);
+    } else if (player.dir === 'left') {
+      ctx.translate(player.x, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(SPRITES.playerSide0, -w / 2, drawY - (step ? 2 : 0), w, h);
+    } else {
+      const spr = step ? SPRITES.playerDown1 : SPRITES.playerDown0;
+      ctx.drawImage(spr, drawX, drawY, w, h);
+    }
+    ctx.restore();
+
+    // Targhetta nome allenatore
+    ctx.font = 'bold 11px Courier New, monospace';
+    const nw = ctx.measureText(playerName).width;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+    ctx.fillRect(player.x - nw / 2 - 5, drawY - 12, nw + 10, 15);
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.fillText(playerName, player.x, drawY - 1);
+
+    if (player.swingTimer > 0) {
+      ctx.strokeStyle = player.toolLevel === 2 ? '#38bdf8' : '#ffffff';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(player.x, player.y);
+      ctx.lineTo(mouse.x, mouse.y);
+      ctx.stroke();
+    }
   }
 
   function draw() {
+    const waterFrame = Math.floor(Date.now() / 450) % 2 === 0 ? SPRITES.water1 : SPRITES.water2;
+
+    // 1. Terreno Pixel Art
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const t = map[r][c];
-        ctx.fillStyle = t === 0 ? ((r + c) % 2 === 0 ? '#3a6b35' : '#356330')
-          : t === 1 ? '#2563eb' : t === 2 ? '#78350f' : '#451a03';
-        ctx.fillRect(c * TILE, r * TILE, TILE, TILE);
+        let tileImg = flowerMap[r][c] ? SPRITES.grassFlower : SPRITES.grass1;
+        if (t === 1) tileImg = waterFrame;
+        else if (t === 2) tileImg = SPRITES.soilDry;
+        else if (t === 3) tileImg = SPRITES.soilWet;
+        ctx.drawImage(tileImg, c * TILE, r * TILE, TILE, TILE);
       }
     }
 
-    for (const o of objects) {
-      const x = o.gx * TILE, y = o.gy * TILE;
-      const cx = x + TILE / 2, cy = y + TILE / 2;
-      if (o.type === 'tree') {
-        ctx.fillStyle = '#5c3a21'; ctx.fillRect(cx - 5, cy, 10, 16);
-        ctx.fillStyle = '#15803d'; ctx.beginPath(); ctx.arc(cx, cy - 4, 16, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(cx - 4, cy - 8, 10, 0, Math.PI * 2); ctx.fill();
-      } else if (o.type === 'rock') {
-        ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(cx, cy + 4, 14, 0, Math.PI * 2); ctx.fill();
-      } else if (o.type === 'berry') {
-        ctx.fillStyle = '#166534'; ctx.beginPath(); ctx.arc(cx, cy + 4, 12, 0, Math.PI * 2); ctx.fill();
-        if (o.ripe) {
-          ctx.fillStyle = '#f43f5e'; ctx.beginPath();
-          ctx.arc(cx - 4, cy + 2, 3, 0, Math.PI * 2);
-          ctx.arc(cx + 4, cy + 4, 3, 0, Math.PI * 2); ctx.fill();
-        }
-      } else if (o.type === 'crop') {
-        const sizes = [4, 8, 12, 16];
-        const colors = ['#a3e635', '#84cc16', '#eab308', '#f97316'];
-        ctx.fillStyle = colors[o.stage]; ctx.beginPath(); ctx.arc(cx, cy + 2, sizes[o.stage], 0, Math.PI * 2); ctx.fill();
-      } else if (o.type === 'fence') {
-        ctx.fillStyle = '#92400e'; ctx.fillRect(x + 4, y + 10, TILE - 8, 20);
-      } else if (o.type === 'campfire') {
-        ctx.fillStyle = '#57534e'; ctx.beginPath(); ctx.arc(cx, cy + 4, 12, 0, Math.PI * 2); ctx.fill();
-        const flicker = Math.sin(Date.now() * 0.02) * 3;
-        ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(cx, cy, 9 + flicker, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-
+    // 2. Evidenziazione casella selezionata
     if (mouse.gx >= 0 && mouse.gx < COLS && mouse.gy >= 0 && mouse.gy < ROWS) {
       const dist = Math.hypot((mouse.gx + 0.5) * TILE - player.x, (mouse.gy + 0.5) * TILE - player.y);
-      ctx.strokeStyle = dist <= 85 ? 'rgba(255,255,255,0.7)' : 'rgba(239,68,68,0.45)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(mouse.gx * TILE + 1, mouse.gy * TILE + 1, TILE - 2, TILE - 2);
+      ctx.strokeStyle = dist <= 95 ? 'rgba(255, 255, 255, 0.85)' : 'rgba(239, 68, 68, 0.5)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(mouse.gx * TILE + 2, mouse.gy * TILE + 2, TILE - 4, TILE - 4);
     }
 
-    // Giocatore + Nome sopra la testa
-    ctx.fillStyle = 'rgba(0,0,0,0.3)';
-    ctx.beginPath(); ctx.ellipse(player.x, player.y + 12, 12, 6, 0, 0, Math.PI * 2); ctx.fill();
+    // 3. Y-Sorting (Profondità 2.5D: cammini dietro le chiome degli alberi!)
+    const renderList = [];
 
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath(); ctx.arc(player.x, player.y, 13, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.stroke();
-
-    ctx.fillStyle = '#fde047';
-    ctx.beginPath(); ctx.arc(player.x, player.y - 6, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-    // Etichetta Nome Utente
-    ctx.font = 'bold 11px Segoe UI, sans-serif';
-    const nw = ctx.measureText(playerName).width;
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
-    ctx.fillRect(player.x - nw / 2 - 4, player.y - 34, nw + 8, 15);
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.fillText(playerName, player.x, player.y - 23);
-
-    if (player.swingTimer > 0) {
-      ctx.strokeStyle = player.toolLevel === 2 ? '#38bdf8' : '#e2e8f0';
-      ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(player.x, player.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+    for (const o of objects) {
+      const x = o.gx * TILE;
+      const y = o.gy * TILE;
+      if (o.type === 'tree') {
+        renderList.push({
+          sortY: y + TILE - 4,
+          draw: () => ctx.drawImage(SPRITES.tree, x - 12, y - 36, 72, 84)
+        });
+      } else if (o.type === 'rock') {
+        renderList.push({
+          sortY: y + TILE - 6,
+          draw: () => ctx.drawImage(SPRITES.rock, x, y, TILE, TILE)
+        });
+      } else if (o.type === 'berry') {
+        renderList.push({
+          sortY: y + TILE - 6,
+          draw: () => ctx.drawImage(o.ripe ? SPRITES.bushRipe : SPRITES.bushEmpty, x, y, TILE, TILE)
+        });
+      } else if (o.type === 'crop') {
+        const cropSprites = [SPRITES.crop0, SPRITES.crop1, SPRITES.crop2, SPRITES.crop3];
+        renderList.push({
+          sortY: y + 10,
+          draw: () => ctx.drawImage(cropSprites[o.stage], x, y, TILE, TILE)
+        });
+      } else if (o.type === 'fence') {
+        renderList.push({
+          sortY: y + TILE - 4,
+          draw: () => ctx.drawImage(SPRITES.fence, x, y, TILE, TILE)
+        });
+      } else if (o.type === 'campfire') {
+        const fireSpr = Math.floor(Date.now() / 180) % 2 === 0 ? SPRITES.campfire1 : SPRITES.campfire2;
+        renderList.push({
+          sortY: y + TILE - 8,
+          draw: () => ctx.drawImage(fireSpr, x, y, TILE, TILE)
+        });
+      }
     }
+
+    renderList.push({
+      sortY: player.y + 16,
+      draw: drawPlayerSprite
+    });
 
     for (const en of enemies) {
-      ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.arc(en.x, en.y, 14, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#ef4444'; ctx.fillRect(en.x - 6, en.y - 4, 4, 4); ctx.fillRect(en.x + 2, en.y - 4, 4, 4);
+      renderList.push({
+        sortY: en.y + 16,
+        draw: () => {
+          const hover = Math.sin(Date.now() * 0.008) * 3;
+          ctx.drawImage(SPRITES.enemy, en.x - 24, en.y - 24 + hover, 48, 48);
+        }
+      });
     }
 
+    renderList.sort((a, b) => a.sortY - b.sortY);
+    for (const item of renderList) item.draw();
+
+    // 4. Particelle pixel
+    for (const p of particles) {
+      ctx.fillStyle = p.color;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
+    }
+
+    // 5. Oscurità Notturna con coni di luce
     if (isNight) {
       ctx.save();
-      ctx.fillStyle = 'rgba(5, 8, 20, 0.84)';
+      ctx.fillStyle = 'rgba(8, 12, 28, 0.82)';
       ctx.beginPath();
       ctx.rect(0, 0, canvas.width, canvas.height);
-      ctx.arc(player.x, player.y, 95, 0, Math.PI * 2, true);
+      ctx.arc(player.x, player.y, 110, 0, Math.PI * 2, true);
       for (const cf of objects.filter(o => o.type === 'campfire')) {
-        ctx.moveTo((cf.gx + 0.5) * TILE + 150, (cf.gy + 0.5) * TILE);
-        ctx.arc((cf.gx + 0.5) * TILE, (cf.gy + 0.5) * TILE, 150, 0, Math.PI * 2, true);
+        ctx.moveTo((cf.gx + 0.5) * TILE + 165, (cf.gy + 0.5) * TILE);
+        ctx.arc((cf.gx + 0.5) * TILE, (cf.gy + 0.5) * TILE, 165, 0, Math.PI * 2, true);
       }
       ctx.fill();
       ctx.restore();
     }
 
-    ctx.font = 'bold 13px Segoe UI, sans-serif';
+    // 6. Testi volanti
+    ctx.font = 'bold 13px Courier New, monospace';
     ctx.textAlign = 'center';
     for (const ft of floatingTexts) {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
       ctx.fillStyle = ft.color;
       ctx.fillText(ft.text, ft.x, ft.y);
     }
