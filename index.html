@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mondo Virtuale - Prototipo v0.1</title>
+  <title>Farming Survival - Prototipo v0.1</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,591 +12,238 @@
       user-select: none;
     }
     body {
-      background: #121622;
-      color: #ffffff;
+      background: #14181d;
+      color: #f1f5f9;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      overflow: hidden;
-      height: 100vh;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
     }
 
-    /* Barra superiore */
-    #top-bar {
-      height: 50px;
-      background: #1c2233;
-      border-bottom: 2px solid #2c354d;
+    /* HUD Superiore */
+    #hud-top {
+      width: 960px;
+      max-width: 98vw;
+      background: #1e252d;
+      border: 2px solid #334155;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 8px 16px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 0 16px;
-      z-index: 10;
+      align-items: center;
+      font-size: 14px;
     }
-    .room-title {
-      font-weight: 700;
-      font-size: 15px;
-      color: #6ce5e8;
+    .stats-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .stat-box {
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .controls input[type="text"] {
-      background: #121622;
-      border: 1px solid #3a4666;
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 13px;
-      width: 130px;
-    }
-    .color-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      cursor: pointer;
-      transition: transform 0.1s;
-    }
-    .color-btn:hover {
-      transform: scale(1.15);
-    }
-    .action-btn {
-      background: #2f3b59;
-      color: #fff;
-      border: 1px solid #485882;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 13px;
+      gap: 6px;
       font-weight: 600;
     }
-    .action-btn:hover {
-      background: #3d4d73;
+    .bar-bg {
+      width: 90px;
+      height: 12px;
+      background: #0f172a;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #475569;
+    }
+    .bar-fill {
+      height: 100%;
+      transition: width 0.15s;
+    }
+    .res-group {
+      display: flex;
+      gap: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .day-badge {
+      background: #2b3544;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #fbbf24;
+      font-weight: 700;
     }
 
-    /* Area di gioco */
-    #game-container {
-      flex: 1;
+    /* Area Canvas */
+    #canvas-wrap {
       position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      width: 960px;
+      max-width: 98vw;
+      border: 2px solid #334155;
+      background: #2d5a27;
     }
     canvas {
       display: block;
-      cursor: pointer;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
     }
 
-    /* Cronologia chat laterale */
-    #chat-log {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 260px;
-      max-height: 200px;
-      background: rgba(18, 22, 34, 0.82);
-      border: 1px solid #2c354d;
-      border-radius: 8px;
-      padding: 10px;
-      overflow-y: auto;
-      font-size: 12px;
-      line-height: 1.4;
-      pointer-events: auto;
-    }
-    #chat-log div {
-      margin-bottom: 4px;
-      word-wrap: break-word;
-    }
-    #chat-log strong {
-      color: #6ce5e8;
-    }
-
-    /* Barra chat inferiore */
-    #bottom-bar {
-      height: 58px;
-      background: #1c2233;
-      border-top: 2px solid #2c354d;
+    /* Barra Strumenti e Crafting Inferiore */
+    #hud-bottom {
+      width: 960px;
+      max-width: 98vw;
+      background: #1e252d;
+      border: 2px solid #334155;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      padding: 8px 14px;
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .toolbar, .crafting {
+      display: flex;
+      gap: 8px;
+    }
+    .slot-btn {
+      background: #29323d;
+      border: 2px solid #475569;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 82px;
+      transition: all 0.1s;
+    }
+    .slot-btn:hover {
+      background: #364252;
+    }
+    .slot-btn.active {
+      border-color: #38bdf8;
+      background: #1e3a5f;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+    }
+    .slot-btn small {
+      font-size: 10px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .craft-btn {
+      background: #3f2e21;
+      border: 2px solid #78553a;
+      color: #fde68a;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .craft-btn:hover {
+      background: #543d2b;
+    }
+    .craft-btn small {
+      font-size: 10px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    /* Messaggi volanti e Game Over */
+    #toast {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #f8fafc;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    #gameover-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 12, 16, 0.88);
+      display: none;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 0 16px;
-      gap: 10px;
-      z-index: 10;
+      gap: 14px;
+      z-index: 20;
     }
-    #chat-input {
-      width: 100%;
-      max-width: 520px;
-      height: 38px;
-      background: #121622;
-      border: 2px solid #3a4666;
-      border-radius: 20px;
-      padding: 0 16px;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
+    #gameover-overlay h2 {
+      font-size: 32px;
+      color: #ef4444;
     }
-    #chat-input:focus {
-      border-color: #6ce5e8;
-    }
-    #send-btn {
-      height: 38px;
-      padding: 0 20px;
-      background: #2bbbad;
-      color: #0b1a18;
-      font-weight: 700;
+    #gameover-overlay button {
+      background: #22c55e;
+      color: #052e16;
       border: none;
-      border-radius: 20px;
+      padding: 10px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 8px;
       cursor: pointer;
-      font-size: 14px;
-    }
-    #send-btn:hover {
-      background: #38d6c6;
     }
   </style>
 </head>
 <body>
 
-  <div id="top-bar">
-    <div class="room-title">🏨 Hall Principale (v0.1 Locale)</div>
-    <div class="controls">
-      <input type="text" id="username-input" value="StranoStore" maxlength="16" title="Cambia nome" />
-      <div class="color-btn" style="background:#3498db" onclick="setShirtColor('#3498db')" title="Maglia Blu"></div>
-      <div class="color-btn" style="background:#e74c3c" onclick="setShirtColor('#e74c3c')" title="Maglia Rossa"></div>
-      <div class="color-btn" style="background:#2ecc71" onclick="setShirtColor('#2ecc71')" title="Maglia Verde"></div>
-      <div class="color-btn" style="background:#f1c40f" onclick="setShirtColor('#f1c40f')" title="Maglia Gialla"></div>
-      <button class="action-btn" onclick="triggerWave()">👋 Saluta</button>
+  <div id="hud-top">
+    <div class="stats-group">
+      <div class="stat-box">❤️
+        <div class="bar-bg"><div id="bar-hp" class="bar-fill" style="width:100%; background:#ef4444;"></div></div>
+      </div>
+      <div class="stat-box">🍖
+        <div class="bar-bg"><div id="bar-hunger" class="bar-fill" style="width:100%; background:#f59e0b;"></div></div>
+      </div>
+      <div class="stat-box">⚡
+        <div class="bar-bg"><div id="bar-energy" class="bar-fill" style="width:100%; background:#38bdf8;"></div></div>
+      </div>
+    </div>
+
+    <div class="res-group">
+      <span title="Legno">🪵 <span id="res-wood">0</span></span>
+      <span title="Pietra">🪨 <span id="res-stone">0</span></span>
+      <span title="Semi">🌱 <span id="res-seeds">4</span></span>
+      <span title="Cibo">🍎 <span id="res-food">2</span></span>
+    </div>
+
+    <div class="day-badge" id="day-display">☀️ Giorno 1</div>
+  </div>
+
+  <div id="canvas-wrap">
+    <canvas id="gameCanvas" width="960" height="560"></canvas>
+    <div id="toast">Usa WASD per muoverti e Clicca per interagire</div>
+    <div id="gameover-overlay">
+      <h2>Sei stato sopraffatto!</h2>
+      <p id="gameover-stats">Sei sopravvissuto per 1 giorno.</p>
+      <button onclick="resetGame()">Ricomincia Partita</button>
     </div>
   </div>
 
-  <div id="game-container">
-    <canvas id="gameCanvas"></canvas>
-    <div id="chat-log">
-      <div><em>Sistema: Clicca sulle caselle per camminare e scrivi in basso per parlare.</em></div>
+  <div id="hud-bottom">
+    <div class="toolbar">
+      <button class="slot-btn active" id="tool-0" onclick="selectTool(0)">🪓 Ascia/Arma<small>[1] Raccogli</small></button>
+      <button class="slot-btn" id="tool-1" onclick="selectTool(1)">⛏️ Zappa<small>[2] Ara terra</small></button>
+      <button class="slot-btn" id="tool-2" onclick="selectTool(2)">🌱 Semi<small>[3] Pianta</small></button>
+      <button class="slot-btn" id="tool-3" onclick="selectTool(3)">💧 Annaffia<small>[4] Crescita</small></button>
+      <button class="slot-btn" id="tool-4" onclick="selectTool(4)">🍎 Mangia<small>[5] +Fame/Vita</small></button>
     </div>
-  </div>
 
-  <div id="bottom-bar">
-    <input type="text" id="chat-input" placeholder="Scrivi un messaggio nella stanza..." maxlength="100" />
-    <button id="send-btn" onclick="sendMessage()">Invia</button>
-  </div>
-
-<script>
-  const canvas = document.getElementById('gameCanvas');
-  const ctx = canvas.getContext('2d');
-  const chatInput = document.getElementById('chat-input');
-  const chatLog = document.getElementById('chat-log');
-  const usernameInput = document.getElementById('username-input');
-
-  // Dimensioni griglia e tile isometrici
-  const GRID_SIZE = 10;
-  const TILE_W = 68;
-  const TILE_H = 34;
-
-  let originX = 0;
-  let originY = 0;
-  let hoverTile = null;
-
-  // Arredi nella stanza (ostacoli solidi)
-  const furniture = [
-    { gx: 2, gy: 2, type: 'sofa', color: '#8e44ad', height: 22 },
-    { gx: 2, gy: 3, type: 'sofa', color: '#8e44ad', height: 22 },
-    { gx: 5, gy: 2, type: 'table', color: '#d35400', height: 18 },
-    { gx: 7, gy: 6, type: 'plant', color: '#27ae60', height: 34 },
-    { gx: 1, gy: 7, type: 'box', color: '#2980b9', height: 24 }
-  ];
-
-  // Stato del giocatore
-  const player = {
-    name: usernameInput.value,
-    gx: 4,
-    gy: 5,
-    renderX: 4,
-    renderY: 5,
-    path: [],
-    shirtColor: '#3498db',
-    walkFrame: 0,
-    waveTimer: 0
-  };
-
-  // Fumetti chat attivi sopra la testa
-  let bubbles = [];
-
-  function resizeCanvas() {
-    const container = document.getElementById('game-container');
-    canvas.width = container.clientWidth;
-    canvas.height = container.clientHeight;
-    originX = canvas.width / 2;
-    originY = canvas.height / 2 - (GRID_SIZE * TILE_H) / 2 + 50;
-  }
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
-  usernameInput.addEventListener('input', (e) => {
-    player.name = e.target.value.trim() || 'Ospite';
-  });
-
-  function setShirtColor(color) {
-    player.shirtColor = color;
-  }
-
-  function triggerWave() {
-    player.waveTimer = 60;
-    addBubble(player.name, '👋 *saluta*');
-  }
-
-  // Conversione Griglia -> Schermo (centro superiore della casella)
-  function gridToScreen(gx, gy) {
-    return {
-      x: originX + (gx - gy) * (TILE_W / 2),
-      y: originY + (gx + gy) * (TILE_H / 2)
-    };
-  }
-
-  // Conversione Schermo -> Griglia
-  function screenToGrid(mx, my) {
-    const dx = mx - originX;
-    const dy = my - originY;
-    const gx = Math.floor((dx / (TILE_W / 2) + dy / (TILE_H / 2)) / 2);
-    const gy = Math.floor((dy / (TILE_H / 2) - dx / (TILE_W / 2)) / 2);
-    if (gx >= 0 && gx < GRID_SIZE && gy >= 0 && gy < GRID_SIZE) {
-      return { gx, gy };
-    }
-    return null;
-  }
-
-  function isBlocked(gx, gy) {
-    if (gx < 0 || gx >= GRID_SIZE || gy < 0 || gy >= GRID_SIZE) return true;
-    return furniture.some(f => f.gx === gx && f.gy === gy);
-  }
-
-  // Pathfinding BFS per aggirare gli arredi
-  function findPath(startX, startY, endX, endY) {
-    if (isBlocked(endX, endY)) return [];
-    const queue = [[{ gx: startX, gy: startY }]];
-    const visited = new Set([`${startX},${startY}`]);
-    const dirs = [[1,0], [-1,0], [0,1], [0,-1]];
-
-    while (queue.length > 0) {
-      const path = queue.shift();
-      const curr = path[path.length - 1];
-      if (curr.gx === endX && curr.gy === endY) {
-        return path.slice(1);
-      }
-      for (const [dx, dy] of dirs) {
-        const nx = curr.gx + dx;
-        const ny = curr.gy + dy;
-        const key = `${nx},${ny}`;
-        if (!visited.has(key) && !isBlocked(nx, ny)) {
-          visited.add(key);
-          queue.push([...path, { gx: nx, gy: ny }]);
-        }
-      }
-    }
-    return [];
-  }
-
-  canvas.addEventListener('mousemove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    hoverTile = screenToGrid(e.clientX - rect.left, e.clientY - rect.top);
-  });
-
-  canvas.addEventListener('click', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const target = screenToGrid(e.clientX - rect.left, e.clientY - rect.top);
-    if (target && !isBlocked(target.gx, target.gy)) {
-      const startX = Math.round(player.renderX);
-      const startY = Math.round(player.renderY);
-      player.path = findPath(startX, startY, target.gx, target.gy);
-    }
-  });
-
-  // Gestione Chat
-  function sendMessage() {
-    const text = chatInput.value.trim();
-    if (!text) return;
-    addBubble(player.name, text);
-    const entry = document.createElement('div');
-    entry.innerHTML = `<strong>${escapeHtml(player.name)}:</strong> ${escapeHtml(text)}`;
-    chatLog.appendChild(entry);
-    chatLog.scrollTop = chatLog.scrollHeight;
-    chatInput.value = '';
-  }
-
-  chatInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') sendMessage();
-  });
-
-  function addBubble(sender, text) {
-    bubbles.forEach(b => b.offsetY += 32);
-    bubbles.push({
-      sender,
-      text,
-      offsetY: 0,
-      life: 360
-    });
-  }
-
-  function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, m => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[m]));
-  }
-
-  // Disegno pareti e pavimento isometrico
-  function drawRoom() {
-    const wallHeight = 95;
-    const topCorner = gridToScreen(0, 0);
-    const leftCorner = gridToScreen(0, GRID_SIZE);
-    const rightCorner = gridToScreen(GRID_SIZE, 0);
-
-    // Parete sinistra
-    ctx.fillStyle = '#252d42';
-    ctx.beginPath();
-    ctx.moveTo(topCorner.x, topCorner.y);
-    ctx.lineTo(leftCorner.x, leftCorner.y);
-    ctx.lineTo(leftCorner.x, leftCorner.y - wallHeight);
-    ctx.lineTo(topCorner.x, topCorner.y - wallHeight);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#181e2c';
-    ctx.stroke();
-
-    // Parete destra
-    ctx.fillStyle = '#2e3852';
-    ctx.beginPath();
-    ctx.moveTo(topCorner.x, topCorner.y);
-    ctx.lineTo(rightCorner.x, rightCorner.y);
-    ctx.lineTo(rightCorner.x, rightCorner.y - wallHeight);
-    ctx.lineTo(topCorner.x, topCorner.y - wallHeight);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Caselle pavimento
-    for (let gx = 0; gx < GRID_SIZE; gx++) {
-      for (let gy = 0; gy < GRID_SIZE; gy++) {
-        const pos = gridToScreen(gx, gy);
-        const isEven = (gx + gy) % 2 === 0;
-        const isHovered = hoverTile && hoverTile.gx === gx && hoverTile.gy === gy;
-
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
-        ctx.lineTo(pos.x + TILE_W / 2, pos.y + TILE_H / 2);
-        ctx.lineTo(pos.x, pos.y + TILE_H);
-        ctx.lineTo(pos.x - TILE_W / 2, pos.y + TILE_H / 2);
-        ctx.closePath();
-
-        if (isHovered && !isBlocked(gx, gy)) {
-          ctx.fillStyle = '#6ce5e8';
-        } else {
-          ctx.fillStyle = isEven ? '#3c4866' : '#35405c';
-        }
-        ctx.fill();
-        ctx.strokeStyle = '#262f45';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-    }
-  }
-
-  // Disegno cubo/arredo isometrico
-  function drawIsoBlock(gx, gy, height, baseColor) {
-    const pos = gridToScreen(gx, gy);
-    const cy = pos.y + TILE_H / 2;
-
-    // Faccia superiore
-    ctx.fillStyle = baseColor;
-    ctx.beginPath();
-    ctx.moveTo(pos.x, pos.y - height);
-    ctx.lineTo(pos.x + TILE_W / 2, cy - height);
-    ctx.lineTo(pos.x, pos.y + TILE_H - height);
-    ctx.lineTo(pos.x - TILE_W / 2, cy - height);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,0.35)';
-    ctx.stroke();
-
-    // Faccia sinistra
-    ctx.fillStyle = shadeColor(baseColor, -20);
-    ctx.beginPath();
-    ctx.moveTo(pos.x - TILE_W / 2, cy - height);
-    ctx.lineTo(pos.x, pos.y + TILE_H - height);
-    ctx.lineTo(pos.x, pos.y + TILE_H);
-    ctx.lineTo(pos.x - TILE_W / 2, cy);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Faccia destra
-    ctx.fillStyle = shadeColor(baseColor, -35);
-    ctx.beginPath();
-    ctx.moveTo(pos.x + TILE_W / 2, cy - height);
-    ctx.lineTo(pos.x, pos.y + TILE_H - height);
-    ctx.lineTo(pos.x, pos.y + TILE_H);
-    ctx.lineTo(pos.x + TILE_W / 2, cy);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-  }
-
-  function shadeColor(color, percent) {
-    const num = parseInt(color.replace('#', ''), 16);
-    const amt = Math.round(2.55 * percent);
-    const R = Math.max(0, Math.min(255, (num >> 16) + amt));
-    const G = Math.max(0, Math.min(255, (num >> 8 & 0x00FF) + amt));
-    const B = Math.max(0, Math.min(255, (num & 0x0000FF) + amt));
-    return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
-  }
-
-  // Disegno Avatar stilizzato
-  function drawPlayer() {
-    const pos = gridToScreen(player.renderX, player.renderY);
-    const footX = pos.x;
-    const footY = pos.y + TILE_H / 2 + 4;
-    const bob = player.path.length > 0 ? Math.abs(Math.sin(player.walkFrame)) * 3 : 0;
-
-    // Ombra a terra
-    ctx.fillStyle = 'rgba(0,0,0,0.35)';
-    ctx.beginPath();
-    ctx.ellipse(footX, footY, 14, 7, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Gambe
-    const legSwing = player.path.length > 0 ? Math.sin(player.walkFrame) * 4 : 0;
-    ctx.fillStyle = '#2c3e50';
-    ctx.fillRect(footX - 7, footY - 18 + legSwing, 6, 16);
-    ctx.fillRect(footX + 1, footY - 18 - legSwing, 6, 16);
-
-    // Busto (Maglia)
-    ctx.fillStyle = player.shirtColor;
-    ctx.beginPath();
-    ctx.roundRect(footX - 10, footY - 40 - bob, 20, 24, 5);
-    ctx.fill();
-    ctx.strokeStyle = '#111';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Braccio che saluta se attivo
-    if (player.waveTimer > 0) {
-      const waveAngle = Math.sin(player.waveTimer * 0.4) * 5;
-      ctx.fillStyle = '#f5cba7';
-      ctx.fillRect(footX + 10, footY - 52 + waveAngle, 5, 16);
-    }
-
-    // Testa
-    ctx.fillStyle = '#f5cba7';
-    ctx.beginPath();
-    ctx.arc(footX, footY - 52 - bob, 12, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Capelli
-    ctx.fillStyle = '#3e2723';
-    ctx.beginPath();
-    ctx.arc(footX, footY - 55 - bob, 12, Math.PI, 0);
-    ctx.fill();
-
-    // Occhi
-    ctx.fillStyle = '#111';
-    ctx.fillRect(footX - 4, footY - 53 - bob, 2.5, 3);
-    ctx.fillRect(footX + 2, footY - 53 - bob, 2.5, 3);
-
-    // Etichetta Nome sopra la testa
-    ctx.font = 'bold 12px Segoe UI, sans-serif';
-    const nameWidth = ctx.measureText(player.name).width;
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
-    ctx.beginPath();
-    ctx.roundRect(footX - nameWidth / 2 - 6, footY - 82 - bob, nameWidth + 12, 18, 4);
-    ctx.fill();
-
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.fillText(player.name, footX, footY - 69 - bob);
-
-    // Fumetti chat
-    bubbles.forEach((b) => {
-      const fullText = `${b.sender}: ${b.text}`;
-      ctx.font = '13px Segoe UI, sans-serif';
-      const tw = ctx.measureText(fullText).width;
-      const bx = footX - tw / 2 - 10;
-      const by = footY - 115 - b.offsetY;
-
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.roundRect(bx, by, tw + 20, 26, 10);
-      ctx.fill();
-      ctx.strokeStyle = '#2c354d';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.fillStyle = '#121622';
-      ctx.textAlign = 'center';
-      ctx.fillText(fullText, footX, by + 17);
-    });
-  }
-
-  // Aggiornamento movimento e animazioni
-  function update() {
-    if (player.path.length > 0) {
-      const next = player.path[0];
-      const dx = next.gx - player.renderX;
-      const dy = next.gy - player.renderY;
-      const dist = Math.hypot(dx, dy);
-      const speed = 0.08;
-
-      if (dist <= speed) {
-        player.renderX = next.gx;
-        player.renderY = next.gy;
-        player.gx = next.gx;
-        player.gy = next.gy;
-        player.path.shift();
-      } else {
-        player.renderX += (dx / dist) * speed;
-        player.renderY += (dy / dist) * speed;
-        player.walkFrame += 0.25;
-      }
-    } else {
-      player.walkFrame = 0;
-    }
-
-    if (player.waveTimer > 0) player.waveTimer--;
-
-    bubbles.forEach(b => {
-      b.life--;
-      b.offsetY += 0.15;
-    });
-    bubbles = bubbles.filter(b => b.life > 0);
-  }
-
-  // Loop principale con ordinamento profondità (Painter's Algorithm)
-  function loop() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    update();
-    drawRoom();
-
-    const drawables = [
-      ...furniture.map(f => ({
-        depth: f.gx + f.gy,
-        draw: () => drawIsoBlock(f.gx, f.gy, f.height, f.color)
-      })),
-      {
-        depth: player.renderX + player.renderY,
-        draw: () => drawPlayer()
-      }
-    ];
-
-    drawables.sort((a, b) => a.depth - b.depth);
-    drawables.forEach(d => d.draw());
-
-    requestAnimationFrame(loop);
-  }
-
-  loop();
-</script>
-</body>
-</html>
+    <div class="crafting">
+      <button class="craft-btn" onclick="craftCampfire()">🔥 Falò<small>5🪵 3🪨</small></button>
+      <button class="craft-btn" onclick="craftFence()">🚧
