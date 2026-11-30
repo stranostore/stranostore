@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Francesco Agatino Strano | Economia, Logistica & Elettronica</title>
-  <meta name="description" content="Sito personale e curriculum di Francesco Agatino Strano - Laureato in Economia Aziendale, Perito Elettronico, Logistica e Produzione Industriale a Catania." />
+  <meta name="description" content="Sito personale e curriculum di Francesco Agatino Strano - Laureato in Economia Aziendale, Perito Elettronico, Logistica e Produzione Industriale." />
   <style>
     :root {
       --bg-main: #f8fafc;
@@ -215,15 +215,6 @@
       background: var(--primary-hover);
     }
 
-    .btn-whatsapp {
-      background: #16a34a;
-      color: #ffffff;
-    }
-
-    .btn-whatsapp:hover {
-      background: #15803d;
-    }
-
     .btn-outline {
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
@@ -431,6 +422,7 @@
       display: grid;
       grid-template-columns: 1fr 1.2fr;
       gap: 26px;
+      align-items: start;
     }
 
     .contact-cards {
@@ -445,7 +437,7 @@
       gap: 14px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      padding: 16px 20px;
+      padding: 18px 20px;
       border-radius: 12px;
       text-decoration: none;
       color: var(--text-main);
@@ -459,13 +451,14 @@
 
     .contact-icon {
       font-size: 1.4rem;
-      width: 42px;
-      height: 42px;
-      background: #f1f5f9;
+      width: 44px;
+      height: 44px;
+      background: #e0f2fe;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .contact-label {
@@ -478,6 +471,7 @@
       font-weight: 700;
       font-size: 0.98rem;
       color: var(--bg-dark);
+      word-break: break-word;
     }
 
     .contact-form {
@@ -600,14 +594,13 @@
   <section class="hero" style="max-width: 100%; margin: 0;">
     <div class="hero-inner">
       <div class="avatar-box" id="avatar-container">
-        <!-- Se carichi la tua foto come "foto.jpg" su GitHub viene mostrata qui; altrimenti mostra le iniziali FS -->
         <img src="foto.jpg" alt="Francesco Agatino Strano" onerror="this.style.display='none'; document.getElementById('initials-fallback').style.display='block';" />
         <span class="avatar-initials" id="initials-fallback" style="display:none;">FS</span>
       </div>
 
       <div>
         <div class="badges-row">
-          <span class="badge badge-location">📍 Catania, Italia</span>
+          <span class="badge badge-location">📍 Area di Catania</span>
           <span class="badge badge-law">✓ Categorie Protette – Legge 68/99 (Art. 1)</span>
         </div>
 
@@ -619,11 +612,11 @@
         </p>
 
         <div class="cta-group">
-          <a href="https://wa.me/393926861167?text=Ciao%20Francesco,%20ho%20visitato%20il%20tuo%20sito%20web%20e%20vorrei%20contattarti." target="_blank" rel="noopener" class="btn btn-whatsapp">
-            💬 Scrivimi su WhatsApp
-          </a>
           <a href="mailto:Stranofrancesco10@gmail.com" class="btn btn-primary">
             ✉️ Invia Email
+          </a>
+          <a href="#contatti" class="btn btn-outline">
+            📝 Modulo di Contatto
           </a>
           <button onclick="window.print()" class="btn btn-outline">
             🖨️ Stampa / Salva Profilo
@@ -783,41 +776,25 @@
 
   <section id="contatti" style="padding-top: 10px;">
     <div class="section-header">
-      <span class="section-tag">Disponibilità Immediata</span>
-      <h2>Contatti Diretti</h2>
+      <span class="section-tag">Contatto Professionale</span>
+      <h2>Scrivimi</h2>
     </div>
 
     <div class="contact-wrapper">
       <div class="contact-cards">
-        <a href="tel:+393926861167" class="contact-item">
-          <div class="contact-icon">📞</div>
-          <div>
-            <span class="contact-label">Telefono</span>
-            <span class="contact-value">+39 392 686 1167</span>
-          </div>
-        </a>
-
-        <a href="https://wa.me/393926861167" target="_blank" rel="noopener" class="contact-item">
-          <div class="contact-icon">💬</div>
-          <div>
-            <span class="contact-label">WhatsApp</span>
-            <span class="contact-value">Avvia chat diretta</span>
-          </div>
-        </a>
-
         <a href="mailto:Stranofrancesco10@gmail.com" class="contact-item">
           <div class="contact-icon">✉️</div>
           <div>
-            <span class="contact-label">Email</span>
+            <span class="contact-label">Email Diretta</span>
             <span class="contact-value">Stranofrancesco10@gmail.com</span>
           </div>
         </a>
 
         <div class="contact-item">
-          <div class="contact-icon">📍</div>
+          <div class="contact-icon">💼</div>
           <div>
-            <span class="contact-label">Residenza</span>
-            <span class="contact-value">Via De Caro 84, Catania (CT)</span>
+            <span class="contact-label">Disponibilità</span>
+            <span class="contact-value">Immediata • Provincia di Catania</span>
           </div>
         </div>
       </div>
@@ -844,7 +821,7 @@
   </section>
 
   <footer>
-    <p><strong>Francesco Agatino Strano</strong> • Catania • Iscritto alle Categorie Protette Legge 68/99 (Art. 1)</p>
+    <p><strong>Francesco Agatino Strano</strong> • Iscritto alle Categorie Protette Legge 68/99 (Art. 1)</p>
     <p>Autorizzo il trattamento dei dati personali presenti ai sensi del D.Lgs. 196/2003 e del GDPR (Regolamento UE 2016/679).</p>
   </footer>
 
