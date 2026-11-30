@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StranoStore Tech | Dispositivi Ricondizionati &amp; Testati al Banco</title>
-  <meta name="description" content="Catalogo dispositivi tech, smartphone, tablet, console e componenti PC testati e garantiti. Diagnostica hardware certificata." />
+  <title>StranoStore Tech | Elettronica Selezionata &amp; Testata al Banco (Dal 2016)</title>
+  <meta name="description" content="StranoStore Tech: i pezzi visti su TikTok, testati al banco e disponibili su Subito (5,0/5) e Vinted (4,8/5)." />
   <style>
     :root {
       --bg-body: #f4f6f9;
@@ -14,6 +14,7 @@
       --primary: #0284c7;
       --primary-dark: #0369a1;
       --primary-light: #e0f2fe;
+      --gold: #f59e0b;
       --success: #059669;
       --success-bg: #d1fae5;
       --warning: #d97706;
@@ -44,7 +45,7 @@
       line-height: 1.55;
     }
 
-    /* Top Announcement Bar */
+    /* Top Bar */
     .top-bar {
       background: #060a14;
       color: #cbd5e1;
@@ -52,14 +53,13 @@
       text-align: center;
       padding: 7px 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      letter-spacing: 0.2px;
     }
 
     .top-bar strong {
-      color: #38bdf8;
+      color: #fbbf24;
     }
 
-    /* Header & Navbar */
+    /* Navbar */
     header {
       position: sticky;
       top: 0;
@@ -110,7 +110,7 @@
 
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 22px;
       list-style: none;
     }
 
@@ -143,9 +143,9 @@
 
     /* Hero Section */
     .hero {
-      background: radial-gradient(circle at top right, #0c4a6e 0%, #0b1120 60%);
+      background: radial-gradient(circle at top right, #0c4a6e 0%, #0b1120 62%);
       color: #ffffff;
-      padding: 58px 20px 64px;
+      padding: 54px 20px 60px;
       border-bottom: 1px solid #1e293b;
     }
 
@@ -153,27 +153,39 @@
       max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
+      grid-template-columns: 1.28fr 0.92fr;
       gap: 40px;
       align-items: center;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .hero-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #7dd3fc;
-      padding: 5px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 18px;
+    }
+
+    .hero-pill.gold {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
     }
 
     .hero h1 {
-      font-size: 2.55rem;
+      font-size: 2.5rem;
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.6px;
@@ -188,13 +200,13 @@
       color: #cbd5e1;
       font-size: 1.02rem;
       max-width: 600px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
@@ -202,10 +214,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 11px 18px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-decoration: none;
       cursor: pointer;
       border: none;
@@ -226,17 +238,17 @@
     .btn-glass {
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
     }
 
     /* Trust Card nel Hero */
     .hero-panel {
-      background: rgba(19, 28, 49, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: rgba(19, 28, 49, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 16px;
       padding: 24px;
       display: flex;
@@ -246,7 +258,7 @@
     }
 
     .panel-title {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: #38bdf8;
@@ -284,6 +296,48 @@
       font-size: 0.82rem;
       color: #94a3b8;
       margin: 0;
+    }
+
+    /* Barra Statistiche Verificate */
+    .stats-strip {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 20px;
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 6px 10px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--bg-dark);
+      display: block;
+    }
+
+    .stat-num.gold {
+      color: #d97706;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 500;
     }
 
     /* Container Principale */
@@ -541,13 +595,12 @@
       background: var(--primary);
     }
 
-    /* Sezione Standard di Qualità */
-    .process-section {
+    /* Sezione Recensioni Reali */
+    .reviews-section {
       background: var(--bg-surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       padding: 56px 20px;
-      margin-top: 24px;
     }
 
     .section-head {
@@ -570,6 +623,78 @@
       margin-top: 6px;
     }
 
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      max-width: 660px;
+      margin: 8px auto 0;
+    }
+
+    .reviews-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .verified-tag {
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .verified-tag.vinted {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .review-quote {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      font-style: italic;
+    }
+
+    .review-meta {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .review-meta strong {
+      color: var(--bg-dark);
+      display: block;
+    }
+
+    /* Sezione Standard di Qualità */
     .process-grid {
       max-width: 1200px;
       margin: 0 auto;
@@ -579,10 +704,11 @@
     }
 
     .process-card {
-      background: var(--bg-body);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
+      box-shadow: var(--shadow-sm);
     }
 
     .process-num {
@@ -608,14 +734,14 @@
       color: var(--text-secondary);
     }
 
-    /* Sezione Contatti (Solo Email) */
+    /* Sezione Contatti & Canali Ufficiali */
     .contact-box {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       background: var(--bg-dark);
       color: #ffffff;
       border-radius: 18px;
-      padding: 36px;
+      padding: 38px 28px;
       text-align: center;
       box-shadow: var(--shadow-md);
     }
@@ -628,21 +754,28 @@
     .contact-box p {
       color: #cbd5e1;
       font-size: 0.95rem;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto 24px;
+    }
+
+    .channels-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
     }
 
     .email-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: #ffffff;
-      padding: 12px 24px;
+      padding: 11px 20px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.94rem;
       text-decoration: none;
       transition: background 0.2s;
     }
@@ -652,7 +785,7 @@
       border-color: var(--primary);
     }
 
-    /* Modal Dettaglio Prodotto & Diagnostica */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -721,9 +854,6 @@
       font-size: 0.9rem;
       color: var(--bg-dark);
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .diag-list {
@@ -748,7 +878,6 @@
       padding-top: 8px;
     }
 
-    /* Generatore Annunci per il Venditore */
     .admin-form {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -822,6 +951,12 @@
       .hero h1 {
         font-size: 2rem;
       }
+      .stats-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-item:nth-child(2) {
+        border-right: none;
+      }
       .admin-form {
         grid-template-columns: 1fr;
       }
@@ -831,7 +966,7 @@
 <body>
 
   <div class="top-bar">
-    🔧 <strong>Diagnostica Elettronica Certificata</strong> • Ogni dispositivo viene testato al banco prima della pubblicazione
+    ★ <strong>35 Recensioni Verificate (Subito 5,0★ &amp; Vinted 4,8★)</strong> • Spedizioni in tutta Italia ed Europa • Risposta entro 1 ora
   </div>
 
   <header>
@@ -842,61 +977,87 @@
       </a>
       <ul class="nav-links">
         <li><a href="#catalogo">Catalogo</a></li>
+        <li><a href="#recensioni">Recensioni (35)</a></li>
         <li><a href="#metodo">Standard Qualità</a></li>
-        <li><a href="#contatti">Contatti</a></li>
+        <li><a href="#contatti">Canali &amp; Contatti</a></li>
       </ul>
-      <a href="#catalogo" class="nav-cta">Vedi Disponibilità</a>
+      <a href="https://linktr.ee/stranostore" target="_blank" rel="noopener" class="nav-cta">Linktree &amp; Shop ↗</a>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero-inner">
       <div>
-        <div class="hero-pill">⚡ Tech Ricondizionato &amp; Selezionato</div>
+        <div class="hero-badges">
+          <span class="hero-pill gold">★ 5,0★ Subito • 4,8★ Vinted (35 Feedback)</span>
+          <span class="hero-pill">🎬 I pezzi visti su TikTok</span>
+        </div>
         <h1>Elettronica testata al banco, <span>pronta all'uso.</span></h1>
         <p>
-          Smartphone, tablet, console e componenti informatici verificati con strumentazione tecnica. Nessuna sorpresa: stato batteria reale, componenti originali controllati e spedizione protetta.
+          Smartphone, tablet, notebook gaming, console e accessori verificati con competenza tecnica. Oltre 85 annunci gestiti dal 2016 con spedizioni rapide in Italia, Francia, Spagna e Portogallo.
         </p>
         <div class="hero-actions">
-          <a href="#catalogo" class="btn btn-primary">Esplora gli Annunci</a>
-          <a href="#metodo" class="btn btn-glass">Come testiamo i prodotti</a>
+          <a href="#catalogo" class="btn btn-primary">Esplora i Pezzi Disponibili</a>
+          <a href="https://linktr.ee/stranostore" target="_blank" rel="noopener" class="btn btn-glass">TikTok • Vinted • Subito ↗</a>
         </div>
       </div>
 
       <div class="hero-panel">
-        <div class="panel-title">Garanzia di Trasparenza</div>
+        <div class="panel-title">Perché acquistare da StranoStore</div>
         <div class="check-row">
           <div class="check-badge">✓</div>
           <div>
-            <h4>Test Hardware Completo</h4>
-            <p>Verifica display, porte USB/Lightning, sensori, connettività Wi-Fi/Bluetooth e stress test termico.</p>
+            <h4>Reputazione Verificata su Subito e Vinted</h4>
+            <p>35 recensioni complessive (5,0/5 su Subito e 4,8/5 dagli utenti Vinted) su notebook RTX, console, tablet e top di gamma.</p>
           </div>
         </div>
         <div class="check-row">
           <div class="check-badge">✓</div>
           <div>
-            <h4>Stato Batteria &amp; Account Verificati</h4>
-            <p>Percentuale reale dichiarata e dispositivi completamente ripristinati senza blocchi iCloud o Google.</p>
+            <h4>Test Visibili in Video &amp; al Banco</h4>
+            <p>Ogni dispositivo viene testato sotto carico, controllato nelle porte/batteria e ripristinato senza blocchi iCloud o Google.</p>
           </div>
         </div>
         <div class="check-row">
           <div class="check-badge">✓</div>
           <div>
-            <h4>Acquisto Sicuro</h4>
-            <p>Possibilità di acquisto tramite piattaforme tutelate (TuttoSubito / eBay / Vinted) o prenotazione diretta via email.</p>
+            <h4>Spedizione Protetta &amp; Acquisto Tutelato</h4>
+            <p>Imballaggio rinforzato in scatola rigida e acquisto sicuro tramite TuttoSubito, Vinted o prenotazione via email.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Barra Statistiche Verificate -->
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-num gold">35 Feedback</span>
+        <span class="stat-label">5,0★ Subito &amp; 4,8★ Vinted</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">Dal 2016</span>
+        <span class="stat-label">10 Anni di Attività</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">Italia &amp; UE</span>
+        <span class="stat-label">Spedizioni in IT, FR, ES, PT</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">&lt; 1 Ora</span>
+        <span class="stat-label">Tempo Medio di Risposta</span>
+      </div>
+    </div>
+  </div>
+
   <main class="container" id="catalogo">
     <div class="controls-bar">
       <div class="cat-pills" id="category-filters">
         <button class="cat-btn active" data-cat="Tutti">Tutti</button>
         <button class="cat-btn" data-cat="Smartphone & Tablet">Smartphone &amp; Tablet</button>
-        <button class="cat-btn" data-cat="Console & Gaming">Console &amp; Gaming</button>
-        <button class="cat-btn" data-cat="PC & Componenti">PC &amp; Componenti</button>
+        <button class="cat-btn" data-cat="PC & Gaming">PC &amp; Gaming</button>
+        <button class="cat-btn" data-cat="Console & Accessori">Console &amp; Accessori</button>
       </div>
 
       <div class="search-sort">
@@ -911,13 +1072,121 @@
 
     <div class="results-meta">
       <span id="results-count">Caricamento catalogo...</span>
-      <span>Tutti i prezzi sono chiari e senza costi nascosti</span>
+      <span>Dispositivi testati e garantiti conformi alla descrizione</span>
     </div>
 
     <div class="products-grid" id="products-grid"></div>
   </main>
 
-  <section class="process-section" id="metodo">
+  <!-- Sezione Recensioni Reali Verificate -->
+  <section class="reviews-section" id="recensioni">
+    <div class="section-head">
+      <span>Feedback Verificati • Subito &amp; Vinted</span>
+      <h2>Cosa dicono chi ha fatto affari con StranoStore</h2>
+      <p>Recensioni reali lasciate da acquirenti e venditori in Italia ed Europa su hardware gaming, notebook, monitor e dispositivi mobili.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div>
+          <div class="review-top">
+            <span class="stars">★★★★★ 5,0</span>
+            <span class="verified-tag">Subito • TuttoSubito</span>
+          </div>
+          <p class="review-quote" style="margin-top: 12px;">
+            “Tutto perfetto e corrispondente alla descrizione.”
+          </p>
+        </div>
+        <div class="review-meta">
+          <strong>Antonina S. • Acquirente</strong>
+          Notebook Gaming i7-12700H RTX 3060
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div>
+          <div class="review-top">
+            <span class="stars">★★★★★ 5,0</span>
+            <span class="verified-tag">Subito • TuttoSubito</span>
+          </div>
+          <p class="review-quote" style="margin-top: 12px;">
+            “Gentilissimo e veloce a spedire, consiglio vivamente.”
+          </p>
+        </div>
+        <div class="review-meta">
+          <strong>Eduard • Acquirente</strong>
+          AOC Monitor 27" Curvo 240Hz
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div>
+          <div class="review-top">
+            <span class="stars">★★★★★ 5,0</span>
+            <span class="verified-tag vinted">Vinted • Spedizione Rapida</span>
+          </div>
+          <p class="review-quote" style="margin-top: 12px;">
+            “Tutto perfetto! Spedizione veloce e prodotto conforme alla descrizione!”
+          </p>
+        </div>
+        <div class="review-meta">
+          <strong>Silvia • Acquirente Verificata</strong>
+          Ordine concluso su Vinted
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div>
+          <div class="review-top">
+            <span class="stars">★★★★★ 5,0</span>
+            <span class="verified-tag vinted">Vinted • Francia</span>
+          </div>
+          <p class="review-quote" style="margin-top: 12px;">
+            “Articolo corrispondente alla foto. Scambio e assistenza molto apprezzabili. Grazie di tutto!”
+          </p>
+        </div>
+        <div class="review-meta">
+          <strong>Susana • Acquirente Internazionale (FR)</strong>
+          Spedizione Europea Verificata
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div>
+          <div class="review-top">
+            <span class="stars">★★★★★ 5,0</span>
+            <span class="verified-tag">Subito • TuttoSubito</span>
+          </div>
+          <p class="review-quote" style="margin-top: 12px;">
+            “È stato super disponibile e soprattutto molto paziente.”
+          </p>
+        </div>
+        <div class="review-meta">
+          <strong>Mattia • Acquirente</strong>
+          MSI PC Gaming 240Hz 32GB RAM
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div>
+          <div class="review-top">
+            <span class="stars">★★★★★ 5,0</span>
+            <span class="verified-tag vinted">Vinted • Italia</span>
+          </div>
+          <p class="review-quote" style="margin-top: 12px;">
+            “Articolo come nuovo e spedizione veloce.”
+          </p>
+        </div>
+        <div class="review-meta">
+          <strong>Andrea F. • Acquirente Verificato</strong>
+          Ordine concluso su Vinted
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sezione Metodo -->
+  <section class="container" id="metodo">
     <div class="section-head">
       <span>Controllo Qualità</span>
       <h2>Il Metodo StranoStore</h2>
@@ -926,35 +1195,41 @@
       <div class="process-card">
         <div class="process-num">01</div>
         <h3>Diagnostica Elettronica</h3>
-        <p>Ogni dispositivo viene ispezionato a livello hardware e software: controllo tensioni di ricarica, integrità dei connettori, pixel del pannello e assenza di blocchi.</p>
+        <p>Verifica completa di scheda madre, porte USB/Type-C, ricarica, pannello display, sensori e stabilità sotto stress.</p>
       </div>
       <div class="process-card">
         <div class="process-num">02</div>
         <h3>Pulizia &amp; Manutenzione</h3>
-        <p>Igienizzazione accurata della scocca, pulizia delle griglie audio/ventole e, su console e PC, sostituzione della pasta termica quando necessario.</p>
+        <p>Igienizzazione accurata della scocca, pulizia dissipatori e controllo temperature su notebook, PC e console.</p>
       </div>
       <div class="process-card">
         <div class="process-num">03</div>
-        <h3>Scheda Tecnica Onesta</h3>
-        <p>Ogni annuncio riporta lo stato estetico reale, la capacità della batteria e gli accessori inclusi, con imballaggio antiurto per la spedizione.</p>
+        <h3>Scatola Rigida &amp; Protezione Antiurto</h3>
+        <p>Ogni spedizione in Italia o Europa viene imballata in scatola rigida con pluriball e tracciamento completo.</p>
       </div>
     </div>
   </section>
 
-  <section class="container" id="contatti">
+  <!-- Contatti & Canali Ufficiali (Solo Email + Link Ufficiali) -->
+  <section class="container" id="contatti" style="padding-top: 10px;">
     <div class="contact-box">
-      <h2>Cerchi un dispositivo specifico o vuoi prenotare?</h2>
+      <h2>I nostri canali ufficiali e contatto diretto</h2>
       <p>
-        Scrivimi via email indicando l'articolo a cui sei interessato: riceverai risposta rapida con foto dettagliate e il link diretto per l'acquisto sicuro.
+        Segui i test su TikTok, acquista in sicurezza tramite Vinted e Subito oppure scrivimi via email per prenotare un articolo o richiedere foto dettagliate.
       </p>
-      <a href="mailto:Stranofrancesco10@gmail.com?subject=Richiesta%20informazioni%20StranoStore" class="email-pill">
-        ✉️ Stranofrancesco10@gmail.com
-      </a>
+      <div class="channels-row">
+        <a href="mailto:Stranofrancesco10@gmail.com?subject=Richiesta%20informazioni%20StranoStore" class="email-pill">
+          ✉️ Stranofrancesco10@gmail.com
+        </a>
+        <a href="https://linktr.ee/stranostore" target="_blank" rel="noopener" class="email-pill">
+          🔗 Tutti i Link (TikTok • Vinted • Subito) ↗
+        </a>
+      </div>
     </div>
   </section>
 
   <footer>
-    <p><strong>StranoStore Tech</strong> • Elettronica Selezionata &amp; Ricondizionata</p>
+    <p><strong>StranoStore Tech</strong> • Attivo dal 2016 • 35 Recensioni Verificate (Subito 5,0★ &amp; Vinted 4,8★)</p>
     <p style="margin-top: 4px;">Contatto diretto: Stranofrancesco10@gmail.com</p>
     <button class="admin-trigger" onclick="openAdminModal()">+ Genera Codice Nuovo Annuncio</button>
   </footer>
@@ -970,7 +1245,7 @@
     </div>
   </div>
 
-  <!-- Modal Generatore Annuncio per te -->
+  <!-- Modal Generatore Annuncio -->
   <div class="modal-backdrop" id="admin-modal" onclick="closeModalOnBg(event, 'admin-modal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -990,8 +1265,8 @@
             <label>Categoria</label>
             <select id="new-cat">
               <option value="Smartphone & Tablet">Smartphone &amp; Tablet</option>
-              <option value="Console & Gaming">Console &amp; Gaming</option>
-              <option value="PC & Componenti">PC &amp; Componenti</option>
+              <option value="PC & Gaming">PC &amp; Gaming</option>
+              <option value="Console & Accessori">Console &amp; Accessori</option>
             </select>
           </div>
           <div>
@@ -1007,8 +1282,8 @@
             <input type="number" id="new-price" placeholder="245" />
           </div>
           <div>
-            <label>Prezzo Listino / Riferimento (€ - opzionale)</label>
-            <input type="number" id="new-oldprice" placeholder="320" />
+            <label>Prezzo Riferimento (€ - opzionale)</label>
+            <input type="number" id="new-oldprice" placeholder="310" />
           </div>
           <div>
             <label>Grado / Stato Batteria</label>
@@ -1023,8 +1298,8 @@
             <input type="text" id="new-specs" placeholder="64 GB, Display 120Hz, Face ID OK, No iCloud" />
           </div>
           <div class="full">
-            <label>Link Annuncio Subito / eBay / Vinted (opzionale)</label>
-            <input type="url" id="new-url" placeholder="https://www.subito.it/..." />
+            <label>Link Annuncio Subito / Vinted (se vuoto usa Linktree)</label>
+            <input type="url" id="new-url" placeholder="https://www.subito.it/... oppure https://www.vinted.it/..." />
           </div>
           <div class="full">
             <label>Descrizione dettagliata</label>
@@ -1038,11 +1313,12 @@
   </div>
 
 <script>
-  // =========================================================================
-  // CATALOGO PRODOTTI — Modifica o aggiungi qui i tuoi annunci su GitHub!
-  // =========================================================================
   const STORE_EMAIL = "Stranofrancesco10@gmail.com";
+  const LINKTREE_URL = "https://linktr.ee/stranostore";
 
+  // =========================================================================
+  // CATALOGO ANNUNCI STRANOSTORE
+  // =========================================================================
   const PRODUCTS = [
     {
       id: 1,
@@ -1052,13 +1328,13 @@
       grade: "Grado A • Batteria 94%",
       price: 245,
       oldPrice: 310,
-      image: "ipad.png", // Se carichi ipad.png su GitHub la mostra, altrimenti usa l'icona vettoriale
+      image: "ipad.png",
       deviceType: "tablet",
-      specs: ["64 GB", "Display ProMotion 120Hz", "Batteria 94%", "Libero da iCloud"],
+      specs: ["64 GB", "Display ProMotion 120Hz", "Batteria 94%", "No iCloud"],
       diagnostics: [
-        "Display Liquid Retina senza graffi o pixel bruciati",
+        "Display Liquid Retina senza crepe o pixel bruciati",
         "Face ID e fotocamere testate",
-        "Batteria verificata al 94% di capacità",
+        "Batteria verificata al 94% di capacità reale",
         "Porta USB-C e ricarica rapida OK",
         "Ripristinato e scollegato da iCloud"
       ],
@@ -1068,7 +1344,7 @@
     {
       id: 2,
       title: "Apple Pencil (2ª Generazione) Originale",
-      category: "Smartphone & Tablet",
+      category: "Console & Accessori",
       status: "In Arrivo",
       grade: "Come Nuova",
       price: 59,
@@ -1088,9 +1364,9 @@
     {
       id: 3,
       title: "Sony PlayStation 4 Slim 500GB + DualShock 4",
-      category: "Console & Gaming",
+      category: "Console & Accessori",
       status: "Disponibile",
-      grade: "Ricondizionata • Silenziosa",
+      grade: "Revisionata • Silenziosa",
       price: 129,
       oldPrice: 165,
       image: "ps4.png",
@@ -1115,7 +1391,7 @@
       oldPrice: 280,
       image: "iphone.png",
       deviceType: "phone",
-      specs: ["256 GB", "Display OLED 6.5\"", "Face ID OK", "No BlocchI"],
+      specs: ["256 GB", "Display OLED 6.5\"", "Face ID OK", "No Blocchi"],
       diagnostics: [
         "Schermo Super Retina XDR originale e reattivo",
         "Face ID e tripla fotocamera testati",
@@ -1127,9 +1403,6 @@
     }
   ];
 
-  // =========================================================================
-  // MOTORE DI RENDERING & FILTRI
-  // =========================================================================
   let activeCategory = "Tutti";
   let searchQuery = "";
   let sortOrder = "featured";
@@ -1221,12 +1494,11 @@
     document.getElementById("modal-cat").textContent = `${p.category} • ${p.status}`;
 
     const mailSubject = encodeURIComponent(`Interesse acquisto: ${p.title} (${p.price} €)`);
-    const mailBody = encodeURIComponent(`Ciao,\n\nsono interessato all'articolo "${p.title}" visto su StranoStore a ${p.price} €.\nVorrei avere conferma sulla disponibilità e sulle modalità di acquisto.\n\nGrazie!`);
+    const mailBody = encodeURIComponent(`Ciao StranoStore,\n\nsono interessato all'articolo "${p.title}" a ${p.price} €.\nVorrei avere conferma sulla disponibilità e sulle modalità di acquisto.\n\nGrazie!`);
     const mailHref = `mailto:${STORE_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
 
-    const marketBtn = p.marketplaceUrl
-      ? `<a href="${p.marketplaceUrl}" target="_blank" rel="noopener" class="btn btn-primary">Acquista su Marketplace Esterno ↗</a>`
-      : "";
+    const targetShopUrl = p.marketplaceUrl || LINKTREE_URL;
+    const targetShopLabel = p.marketplaceUrl ? "Acquista sull'Annuncio Ufficiale ↗" : "Vedi su Subito / Vinted (Linktree) ↗";
 
     const diagHtml = (p.diagnostics || []).map(d => `<li>${d}</li>`).join("");
     const specsHtml = p.specs.map(s => `<span class="spec-chip">${s}</span>`).join("");
@@ -1250,8 +1522,8 @@
       </div>
 
       <div class="modal-actions">
-        ${marketBtn}
-        <a href="${mailHref}" class="btn ${p.marketplaceUrl ? 'btn-glass' : 'btn-primary'}" style="${p.marketplaceUrl ? 'color:#0f172a; border-color:#cbd5e1;' : ''}">
+        <a href="${targetShopUrl}" target="_blank" rel="noopener" class="btn btn-primary">${targetShopLabel}</a>
+        <a href="${mailHref}" class="btn btn-glass" style="color:#0f172a; border-color:#cbd5e1;">
           ✉️ Prenota / Richiedi Info via Email
         </a>
       </div>
@@ -1313,7 +1585,6 @@
     out.textContent = "// Copia questo blocco dentro const PRODUCTS = [ ... ] su GitHub:\n" + JSON.stringify(newItem, null, 2) + ",";
   }
 
-  // Event Listeners Filtri
   document.querySelectorAll(".cat-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
