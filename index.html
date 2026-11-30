@@ -3,554 +3,860 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FarmWorld - Portale Ufficiale</title>
+  <title>Francesco Agatino Strano | Economia, Logistica & Elettronica</title>
+  <meta name="description" content="Sito personale e curriculum di Francesco Agatino Strano - Laureato in Economia Aziendale, Perito Elettronico, Logistica e Produzione Industriale a Catania." />
   <style>
+    :root {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-dark: #0f172a;
+      --bg-dark-soft: #1e293b;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --accent: #10b981;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #1b4d5c;
-      background-image: radial-gradient(#246477 1px, transparent 1px);
-      background-size: 16px 16px;
-      color: #1e293b;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
     }
 
-    /* Banner superiore stile download client */
-    #download-banner {
-      width: 100%;
-      background: #0f172a;
-      color: #f8fafc;
-      text-align: center;
-      padding: 8px 12px;
-      font-size: 13px;
-      border-bottom: 2px solid #f59e0b;
-    }
-    #download-banner a {
-      color: #fbbf24;
-      font-weight: 700;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    /* Header Logo */
+    /* Navigazione */
     header {
-      width: 940px;
-      max-width: 95vw;
-      padding: 18px 0 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .logo {
-      font-size: 32px;
-      font-weight: 900;
-      color: #fbbf24;
-      text-shadow: 2px 3px 0px #0f172a;
-      letter-spacing: 1px;
-    }
-    .logo span {
-      color: #4ade80;
-    }
-    .online-pill {
-      background: #0f172a;
-      color: #4ade80;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 700;
-      border: 2px solid #334155;
+
+    .brand {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      text-decoration: none;
     }
 
-    /* Barra Navigazione */
-    nav {
-      width: 940px;
-      max-width: 95vw;
+    .brand span {
+      color: #38bdf8;
+    }
+
+    .nav-links {
       display: flex;
-      gap: 6px;
-      margin-bottom: -2px;
-      z-index: 2;
-    }
-    .nav-tab {
-      background: #e2e8f0;
-      border: 2px solid #0f172a;
-      border-bottom: none;
-      padding: 8px 18px;
-      border-radius: 10px 10px 0 0;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      color: #334155;
-    }
-    .nav-tab.active {
-      background: #f59e0b;
-      color: #0f172a;
+      gap: 22px;
+      list-style: none;
     }
 
-    /* Contenitore Principale */
-    .main-wrapper {
-      width: 940px;
-      max-width: 95vw;
-      background: #f8fafc;
-      border: 3px solid #0f172a;
-      border-radius: 0 12px 12px 12px;
-      padding: 20px;
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #0c4a6e 100%);
+      color: #ffffff;
+      padding: 64px 20px 72px;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1.6fr 1fr;
-      gap: 18px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      grid-template-columns: 180px 1fr;
+      gap: 36px;
+      align-items: center;
     }
 
-    @media (max-width: 820px) {
-      .main-wrapper {
+    .avatar-box {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 4px solid #38bdf8;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      background: linear-gradient(135deg, #0284c7, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .avatar-initials {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 2px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .badge-location {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-law {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: #bae6fd;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-bio {
+      color: #cbd5e1;
+      max-width: 720px;
+      font-size: 0.98rem;
+      margin-bottom: 26px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Sezioni Generali */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-tag {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 1.85rem;
+      color: var(--bg-dark);
+      font-weight: 800;
+    }
+
+    /* Griglia Competenze */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 12px;
+      color: var(--bg-dark);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .skill-pill {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Timeline Esperienze */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 3px solid #bae6fd;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -37px;
+      top: 28px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .exp-role {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--bg-dark);
+    }
+
+    .exp-company {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .exp-date {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .exp-list {
+      padding-left: 18px;
+      color: #475569;
+      font-size: 0.94rem;
+    }
+
+    .exp-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Istruzione & Certificazioni */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .edu-year {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .edu-card h3 {
+      font-size: 1.08rem;
+      color: var(--bg-dark);
+      margin-bottom: 6px;
+    }
+
+    .edu-inst {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    .edu-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Contatti */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 26px;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--primary);
+    }
+
+    .contact-icon {
+      font-size: 1.4rem;
+      width: 42px;
+      height: 42px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .contact-value {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--bg-dark);
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--bg-dark);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.84rem;
+      margin-top: 30px;
+    }
+
+    footer p {
+      max-width: 800px;
+      margin: 0 auto 6px;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .avatar-box {
+        margin: 0 auto;
+        width: 145px;
+        height: 145px;
+      }
+      .badges-row,
+      .cta-group {
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      .contact-wrapper {
         grid-template-columns: 1fr;
       }
     }
 
-    /* Box stile portale classico */
-    .card {
-      background: #ffffff;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .card-header {
-      background: #1e293b;
-      color: #ffffff;
-      padding: 8px 12px;
-      font-weight: 700;
-      font-size: 14px;
-      text-align: center;
-    }
-    .card-header.orange {
-      background: #d97706;
-    }
-    .card-header.green {
-      background: #15803d;
-    }
-    .card-body {
-      padding: 14px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13px;
-    }
-
-    /* Form Login / Registrazione */
-    .auth-switch {
-      display: flex;
-      border-bottom: 2px solid #e2e8f0;
-      margin-bottom: 6px;
-    }
-    .auth-switch button {
-      flex: 1;
-      padding: 6px;
-      border: none;
-      background: none;
-      font-weight: 700;
-      cursor: pointer;
-      color: #64748b;
-    }
-    .auth-switch button.active {
-      color: #0f172a;
-      border-bottom: 3px solid #f59e0b;
-    }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .form-group label {
-      font-weight: 600;
-      font-size: 12px;
-      color: #475569;
-    }
-    .form-group input {
-      padding: 8px 10px;
-      border: 2px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 13px;
-    }
-    .form-group input:focus {
-      outline: none;
-      border-color: #f59e0b;
-    }
-    .btn-primary {
-      background: #22c55e;
-      color: #052e16;
-      border: 2px solid #15803d;
-      padding: 10px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      margin-top: 4px;
-      transition: transform 0.1s;
-    }
-    .btn-primary:hover {
-      background: #4ade80;
-    }
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #1e293b;
-      border: 1px solid #94a3b8;
-      padding: 7px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .error-msg {
-      color: #dc2626;
-      font-size: 12px;
-      font-weight: 600;
-      min-height: 16px;
-    }
-
-    /* Area Centrale Hero + Pulsante GIOCA */
-    .hero-box {
-      background: linear-gradient(135deg, #166534 0%, #14532d 100%);
-      border: 3px solid #0f172a;
-      border-radius: 10px;
-      padding: 20px;
-      color: #ffffff;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      position: relative;
-    }
-    .hero-box h2 {
-      font-size: 22px;
-      color: #fde047;
-      text-shadow: 1px 2px 0 #000;
-    }
-    .hero-box p {
-      font-size: 13px;
-      color: #dcfce7;
-      line-height: 1.4;
-    }
-    #play-btn {
-      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
-      color: #0f172a;
-      border: 3px solid #0f172a;
-      padding: 14px 34px;
-      font-size: 20px;
-      font-weight: 900;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #0f172a;
-      transition: transform 0.1s;
-    }
-    #play-btn:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
-    }
-    #play-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #0f172a;
-    }
-    #play-btn:disabled {
-      background: #94a3b8;
-      color: #475569;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .player-stats-summary {
-      background: #f1f5f9;
-      border-radius: 8px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      border: 1px solid #cbd5e1;
-    }
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 600;
-    }
-
-    /* Modal info client desktop */
-    #desktop-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.75);
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-    }
-    .modal-content {
-      background: #fff;
-      border: 3px solid #0f172a;
-      border-radius: 12px;
-      padding: 22px;
-      max-width: 440px;
-      width: 90%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    /* Ottimizzazione Stampa / PDF */
+    @media print {
+      header, .cta-group, .contact-form {
+        display: none !important;
+      }
+      .hero {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 20px 0;
+        border-bottom: 2px solid #000;
+      }
+      .hero-subtitle, .hero-bio, .badge {
+        color: #1e293b !important;
+        border-color: #94a3b8 !important;
+      }
+      section {
+        padding: 22px 0;
+      }
+      .card, .timeline-item, .edu-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div id="download-banner">
-    💻 Vuoi giocare fuori dal browser? <a onclick="openDesktopModal()">Clicca qui per scaricare il Client Desktop (.exe)</a>
-  </div>
-
   <header>
-    <div class="logo">FARM<span>WORLD</span></div>
-    <div class="online-pill">🟢 Server Attivo • Alpha v0.2</div>
+    <div class="nav-container">
+      <a href="#" class="brand">FRANCESCO <span>STRANO</span></a>
+      <ul class="nav-links">
+        <li><a href="#competenze">Competenze</a></li>
+        <li><a href="#esperienze">Esperienze</a></li>
+        <li><a href="#formazione">Formazione</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </div>
   </header>
 
-  <nav>
-    <div class="nav-tab active">HOME PAGE</div>
-    <div class="nav-tab" onclick="alert('Sezione Community in arrivo nella prossima versione!')">COMMUNITY</div>
-    <div class="nav-tab" onclick="alert('Negozio VIP e Skin in arrivo!')">NEGOZIO VIP</div>
-  </nav>
+  <section class="hero" style="max-width: 100%; margin: 0;">
+    <div class="hero-inner">
+      <div class="avatar-box" id="avatar-container">
+        <!-- Se carichi la tua foto come "foto.jpg" su GitHub viene mostrata qui; altrimenti mostra le iniziali FS -->
+        <img src="foto.jpg" alt="Francesco Agatino Strano" onerror="this.style.display='none'; document.getElementById('initials-fallback').style.display='block';" />
+        <span class="avatar-initials" id="initials-fallback" style="display:none;">FS</span>
+      </div>
 
-  <div class="main-wrapper">
-    <!-- Colonna Sinistra: Login / Registrazione o Profilo -->
-    <div class="card">
-      <div class="card-header" id="auth-card-title">Accesso Giocatore</div>
-      <div class="card-body">
-
-        <!-- Sezione Non Loggato -->
-        <div id="logged-out-view">
-          <div class="auth-switch">
-            <button id="tab-login" class="active" onclick="switchAuthMode('login')">Accedi</button>
-            <button id="tab-register" onclick="switchAuthMode('register')">Registrati</button>
-          </div>
-
-          <div class="form-group">
-            <label for="auth-user">Nome Utente</label>
-            <input type="text" id="auth-user" placeholder="Es. StranoStore" maxlength="16" />
-          </div>
-          <div class="form-group">
-            <label for="auth-pass">Password</label>
-            <input type="password" id="auth-pass" placeholder="••••••••" />
-          </div>
-
-          <div class="error-msg" id="auth-error"></div>
-
-          <button class="btn-primary" id="auth-submit-btn" onclick="handleAuth()">ENTRA NEL PORTALE</button>
+      <div>
+        <div class="badges-row">
+          <span class="badge badge-location">📍 Catania, Italia</span>
+          <span class="badge badge-law">✓ Categorie Protette – Legge 68/99 (Art. 1)</span>
         </div>
 
-        <!-- Sezione Loggato -->
-        <div id="logged-in-view" style="display:none; flex-direction:column; gap:10px;">
-          <p>Benvenuto, <strong id="display-username" style="color:#15803d; font-size:16px;"></strong>!</p>
-          <div class="player-stats-summary" id="saved-progress-box">
-            <div class="stat-row"><span>📅 Giorno salvato:</span> <span id="stat-day">1</span></div>
-            <div class="stat-row"><span>🪵 Legno:</span> <span id="stat-wood">0</span></div>
-            <div class="stat-row"><span>🪨 Pietra:</span> <span id="stat-stone">0</span></div>
-            <div class="stat-row"><span>🍎 Cibo:</span> <span id="stat-food">2</span></div>
-          </div>
-          <button class="btn-secondary" onclick="refreshSavedStats()">🔄 Aggiorna Dati Salvati</button>
-          <button class="btn-secondary" style="color:#dc2626;" onclick="logout()">Esci (Logout)</button>
-        </div>
+        <h1>Francesco Agatino Strano</h1>
+        <div class="hero-subtitle">Laureato in Economia Aziendale • Perito Elettronico • Logistica &amp; Produzione Industriale</div>
 
+        <p class="hero-bio">
+          Profilo ibrido con solida formazione economica e tecnica in elettronica, elettrotecnica e automazione, unito a esperienza operativa sul campo in realtà strutturate come <strong>ADR Trasporti</strong>, <strong>Amazon</strong> e <strong>STMicroelectronics</strong>. Specializzato in gestione documentale e logistica, contabilità aziendale, controllo qualità e processi produttivi ad alta precisione.
+        </p>
+
+        <div class="cta-group">
+          <a href="https://wa.me/393926861167?text=Ciao%20Francesco,%20ho%20visitato%20il%20tuo%20sito%20web%20e%20vorrei%20contattarti." target="_blank" rel="noopener" class="btn btn-whatsapp">
+            💬 Scrivimi su WhatsApp
+          </a>
+          <a href="mailto:Stranofrancesco10@gmail.com" class="btn btn-primary">
+            ✉️ Invia Email
+          </a>
+          <button onclick="window.print()" class="btn btn-outline">
+            🖨️ Stampa / Salva Profilo
+          </button>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Colonna Centrale: Lancio Client -->
-    <div class="hero-box">
-      <h2>Sopravvivi, Coltiva, Costruisci!</h2>
-      <p>Raccogli legno e pietre di giorno, coltiva il tuo orto e accendi un falò prima che cali la notte.</p>
-
-      <button id="play-btn" disabled onclick="launchGameWindow()">🔒 REGISTRATI PER GIOCARE</button>
-
-      <small id="launch-hint" style="color:#bbf7d0;">
-        Effettua il login a sinistra per sbloccare la finestra di gioco.
-      </small>
+  <section id="competenze">
+    <div class="section-header">
+      <span class="section-tag">Aree Operative</span>
+      <h2>Competenze Chiave</h2>
     </div>
 
-    <!-- Colonna Destra: Info & VIP -->
-    <div class="card">
-      <div class="card-header orange">⭐ Diventa Membro VIP</div>
-      <div class="card-body">
-        <p>Supporta lo sviluppo di <strong>FarmWorld</strong> e sblocca vantaggi esclusivi nel client:</p>
-        <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px; color:#334155;">
-          <li>Cappello d'Oro e skin esclusiva</li>
-          <li>Zaino con +50% spazio risorse</li>
-          <li>Badge VIP accanto al nome</li>
+    <div class="skills-grid">
+      <div class="card">
+        <div class="card-icon">🚛</div>
+        <h3>Logistica &amp; Supply Chain</h3>
+        <p style="font-size: 0.92rem; color: #475569;">
+          Gestione completa dei flussi di spedizione nazionali e internazionali, tracciabilità e risoluzione tempestiva delle criticità operative.
+        </p>
+        <div class="tag-list">
+          <span class="skill-pill">Normativa ADR (Merci Pericolose)</span>
+          <span class="skill-pill">DDT, CMR &amp; Lettere di Vettura</span>
+          <span class="skill-pill">Pianificazione Spedizioni</span>
+          <span class="skill-pill">Gestione Anomalie</span>
+          <span class="skill-pill">Movimentazione Merci</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Amministrazione &amp; Economia</h3>
+        <p style="font-size: 0.92rem; color: #475569;">
+          Supporto amministrativo, inserimento ordini su gestionali, controllo cassa, analisi contabile e coordinamento tra reparti.
+        </p>
+        <div class="tag-list">
+          <span class="skill-pill">Contabilità &amp; Bilancio</span>
+          <span class="skill-pill">Software Gestionali</span>
+          <span class="skill-pill">Organizzazione Aziendale</span>
+          <span class="skill-pill">Gestione Cassa &amp; Transazioni</span>
+          <span class="skill-pill">Diritto Commerciale</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Elettronica, Produzione &amp; Energia</h3>
+        <p style="font-size: 0.92rem; color: #475569;">
+          Competenze tecniche su sistemi digitali, saldatura di precisione in camera bianca e installazione di impianti fotovoltaici.
+        </p>
+        <div class="tag-list">
+          <span class="skill-pill">Elettronica &amp; Elettrotecnica</span>
+          <span class="skill-pill">Automazione Industriale</span>
+          <span class="skill-pill">Saldatura Alta Precisione</span>
+          <span class="skill-pill">Camera Bianca &amp; DPI</span>
+          <span class="skill-pill">Pannelli Fotovoltaici</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="esperienze" style="padding-top: 10px;">
+    <div class="section-header">
+      <span class="section-tag">Percorso Lavorativo</span>
+      <h2>Esperienze Professionali</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Impiegato Ufficio Logistico</div>
+            <div class="exp-company">ADR Trasporti S.r.l.</div>
+          </div>
+          <span class="exp-date">Giu 2025 – Nov 2025</span>
+        </div>
+        <ul class="exp-list">
+          <li>Applicazione della normativa ADR per il trasporto di merci pericolose.</li>
+          <li>Gestione e controllo della documentazione di trasporto (DDT, CMR, lettere di vettura).</li>
+          <li>Inserimento ordini e aggiornamento dati su software gestionali aziendali.</li>
+          <li>Pianificazione e coordinamento delle spedizioni nazionali e internazionali.</li>
+          <li>Gestione delle anomalie di trasporto (ritardi, danneggiamenti, mancanze) in sinergia con magazzino, commerciale e amministrazione.</li>
         </ul>
-        <button class="btn-secondary" style="margin-top:auto;" onclick="alert('Attiveremo i pagamenti quando pubbliciamo la versione 1.0!')">Scopri di più</button>
+      </div>
+
+      <div class="timeline-item">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Magazziniere / Operaio Tecnico di Produzione</div>
+            <div class="exp-company">Amazon</div>
+          </div>
+          <span class="exp-date">2023 – 2024</span>
+        </div>
+        <ul class="exp-list">
+          <li>Gestione e movimentazione accurata delle merci secondo gli standard operativi aziendali.</li>
+          <li>Collaborazione con il team di produzione per l'approvvigionamento continuo dei materiali.</li>
+          <li>Controllo qualità e verifica dell'integrità dei prodotti in entrata e uscita.</li>
+          <li>Applicazione rigorosa delle norme di sicurezza sul lavoro e utilizzo dei DPI.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Terminalista Responsabile – Centro Scommesse</div>
+            <div class="exp-company">SNAI – Domus Bet</div>
+          </div>
+          <span class="exp-date">2017 – 2022</span>
+        </div>
+        <ul class="exp-list">
+          <li>Supervisione completa del punto vendita in assenza del titolare e coordinamento del personale.</li>
+          <li>Gestione della cassa, quadratura contabile e controllo delle transazioni economiche quotidiane.</li>
+          <li>Risoluzione rapida di problematiche operative, tecniche e organizzative con il pubblico.</li>
+        </ul>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Finestra info Client Desktop -->
-  <div id="desktop-modal">
-    <div class="modal-content">
-      <h3 style="color:#0f172a;">💻 Client Desktop Esterno (.exe)</h3>
-      <p style="font-size:13px; color:#334155; line-height:1.5;">
-        Al momento il pulsante <strong>GIOCA</strong> apre il client in una finestra dedicata direttamente dal browser.
-      </p>
-      <p style="font-size:13px; color:#334155; line-height:1.5;">
-        Nella prossima fase impacchetteremo <code>client.html</code> con <strong>Electron / Tauri</strong> per generare il file <code>FarmWorld-Setup.exe</code> installabile su Windows.
-      </p>
-      <button class="btn-primary" onclick="closeDesktopModal()">Ho capito</button>
+  <section id="formazione" style="padding-top: 10px;">
+    <div class="section-header">
+      <span class="section-tag">Titoli &amp; Specializzazioni</span>
+      <h2>Istruzione e Certificazioni</h2>
     </div>
-  </div>
 
-<script>
-  let authMode = 'login';
-  let gameWindowRef = null;
+    <div class="edu-grid">
+      <div class="edu-card">
+        <span class="edu-year">2021 – 2024</span>
+        <h3>Laurea Triennale in Economia Aziendale</h3>
+        <div class="edu-inst">Università degli Studi</div>
+        <p class="edu-desc">Contabilità, bilancio d'esercizio, economia politica, diritto commerciale, marketing e organizzazione aziendale.</p>
+      </div>
 
-  function switchAuthMode(mode) {
-    authMode = mode;
-    document.getElementById('tab-login').classList.toggle('active', mode === 'login');
-    document.getElementById('tab-register').classList.toggle('active', mode === 'register');
-    document.getElementById('auth-submit-btn').textContent =
-      mode === 'login' ? 'ENTRA NEL PORTALE' : 'CREA ACCOUNT E ENTRA';
-    document.getElementById('auth-error').textContent = '';
-  }
+      <div class="edu-card">
+        <span class="edu-year">2011 – 2016</span>
+        <h3>Diploma di Perito Elettronico</h3>
+        <div class="edu-inst">Istituto Tecnico Industriale</div>
+        <p class="edu-desc">Elettronica ed elettrotecnica, sistemi digitali, microprocessori e automazione industriale.</p>
+      </div>
 
-  function getUsersDB() {
-    return JSON.parse(localStorage.getItem('farmworld_users') || '{}');
-  }
+      <div class="edu-card">
+        <span class="edu-year">Certificazione • 320 Ore</span>
+        <h3>Tecnico Installatore Pannelli Fotovoltaici</h3>
+        <div class="edu-inst">Green Skills Academy (Fondazione Snam ETS, Intesa Sanpaolo, Generation Italy)</div>
+        <p class="edu-desc">Formazione specialistica teorica e laboratori pratici in presenza sull'installazione di impianti fotovoltaici.</p>
+      </div>
 
-  function saveUsersDB(db) {
-    localStorage.setItem('farmworld_users', JSON.stringify(db));
-  }
+      <div class="edu-card">
+        <span class="edu-year">2022 – 2023</span>
+        <h3>Saldatura Industriale &amp; Camera Bianca</h3>
+        <div class="edu-inst">Meridionale Impianti / STMicroelectronics</div>
+        <p class="edu-desc">Saldatura manuale e a macchina ad alta precisione e operatività in camera bianca con protocolli sterili e DPI specifici.</p>
+      </div>
+    </div>
+  </section>
 
-  function handleAuth() {
-    const username = document.getElementById('auth-user').value.trim();
-    const password = document.getElementById('auth-pass').value.trim();
-    const errEl = document.getElementById('auth-error');
+  <section id="contatti" style="padding-top: 10px;">
+    <div class="section-header">
+      <span class="section-tag">Disponibilità Immediata</span>
+      <h2>Contatti Diretti</h2>
+    </div>
 
-    if (username.length < 3) {
-      errEl.textContent = 'Il nome utente deve avere almeno 3 caratteri.';
-      return;
+    <div class="contact-wrapper">
+      <div class="contact-cards">
+        <a href="tel:+393926861167" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <span class="contact-label">Telefono</span>
+            <span class="contact-value">+39 392 686 1167</span>
+          </div>
+        </a>
+
+        <a href="https://wa.me/393926861167" target="_blank" rel="noopener" class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <span class="contact-label">WhatsApp</span>
+            <span class="contact-value">Avvia chat diretta</span>
+          </div>
+        </a>
+
+        <a href="mailto:Stranofrancesco10@gmail.com" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">Stranofrancesco10@gmail.com</span>
+          </div>
+        </a>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <span class="contact-label">Residenza</span>
+            <span class="contact-value">Via De Caro 84, Catania (CT)</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="sendQuickEmail(event)">
+        <h3 style="color: var(--bg-dark); font-size: 1.15rem;">Invia un messaggio rapido</h3>
+        <div class="form-group">
+          <label for="sender-name">Il tuo Nome / Azienda</label>
+          <input type="text" id="sender-name" placeholder="Es. Marco Rossi - Azienda S.r.l." required />
+        </div>
+        <div class="form-group">
+          <label for="sender-subject">Oggetto</label>
+          <input type="text" id="sender-subject" placeholder="Es. Opportunità Ufficio Logistico / Amministrativo" required />
+        </div>
+        <div class="form-group">
+          <label for="sender-msg">Messaggio</label>
+          <textarea id="sender-msg" rows="4" placeholder="Scrivi qui i dettagli della richiesta..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="justify-content: center;">
+          Invia Messaggio via Email
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Francesco Agatino Strano</strong> • Catania • Iscritto alle Categorie Protette Legge 68/99 (Art. 1)</p>
+    <p>Autorizzo il trattamento dei dati personali presenti ai sensi del D.Lgs. 196/2003 e del GDPR (Regolamento UE 2016/679).</p>
+  </footer>
+
+  <script>
+    function sendQuickEmail(e) {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const subject = document.getElementById('sender-subject').value.trim();
+      const msg = document.getElementById('sender-msg').value.trim();
+      const body = `Ciao Francesco,\n\nSono ${name}.\n\n${msg}`;
+      window.location.href = `mailto:Stranofrancesco10@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
-    if (password.length < 3) {
-      errEl.textContent = 'La password deve avere almeno 3 caratteri.';
-      return;
-    }
-
-    const db = getUsersDB();
-    const key = username.toLowerCase();
-
-    if (authMode === 'register') {
-      if (db[key]) {
-        errEl.textContent = 'Questo nome utente è già registrato!';
-        return;
-      }
-      db[key] = {
-        username: username,
-        password: password,
-        save: { day: 1, wood: 0, stone: 0, seeds: 4, food: 2, toolLevel: 1 }
-      };
-      saveUsersDB(db);
-      localStorage.setItem('farmworld_current_user', key);
-      updatePortalUI();
-    } else {
-      if (!db[key] || db[key].password !== password) {
-        errEl.textContent = 'Nome utente o password errati.';
-        return;
-      }
-      localStorage.setItem('farmworld_current_user', key);
-      updatePortalUI();
-    }
-  }
-
-  function logout() {
-    localStorage.removeItem('farmworld_current_user');
-    if (gameWindowRef && !gameWindowRef.closed) {
-      gameWindowRef.close();
-    }
-    updatePortalUI();
-  }
-
-  function refreshSavedStats() {
-    const currentKey = localStorage.getItem('farmworld_current_user');
-    if (!currentKey) return;
-    const db = getUsersDB();
-    const user = db[currentKey];
-    if (user && user.save) {
-      document.getElementById('stat-day').textContent = user.save.day;
-      document.getElementById('stat-wood').textContent = user.save.wood;
-      document.getElementById('stat-stone').textContent = user.save.stone;
-      document.getElementById('stat-food').textContent = user.save.food;
-    }
-  }
-
-  function updatePortalUI() {
-    const currentKey = localStorage.getItem('farmworld_current_user');
-    const db = getUsersDB();
-    const user = currentKey ? db[currentKey] : null;
-
-    const loggedOutView = document.getElementById('logged-out-view');
-    const loggedInView = document.getElementById('logged-in-view');
-    const playBtn = document.getElementById('play-btn');
-    const hint = document.getElementById('launch-hint');
-
-    if (user) {
-      loggedOutView.style.display = 'none';
-      loggedInView.style.display = 'flex';
-      document.getElementById('auth-card-title').textContent = 'Il tuo Profilo';
-      document.getElementById('display-username').textContent = user.username;
-      refreshSavedStats();
-
-      playBtn.disabled = false;
-      playBtn.textContent = '▶ GIOCA ORA (APRI FINESTRA)';
-      hint.textContent = 'Clicca per avviare il client di gioco in una nuova finestra.';
-    } else {
-      loggedOutView.style.display = 'block';
-      loggedInView.style.display = 'none';
-      document.getElementById('auth-card-title').textContent = 'Accesso Giocatore';
-
-      playBtn.disabled = true;
-      playBtn.textContent = '🔒 REGISTRATI PER GIOCARE';
-      hint.textContent = 'Effettua il login a sinistra per sbloccare la finestra di gioco.';
-    }
-  }
-
-  function launchGameWindow() {
-    const currentKey = localStorage.getItem('farmworld_current_user');
-    if (!currentKey) return;
-
-    // Apre client.html in una finestra popup stile client esterno
-    const width = 980;
-    const height = 680;
-    const left = (screen.width - width) / 2;
-    const top = (screen.height - height) / 2;
-
-    gameWindowRef = window.open(
-      'client.html',
-      'FarmWorldClient',
-      `width=${width},height=${height},left=${left},top=${top},menubar=no,toolbar=no,location=no,status=no,resizable=yes`
-    );
-
-    if (!gameWindowRef) {
-      alert('Il browser ha bloccato la finestra popup! Consenti i popup per questo sito in alto nella barra degli indirizzi e riprova.');
-    }
-  }
-
-  function openDesktopModal() {
-    document.getElementById('desktop-modal').style.display = 'flex';
-  }
-  function closeDesktopModal() {
-    document.getElementById('desktop-modal').style.display = 'none';
-  }
-
-  // Aggiorna automaticamente i dati se il client salva in background
-  window.addEventListener('storage', refreshSavedStats);
-  updatePortalUI();
-</script>
+  </script>
 </body>
 </html>
