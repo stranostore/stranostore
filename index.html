@@ -3,247 +3,554 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Farming Survival - Prototipo v0.1</title>
+  <title>FarmWorld - Portale Ufficiale</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      user-select: none;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
     body {
-      background: #14181d;
-      color: #f1f5f9;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1b4d5c;
+      background-image: radial-gradient(#246477 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: #1e293b;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      height: 100vh;
-      overflow: hidden;
     }
 
-    /* HUD Superiore */
-    #hud-top {
-      width: 960px;
-      max-width: 98vw;
-      background: #1e252d;
-      border: 2px solid #334155;
-      border-bottom: none;
-      border-radius: 10px 10px 0 0;
-      padding: 8px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-    }
-    .stats-group {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-    }
-    .stat-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-    }
-    .bar-bg {
-      width: 90px;
-      height: 12px;
+    /* Banner superiore stile download client */
+    #download-banner {
+      width: 100%;
       background: #0f172a;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid #475569;
+      color: #f8fafc;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-bottom: 2px solid #f59e0b;
     }
-    .bar-fill {
-      height: 100%;
-      transition: width 0.15s;
-    }
-    .res-group {
-      display: flex;
-      gap: 14px;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-    .day-badge {
-      background: #2b3544;
-      padding: 4px 10px;
-      border-radius: 6px;
+    #download-banner a {
       color: #fbbf24;
       font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
-    /* Area Canvas */
-    #canvas-wrap {
-      position: relative;
-      width: 960px;
-      max-width: 98vw;
-      border: 2px solid #334155;
-      background: #2d5a27;
-    }
-    canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      cursor: crosshair;
-    }
-
-    /* Barra Strumenti e Crafting Inferiore */
-    #hud-bottom {
-      width: 960px;
-      max-width: 98vw;
-      background: #1e252d;
-      border: 2px solid #334155;
-      border-top: none;
-      border-radius: 0 0 10px 10px;
-      padding: 8px 14px;
+    /* Header Logo */
+    header {
+      width: 940px;
+      max-width: 95vw;
+      padding: 18px 0 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
     }
-    .toolbar, .crafting {
-      display: flex;
-      gap: 8px;
+    .logo {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fbbf24;
+      text-shadow: 2px 3px 0px #0f172a;
+      letter-spacing: 1px;
     }
-    .slot-btn {
-      background: #29323d;
-      border: 2px solid #475569;
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 82px;
-      transition: all 0.1s;
+    .logo span {
+      color: #4ade80;
     }
-    .slot-btn:hover {
-      background: #364252;
-    }
-    .slot-btn.active {
-      border-color: #38bdf8;
-      background: #1e3a5f;
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
-    }
-    .slot-btn small {
-      font-size: 10px;
-      color: #94a3b8;
-      margin-top: 2px;
-    }
-    .craft-btn {
-      background: #3f2e21;
-      border: 2px solid #78553a;
-      color: #fde68a;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .craft-btn:hover {
-      background: #543d2b;
-    }
-    .craft-btn small {
-      font-size: 10px;
-      color: #cbd5e1;
-      margin-top: 2px;
-    }
-
-    /* Messaggi volanti e Game Over */
-    #toast {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid #475569;
+    .online-pill {
+      background: #0f172a;
+      color: #4ade80;
       padding: 6px 14px;
       border-radius: 20px;
       font-size: 13px;
-      color: #f8fafc;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s;
+      font-weight: 700;
+      border: 2px solid #334155;
     }
-    #gameover-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(10, 12, 16, 0.88);
-      display: none;
+
+    /* Barra Navigazione */
+    nav {
+      width: 940px;
+      max-width: 95vw;
+      display: flex;
+      gap: 6px;
+      margin-bottom: -2px;
+      z-index: 2;
+    }
+    .nav-tab {
+      background: #e2e8f0;
+      border: 2px solid #0f172a;
+      border-bottom: none;
+      padding: 8px 18px;
+      border-radius: 10px 10px 0 0;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      color: #334155;
+    }
+    .nav-tab.active {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+
+    /* Contenitore Principale */
+    .main-wrapper {
+      width: 940px;
+      max-width: 95vw;
+      background: #f8fafc;
+      border: 3px solid #0f172a;
+      border-radius: 0 12px 12px 12px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 820px) {
+      .main-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Box stile portale classico */
+    .card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-header {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+    }
+    .card-header.orange {
+      background: #d97706;
+    }
+    .card-header.green {
+      background: #15803d;
+    }
+    .card-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    /* Form Login / Registrazione */
+    .auth-switch {
+      display: flex;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .auth-switch button {
+      flex: 1;
+      padding: 6px;
+      border: none;
+      background: none;
+      font-weight: 700;
+      cursor: pointer;
+      color: #64748b;
+    }
+    .auth-switch button.active {
+      color: #0f172a;
+      border-bottom: 3px solid #f59e0b;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .form-group label {
+      font-weight: 600;
+      font-size: 12px;
+      color: #475569;
+    }
+    .form-group input {
+      padding: 8px 10px;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #f59e0b;
+    }
+    .btn-primary {
+      background: #22c55e;
+      color: #052e16;
+      border: 2px solid #15803d;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: transform 0.1s;
+    }
+    .btn-primary:hover {
+      background: #4ade80;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: 1px solid #94a3b8;
+      padding: 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .error-msg {
+      color: #dc2626;
+      font-size: 12px;
+      font-weight: 600;
+      min-height: 16px;
+    }
+
+    /* Area Centrale Hero + Pulsante GIOCA */
+    .hero-box {
+      background: linear-gradient(135deg, #166534 0%, #14532d 100%);
+      border: 3px solid #0f172a;
+      border-radius: 10px;
+      padding: 20px;
+      color: #ffffff;
+      text-align: center;
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 14px;
-      z-index: 20;
+      position: relative;
     }
-    #gameover-overlay h2 {
-      font-size: 32px;
-      color: #ef4444;
+    .hero-box h2 {
+      font-size: 22px;
+      color: #fde047;
+      text-shadow: 1px 2px 0 #000;
     }
-    #gameover-overlay button {
-      background: #22c55e;
-      color: #052e16;
-      border: none;
-      padding: 10px 24px;
-      font-size: 16px;
-      font-weight: 700;
-      border-radius: 8px;
+    .hero-box p {
+      font-size: 13px;
+      color: #dcfce7;
+      line-height: 1.4;
+    }
+    #play-btn {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      color: #0f172a;
+      border: 3px solid #0f172a;
+      padding: 14px 34px;
+      font-size: 20px;
+      font-weight: 900;
+      border-radius: 50px;
       cursor: pointer;
+      box-shadow: 0 5px 0 #0f172a;
+      transition: transform 0.1s;
+    }
+    #play-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+    }
+    #play-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0f172a;
+    }
+    #play-btn:disabled {
+      background: #94a3b8;
+      color: #475569;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .player-stats-summary {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    /* Modal info client desktop */
+    #desktop-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-content {
+      background: #fff;
+      border: 3px solid #0f172a;
+      border-radius: 12px;
+      padding: 22px;
+      max-width: 440px;
+      width: 90%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
   </style>
 </head>
 <body>
 
-  <div id="hud-top">
-    <div class="stats-group">
-      <div class="stat-box">❤️
-        <div class="bar-bg"><div id="bar-hp" class="bar-fill" style="width:100%; background:#ef4444;"></div></div>
-      </div>
-      <div class="stat-box">🍖
-        <div class="bar-bg"><div id="bar-hunger" class="bar-fill" style="width:100%; background:#f59e0b;"></div></div>
-      </div>
-      <div class="stat-box">⚡
-        <div class="bar-bg"><div id="bar-energy" class="bar-fill" style="width:100%; background:#38bdf8;"></div></div>
-      </div>
-    </div>
-
-    <div class="res-group">
-      <span title="Legno">🪵 <span id="res-wood">0</span></span>
-      <span title="Pietra">🪨 <span id="res-stone">0</span></span>
-      <span title="Semi">🌱 <span id="res-seeds">4</span></span>
-      <span title="Cibo">🍎 <span id="res-food">2</span></span>
-    </div>
-
-    <div class="day-badge" id="day-display">☀️ Giorno 1</div>
+  <div id="download-banner">
+    💻 Vuoi giocare fuori dal browser? <a onclick="openDesktopModal()">Clicca qui per scaricare il Client Desktop (.exe)</a>
   </div>
 
-  <div id="canvas-wrap">
-    <canvas id="gameCanvas" width="960" height="560"></canvas>
-    <div id="toast">Usa WASD per muoverti e Clicca per interagire</div>
-    <div id="gameover-overlay">
-      <h2>Sei stato sopraffatto!</h2>
-      <p id="gameover-stats">Sei sopravvissuto per 1 giorno.</p>
-      <button onclick="resetGame()">Ricomincia Partita</button>
+  <header>
+    <div class="logo">FARM<span>WORLD</span></div>
+    <div class="online-pill">🟢 Server Attivo • Alpha v0.2</div>
+  </header>
+
+  <nav>
+    <div class="nav-tab active">HOME PAGE</div>
+    <div class="nav-tab" onclick="alert('Sezione Community in arrivo nella prossima versione!')">COMMUNITY</div>
+    <div class="nav-tab" onclick="alert('Negozio VIP e Skin in arrivo!')">NEGOZIO VIP</div>
+  </nav>
+
+  <div class="main-wrapper">
+    <!-- Colonna Sinistra: Login / Registrazione o Profilo -->
+    <div class="card">
+      <div class="card-header" id="auth-card-title">Accesso Giocatore</div>
+      <div class="card-body">
+
+        <!-- Sezione Non Loggato -->
+        <div id="logged-out-view">
+          <div class="auth-switch">
+            <button id="tab-login" class="active" onclick="switchAuthMode('login')">Accedi</button>
+            <button id="tab-register" onclick="switchAuthMode('register')">Registrati</button>
+          </div>
+
+          <div class="form-group">
+            <label for="auth-user">Nome Utente</label>
+            <input type="text" id="auth-user" placeholder="Es. StranoStore" maxlength="16" />
+          </div>
+          <div class="form-group">
+            <label for="auth-pass">Password</label>
+            <input type="password" id="auth-pass" placeholder="••••••••" />
+          </div>
+
+          <div class="error-msg" id="auth-error"></div>
+
+          <button class="btn-primary" id="auth-submit-btn" onclick="handleAuth()">ENTRA NEL PORTALE</button>
+        </div>
+
+        <!-- Sezione Loggato -->
+        <div id="logged-in-view" style="display:none; flex-direction:column; gap:10px;">
+          <p>Benvenuto, <strong id="display-username" style="color:#15803d; font-size:16px;"></strong>!</p>
+          <div class="player-stats-summary" id="saved-progress-box">
+            <div class="stat-row"><span>📅 Giorno salvato:</span> <span id="stat-day">1</span></div>
+            <div class="stat-row"><span>🪵 Legno:</span> <span id="stat-wood">0</span></div>
+            <div class="stat-row"><span>🪨 Pietra:</span> <span id="stat-stone">0</span></div>
+            <div class="stat-row"><span>🍎 Cibo:</span> <span id="stat-food">2</span></div>
+          </div>
+          <button class="btn-secondary" onclick="refreshSavedStats()">🔄 Aggiorna Dati Salvati</button>
+          <button class="btn-secondary" style="color:#dc2626;" onclick="logout()">Esci (Logout)</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Colonna Centrale: Lancio Client -->
+    <div class="hero-box">
+      <h2>Sopravvivi, Coltiva, Costruisci!</h2>
+      <p>Raccogli legno e pietre di giorno, coltiva il tuo orto e accendi un falò prima che cali la notte.</p>
+
+      <button id="play-btn" disabled onclick="launchGameWindow()">🔒 REGISTRATI PER GIOCARE</button>
+
+      <small id="launch-hint" style="color:#bbf7d0;">
+        Effettua il login a sinistra per sbloccare la finestra di gioco.
+      </small>
+    </div>
+
+    <!-- Colonna Destra: Info & VIP -->
+    <div class="card">
+      <div class="card-header orange">⭐ Diventa Membro VIP</div>
+      <div class="card-body">
+        <p>Supporta lo sviluppo di <strong>FarmWorld</strong> e sblocca vantaggi esclusivi nel client:</p>
+        <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px; color:#334155;">
+          <li>Cappello d'Oro e skin esclusiva</li>
+          <li>Zaino con +50% spazio risorse</li>
+          <li>Badge VIP accanto al nome</li>
+        </ul>
+        <button class="btn-secondary" style="margin-top:auto;" onclick="alert('Attiveremo i pagamenti quando pubbliciamo la versione 1.0!')">Scopri di più</button>
+      </div>
     </div>
   </div>
 
-  <div id="hud-bottom">
-    <div class="toolbar">
-      <button class="slot-btn active" id="tool-0" onclick="selectTool(0)">🪓 Ascia/Arma<small>[1] Raccogli</small></button>
-      <button class="slot-btn" id="tool-1" onclick="selectTool(1)">⛏️ Zappa<small>[2] Ara terra</small></button>
-      <button class="slot-btn" id="tool-2" onclick="selectTool(2)">🌱 Semi<small>[3] Pianta</small></button>
-      <button class="slot-btn" id="tool-3" onclick="selectTool(3)">💧 Annaffia<small>[4] Crescita</small></button>
-      <button class="slot-btn" id="tool-4" onclick="selectTool(4)">🍎 Mangia<small>[5] +Fame/Vita</small></button>
+  <!-- Finestra info Client Desktop -->
+  <div id="desktop-modal">
+    <div class="modal-content">
+      <h3 style="color:#0f172a;">💻 Client Desktop Esterno (.exe)</h3>
+      <p style="font-size:13px; color:#334155; line-height:1.5;">
+        Al momento il pulsante <strong>GIOCA</strong> apre il client in una finestra dedicata direttamente dal browser.
+      </p>
+      <p style="font-size:13px; color:#334155; line-height:1.5;">
+        Nella prossima fase impacchetteremo <code>client.html</code> con <strong>Electron / Tauri</strong> per generare il file <code>FarmWorld-Setup.exe</code> installabile su Windows.
+      </p>
+      <button class="btn-primary" onclick="closeDesktopModal()">Ho capito</button>
     </div>
+  </div>
 
-    <div class="crafting">
-      <button class="craft-btn" onclick="craftCampfire()">🔥 Falò<small>5🪵 3🪨</small></button>
-      <button class="craft-btn" onclick="craftFence()">🚧
+<script>
+  let authMode = 'login';
+  let gameWindowRef = null;
+
+  function switchAuthMode(mode) {
+    authMode = mode;
+    document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+    document.getElementById('tab-register').classList.toggle('active', mode === 'register');
+    document.getElementById('auth-submit-btn').textContent =
+      mode === 'login' ? 'ENTRA NEL PORTALE' : 'CREA ACCOUNT E ENTRA';
+    document.getElementById('auth-error').textContent = '';
+  }
+
+  function getUsersDB() {
+    return JSON.parse(localStorage.getItem('farmworld_users') || '{}');
+  }
+
+  function saveUsersDB(db) {
+    localStorage.setItem('farmworld_users', JSON.stringify(db));
+  }
+
+  function handleAuth() {
+    const username = document.getElementById('auth-user').value.trim();
+    const password = document.getElementById('auth-pass').value.trim();
+    const errEl = document.getElementById('auth-error');
+
+    if (username.length < 3) {
+      errEl.textContent = 'Il nome utente deve avere almeno 3 caratteri.';
+      return;
+    }
+    if (password.length < 3) {
+      errEl.textContent = 'La password deve avere almeno 3 caratteri.';
+      return;
+    }
+
+    const db = getUsersDB();
+    const key = username.toLowerCase();
+
+    if (authMode === 'register') {
+      if (db[key]) {
+        errEl.textContent = 'Questo nome utente è già registrato!';
+        return;
+      }
+      db[key] = {
+        username: username,
+        password: password,
+        save: { day: 1, wood: 0, stone: 0, seeds: 4, food: 2, toolLevel: 1 }
+      };
+      saveUsersDB(db);
+      localStorage.setItem('farmworld_current_user', key);
+      updatePortalUI();
+    } else {
+      if (!db[key] || db[key].password !== password) {
+        errEl.textContent = 'Nome utente o password errati.';
+        return;
+      }
+      localStorage.setItem('farmworld_current_user', key);
+      updatePortalUI();
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('farmworld_current_user');
+    if (gameWindowRef && !gameWindowRef.closed) {
+      gameWindowRef.close();
+    }
+    updatePortalUI();
+  }
+
+  function refreshSavedStats() {
+    const currentKey = localStorage.getItem('farmworld_current_user');
+    if (!currentKey) return;
+    const db = getUsersDB();
+    const user = db[currentKey];
+    if (user && user.save) {
+      document.getElementById('stat-day').textContent = user.save.day;
+      document.getElementById('stat-wood').textContent = user.save.wood;
+      document.getElementById('stat-stone').textContent = user.save.stone;
+      document.getElementById('stat-food').textContent = user.save.food;
+    }
+  }
+
+  function updatePortalUI() {
+    const currentKey = localStorage.getItem('farmworld_current_user');
+    const db = getUsersDB();
+    const user = currentKey ? db[currentKey] : null;
+
+    const loggedOutView = document.getElementById('logged-out-view');
+    const loggedInView = document.getElementById('logged-in-view');
+    const playBtn = document.getElementById('play-btn');
+    const hint = document.getElementById('launch-hint');
+
+    if (user) {
+      loggedOutView.style.display = 'none';
+      loggedInView.style.display = 'flex';
+      document.getElementById('auth-card-title').textContent = 'Il tuo Profilo';
+      document.getElementById('display-username').textContent = user.username;
+      refreshSavedStats();
+
+      playBtn.disabled = false;
+      playBtn.textContent = '▶ GIOCA ORA (APRI FINESTRA)';
+      hint.textContent = 'Clicca per avviare il client di gioco in una nuova finestra.';
+    } else {
+      loggedOutView.style.display = 'block';
+      loggedInView.style.display = 'none';
+      document.getElementById('auth-card-title').textContent = 'Accesso Giocatore';
+
+      playBtn.disabled = true;
+      playBtn.textContent = '🔒 REGISTRATI PER GIOCARE';
+      hint.textContent = 'Effettua il login a sinistra per sbloccare la finestra di gioco.';
+    }
+  }
+
+  function launchGameWindow() {
+    const currentKey = localStorage.getItem('farmworld_current_user');
+    if (!currentKey) return;
+
+    // Apre client.html in una finestra popup stile client esterno
+    const width = 980;
+    const height = 680;
+    const left = (screen.width - width) / 2;
+    const top = (screen.height - height) / 2;
+
+    gameWindowRef = window.open(
+      'client.html',
+      'FarmWorldClient',
+      `width=${width},height=${height},left=${left},top=${top},menubar=no,toolbar=no,location=no,status=no,resizable=yes`
+    );
+
+    if (!gameWindowRef) {
+      alert('Il browser ha bloccato la finestra popup! Consenti i popup per questo sito in alto nella barra degli indirizzi e riprova.');
+    }
+  }
+
+  function openDesktopModal() {
+    document.getElementById('desktop-modal').style.display = 'flex';
+  }
+  function closeDesktopModal() {
+    document.getElementById('desktop-modal').style.display = 'none';
+  }
+
+  // Aggiorna automaticamente i dati se il client salva in background
+  window.addEventListener('storage', refreshSavedStats);
+  updatePortalUI();
+</script>
+</body>
+</html>
