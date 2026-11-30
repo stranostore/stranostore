@@ -1724,92 +1724,120 @@
 
   // === START_PRODUCTS_DATA ===
   const DEFAULT_PRODUCTS = [
-    {
-      id: 1,
-      title: "Apple iPad Pro 11\" (2018) 64GB Wi-Fi",
-      category: "Smartphone & Tablet",
-      status: "In Arrivo",
-      grade: "Grado A • Batteria 94%",
-      price: 245,
-      oldPrice: 310,
-      images: ["ipad.png"],
-      videoUrl: "",
-      deviceType: "tablet",
-      specs: ["64 GB", "Display ProMotion 120Hz", "Batteria 94%", "No iCloud"],
-      diagnostics: [
-        "Display Liquid Retina senza crepe o pixel bruciati",
-        "Face ID e fotocamere testate",
-        "Batteria verificata al 94% di capacità reale",
-        "Porta USB-C e ricarica rapida OK",
-        "Ripristinato e scollegato da iCloud"
-      ],
-      description: "iPad Pro 11 pollici in condizioni eccellenti, ideale per studio, lavoro e disegno. Completo di diagnostica hardware e completamente ripristinato.",
-      marketplaceUrl: ""
-    },
-    {
-      id: 2,
-      title: "Apple Pencil (2ª Generazione) Originale",
-      category: "Console & Accessori",
-      status: "In Arrivo",
-      grade: "Come Nuova",
-      price: 59,
-      oldPrice: 89,
-      images: ["pencil.png"],
-      videoUrl: "",
-      deviceType: "accessory",
-      specs: ["Aggancio Magnetico", "Ricarica Wireless", "Doppio Tap", "Punta Integra"],
-      diagnostics: [
-        "Accoppiamento magnetico istantaneo verificato",
-        "Sensibilità alla pressione e inclinazione testata",
-        "Ricarica induttiva regolare",
-        "Punta originale in ottimo stato"
-      ],
-      description: "Apple Pencil di seconda generazione originale Apple, testata su iPad Pro. Nessun segno di usura rilevante.",
-      marketplaceUrl: ""
-    },
-    {
-      id: 3,
-      title: "Sony PlayStation 4 Slim 500GB + DualShock 4",
-      category: "Console & Accessori",
-      status: "Disponibile",
-      grade: "Revisionata • Silenziosa",
-      price: 129,
-      oldPrice: 165,
-      images: ["ps4.png"],
-      videoUrl: "",
-      deviceType: "console",
-      specs: ["500 GB", "1 Controller Originale", "Cavi Inclusi", "Pulizia Interna"],
-      diagnostics: [
-        "Lettore Blu-Ray testato con dischi originali",
-        "Pulizia interna ventola e dissipatore eseguita",
-        "Uscita HDMI e porte USB funzionanti",
-        "Controller DualShock 4 senza drift sugli analogici"
-      ],
-      description: "Console PS4 Slim revisionata internamente per garantire silenziosità e temperature ottimali. Pronta da collegare alla TV.",
-      marketplaceUrl: ""
-    },
-    {
-      id: 4,
-      title: "Apple iPhone 11 Pro Max 256GB",
-      category: "Smartphone & Tablet",
-      status: "Disponibile",
-      grade: "Grado A • 256 GB",
-      price: 215,
-      oldPrice: 280,
-      images: ["iphone.png"],
-      videoUrl: "",
-      deviceType: "phone",
-      specs: ["256 GB", "Display OLED 6.5\"", "Face ID OK", "No Blocchi"],
-      diagnostics: [
-        "Schermo Super Retina XDR originale e reattivo",
-        "Face ID e tripla fotocamera testati",
-        "Altoparlanti stereo e microfoni puliti",
-        "IMEI pulito e libero da account iCloud"
-      ],
-      description: "iPhone 11 Pro Max versione capiente da 256GB. Testato in ogni componente e pronto per qualsiasi SIM.",
-      marketplaceUrl: ""
-    }
-  ];
+  {
+    "id": 1,
+    "title": "Apple iPad Pro 11\" (2018) 64GB Wi-Fi",
+    "category": "Smartphone & Tablet",
+    "status": "In Arrivo",
+    "grade": "Grado A • Batteria 94%",
+    "price": 245,
+    "oldPrice": 310,
+    "images": [
+      "ipad.png"
+    ],
+    "videoUrl": "",
+    "deviceType": "tablet",
+    "specs": [
+      "64 GB",
+      "Display ProMotion 120Hz",
+      "Batteria 94%",
+      "No iCloud"
+    ],
+    "diagnostics": [
+      "Display Liquid Retina senza crepe o pixel bruciati",
+      "Face ID e fotocamere testate",
+      "Batteria verificata al 94% di capacità reale",
+      "Porta USB-C e ricarica rapida OK",
+      "Ripristinato e scollegato da iCloud"
+    ],
+    "description": "iPad Pro 11 pollici in condizioni eccellenti, ideale per studio, lavoro e disegno. Completo di diagnostica hardware e completamente ripristinato.",
+    "marketplaceUrl": ""
+  },
+  {
+    "id": 2,
+    "title": "Apple Pencil (2ª Generazione) Originale",
+    "category": "Console & Accessori",
+    "status": "In Arrivo",
+    "grade": "Come Nuova",
+    "price": 59,
+    "oldPrice": 89,
+    "images": [
+      "pencil.png"
+    ],
+    "videoUrl": "",
+    "deviceType": "accessory",
+    "specs": [
+      "Aggancio Magnetico",
+      "Ricarica Wireless",
+      "Doppio Tap",
+      "Punta Integra"
+    ],
+    "diagnostics": [
+      "Accoppiamento magnetico istantaneo verificato",
+      "Sensibilità alla pressione e inclinazione testata",
+      "Ricarica induttiva regolare",
+      "Punta originale in ottimo stato"
+    ],
+    "description": "Apple Pencil di seconda generazione originale Apple, testata su iPad Pro. Nessun segno di usura rilevante.",
+    "marketplaceUrl": ""
+  },
+  {
+    "id": 3,
+    "title": "Sony PlayStation 4 Slim 500GB + DualShock 4",
+    "category": "Console & Accessori",
+    "status": "Disponibile",
+    "grade": "Revisionata • Silenziosa",
+    "price": 129,
+    "oldPrice": 165,
+    "images": [
+      "ps4.png"
+    ],
+    "videoUrl": "",
+    "deviceType": "console",
+    "specs": [
+      "500 GB",
+      "1 Controller Originale",
+      "Cavi Inclusi",
+      "Pulizia Interna"
+    ],
+    "diagnostics": [
+      "Lettore Blu-Ray testato con dischi originali",
+      "Pulizia interna ventola e dissipatore eseguita",
+      "Uscita HDMI e porte USB funzionanti",
+      "Controller DualShock 4 senza drift sugli analogici"
+    ],
+    "description": "Console PS4 Slim revisionata internamente per garantire silenziosità e temperature ottimali. Pronta da collegare alla TV.",
+    "marketplaceUrl": ""
+  },
+  {
+    "id": 4,
+    "title": "Apple iPhone 11 Pro Max 256GB",
+    "category": "Smartphone & Tablet",
+    "status": "Disponibile",
+    "grade": "Grado A • 256 GB",
+    "price": 215,
+    "oldPrice": 280,
+    "images": [
+      "iphone.png"
+    ],
+    "videoUrl": "",
+    "deviceType": "phone",
+    "specs": [
+      "256 GB",
+      "Display OLED 6.5\"",
+      "Face ID OK",
+      "No Blocchi"
+    ],
+    "diagnostics": [
+      "Schermo Super Retina XDR originale e reattivo",
+      "Face ID e tripla fotocamera testati",
+      "Altoparlanti stereo e microfoni puliti",
+      "IMEI pulito e libero da account iCloud"
+    ],
+    "description": "iPhone 11 Pro Max versione capiente da 256GB. Testato in ogni componente e pronto per qualsiasi SIM.",
+    "marketplaceUrl": ""
+  }
+];
   // === END_PRODUCTS_DATA ===
 
   let PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
