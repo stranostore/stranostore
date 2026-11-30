@@ -3,21 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Francesco Agatino Strano | Economia, Logistica & Elettronica</title>
-  <meta name="description" content="Sito personale e curriculum di Francesco Agatino Strano - Laureato in Economia Aziendale, Perito Elettronico, Logistica e Produzione Industriale." />
+  <title>StranoStore Tech | Dispositivi Ricondizionati &amp; Testati al Banco</title>
+  <meta name="description" content="Catalogo dispositivi tech, smartphone, tablet, console e componenti PC testati e garantiti. Diagnostica hardware certificata." />
   <style>
     :root {
-      --bg-main: #f8fafc;
-      --bg-card: #ffffff;
-      --bg-dark: #0f172a;
-      --bg-dark-soft: #1e293b;
+      --bg-body: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-dark: #0b1120;
+      --bg-dark-card: #131c31;
       --primary: #0284c7;
-      --primary-hover: #0369a1;
-      --accent: #10b981;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
       --border: #e2e8f0;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.1);
+      --radius: 14px;
     }
 
     * {
@@ -32,52 +39,85 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-main);
+      background-color: var(--bg-body);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
-    /* Navigazione */
+    /* Top Announcement Bar */
+    .top-bar {
+      background: #060a14;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 7px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      letter-spacing: 0.2px;
+    }
+
+    .top-bar strong {
+      color: #38bdf8;
+    }
+
+    /* Header & Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(8px);
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .nav-container {
-      max-width: 1100px;
+    .nav-inner {
+      max-width: 1200px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 20px;
     }
 
-    .brand {
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
       color: #ffffff;
       font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: 0.5px;
-      text-decoration: none;
+      font-size: 1.25rem;
+      letter-spacing: -0.3px;
     }
 
-    .brand span {
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    }
+
+    .logo span {
       color: #38bdf8;
     }
 
     .nav-links {
       display: flex;
-      gap: 22px;
+      gap: 24px;
       list-style: none;
     }
 
     .nav-links a {
       color: #cbd5e1;
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: color 0.2s;
     }
@@ -86,103 +126,72 @@
       color: #ffffff;
     }
 
+    .nav-cta {
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+    }
+
     /* Hero Section */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #0c4a6e 100%);
+      background: radial-gradient(circle at top right, #0c4a6e 0%, #0b1120 60%);
       color: #ffffff;
-      padding: 64px 20px 72px;
+      padding: 58px 20px 64px;
+      border-bottom: 1px solid #1e293b;
     }
 
     .hero-inner {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 36px;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 40px;
       align-items: center;
     }
 
-    .avatar-box {
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      border: 4px solid #38bdf8;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      overflow: hidden;
-      background: linear-gradient(135deg, #0284c7, #0f172a);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .avatar-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .avatar-initials {
-      font-size: 3rem;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 2px;
-    }
-
-    .badges-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .badge {
+    .hero-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
-    }
-
-    .badge-location {
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .badge-law {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: 2.4rem;
+      font-size: 2.55rem;
       font-weight: 800;
       line-height: 1.15;
-      margin-bottom: 10px;
-      letter-spacing: -0.5px;
-    }
-
-    .hero-subtitle {
-      font-size: 1.15rem;
-      color: #bae6fd;
-      font-weight: 600;
+      letter-spacing: -0.6px;
       margin-bottom: 16px;
     }
 
-    .hero-bio {
-      color: #cbd5e1;
-      max-width: 720px;
-      font-size: 0.98rem;
-      margin-bottom: 26px;
+    .hero h1 span {
+      color: #38bdf8;
     }
 
-    .cta-group {
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -191,19 +200,17 @@
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 11px 20px;
-      border-radius: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: transform 0.15s, background-color 0.2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
+      transition: all 0.18s ease;
+      font-family: inherit;
     }
 
     .btn-primary {
@@ -212,628 +219,1121 @@
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
+      background: var(--primary-dark);
+      transform: translateY(-1px);
     }
 
-    .btn-outline {
+    .btn-glass {
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.16);
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.15);
     }
 
-    /* Sezioni Generali */
-    section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 56px 20px;
+    /* Trust Card nel Hero */
+    .hero-panel {
+      background: rgba(19, 28, 49, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     }
 
-    .section-header {
-      margin-bottom: 32px;
-    }
-
-    .section-tag {
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.82rem;
+    .panel-title {
+      font-size: 0.85rem;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
-      display: block;
-      margin-bottom: 6px;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      font-weight: 700;
     }
 
-    .section-header h2 {
-      font-size: 1.85rem;
-      color: var(--bg-dark);
-      font-weight: 800;
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
     }
 
-    /* Griglia Competenze */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: #e0f2fe;
-      color: var(--primary);
+    .check-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
-      margin-bottom: 16px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    .card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 12px;
-      color: var(--bg-dark);
+    .check-row h4 {
+      font-size: 0.94rem;
+      color: #f8fafc;
+      margin-bottom: 2px;
     }
 
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .skill-pill {
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-      padding: 4px 10px;
-      border-radius: 6px;
+    .check-row p {
       font-size: 0.82rem;
-      font-weight: 500;
+      color: #94a3b8;
+      margin: 0;
     }
 
-    /* Timeline Esperienze */
-    .timeline {
-      position: relative;
-      padding-left: 28px;
-      border-left: 3px solid #bae6fd;
-      display: flex;
-      flex-direction: column;
-      gap: 26px;
+    /* Container Principale */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 44px 20px;
     }
 
-    .timeline-item {
-      position: relative;
-      background: var(--bg-card);
+    /* Barra Filtri & Ricerca */
+    .controls-bar {
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -37px;
-      top: 28px;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: var(--primary);
-      border: 3px solid #ffffff;
-      box-shadow: 0 0 0 2px var(--primary);
-    }
-
-    .exp-top {
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .exp-role {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--bg-dark);
-    }
-
-    .exp-company {
-      font-weight: 600;
-      color: var(--primary);
-      font-size: 0.98rem;
-    }
-
-    .exp-date {
-      background: #e0f2fe;
-      color: #0369a1;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .exp-list {
-      padding-left: 18px;
-      color: #475569;
-      font-size: 0.94rem;
-    }
-
-    .exp-list li {
-      margin-bottom: 6px;
-    }
-
-    /* Istruzione & Certificazioni */
-    .edu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .edu-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--primary);
-      border-radius: 12px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .edu-year {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .edu-card h3 {
-      font-size: 1.08rem;
-      color: var(--bg-dark);
-      margin-bottom: 6px;
-    }
-
-    .edu-inst {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #475569;
-      margin-bottom: 10px;
-    }
-
-    .edu-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    /* Contatti */
-    .contact-wrapper {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 26px;
-      align-items: start;
-    }
-
-    .contact-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .contact-item {
-      display: flex;
       align-items: center;
-      gap: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 18px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-      color: var(--text-main);
-      box-shadow: var(--shadow);
-      transition: border-color 0.2s;
+      gap: 16px;
+      margin-bottom: 28px;
     }
 
-    .contact-item:hover {
-      border-color: var(--primary);
-    }
-
-    .contact-icon {
-      font-size: 1.4rem;
-      width: 44px;
-      height: 44px;
-      background: #e0f2fe;
-      border-radius: 10px;
+    .cat-pills {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .contact-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      display: block;
-    }
-
-    .contact-value {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--bg-dark);
-      word-break: break-word;
-    }
-
-    .contact-form {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group label {
+    .cat-btn {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
       font-size: 0.86rem;
       font-weight: 600;
-      color: var(--bg-dark);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
     }
 
-    .form-group input,
-    .form-group textarea {
-      padding: 10px 12px;
+    .cat-btn:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .cat-btn.active {
+      background: var(--bg-dark);
+      color: #ffffff;
+    }
+
+    .search-sort {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-input, .sort-select {
+      padding: 9px 14px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
+      font-size: 0.88rem;
       font-family: inherit;
-      font-size: 0.94rem;
+      background: #ffffff;
+      color: var(--text-main);
     }
 
-    .form-group input:focus,
-    .form-group textarea:focus {
+    .search-input {
+      min-width: 230px;
+    }
+
+    .search-input:focus, .sort-select:focus {
       outline: none;
       border-color: var(--primary);
     }
 
-    footer {
+    /* Griglia Prodotti */
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #bae6fd;
+    }
+
+    .product-media {
+      position: relative;
+      height: 205px;
+      background: linear-gradient(145deg, #f8fafc 0%, #eef2f6 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .status-available {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-incoming {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .status-sold {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .grade-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .product-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .product-title:hover {
+      color: var(--primary);
+    }
+
+    .specs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .spec-chip {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .old-price {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .current-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .card-btn {
       background: var(--bg-dark);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-family: inherit;
+    }
+
+    .card-btn:hover {
+      background: var(--primary);
+    }
+
+    /* Sezione Standard di Qualità */
+    .process-section {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 20px;
+      margin-top: 24px;
+    }
+
+    .section-head {
+      max-width: 1200px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+
+    .section-head span {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .section-head h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .process-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .process-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .process-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .process-card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 8px;
+    }
+
+    .process-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Sezione Contatti (Solo Email) */
+    .contact-box {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 36px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-box h2 {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .email-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .email-pill:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Modal Dettaglio Prodotto & Diagnostica */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: #ffffff;
+      z-index: 5;
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .diag-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .diag-box h4 {
+      font-size: 0.9rem;
+      color: var(--bg-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .diag-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .diag-list li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    /* Generatore Annunci per il Venditore */
+    .admin-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .admin-form .full {
+      grid-column: 1 / -1;
+    }
+
+    .admin-form label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-secondary);
+    }
+
+    .admin-form input, .admin-form select, .admin-form textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .code-output {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+      display: none;
+    }
+
+    footer {
+      background: #060a14;
       color: #94a3b8;
       text-align: center;
       padding: 28px 20px;
-      font-size: 0.84rem;
-      margin-top: 30px;
+      font-size: 0.82rem;
     }
 
-    footer p {
-      max-width: 800px;
-      margin: 0 auto 6px;
+    .admin-trigger {
+      background: none;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      margin-top: 12px;
     }
 
-    /* Responsive Mobile */
-    @media (max-width: 768px) {
+    .admin-trigger:hover {
+      color: #ffffff;
+      border-color: #64748b;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
       .nav-links {
         display: none;
       }
-      .hero-inner {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .avatar-box {
-        margin: 0 auto;
-        width: 145px;
-        height: 145px;
-      }
-      .badges-row,
-      .cta-group {
-        justify-content: center;
-      }
       .hero h1 {
-        font-size: 1.9rem;
+        font-size: 2rem;
       }
-      .contact-wrapper {
+      .admin-form {
         grid-template-columns: 1fr;
-      }
-    }
-
-    /* Ottimizzazione Stampa / PDF */
-    @media print {
-      header, .cta-group, .contact-form {
-        display: none !important;
-      }
-      .hero {
-        background: #ffffff !important;
-        color: #000000 !important;
-        padding: 20px 0;
-        border-bottom: 2px solid #000;
-      }
-      .hero-subtitle, .hero-bio, .badge {
-        color: #1e293b !important;
-        border-color: #94a3b8 !important;
-      }
-      section {
-        padding: 22px 0;
-      }
-      .card, .timeline-item, .edu-card {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
       }
     }
   </style>
 </head>
 <body>
 
+  <div class="top-bar">
+    🔧 <strong>Diagnostica Elettronica Certificata</strong> • Ogni dispositivo viene testato al banco prima della pubblicazione
+  </div>
+
   <header>
-    <div class="nav-container">
-      <a href="#" class="brand">FRANCESCO <span>STRANO</span></a>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">S</div>
+        STRANO<span>STORE</span>
+      </a>
       <ul class="nav-links">
-        <li><a href="#competenze">Competenze</a></li>
-        <li><a href="#esperienze">Esperienze</a></li>
-        <li><a href="#formazione">Formazione</a></li>
+        <li><a href="#catalogo">Catalogo</a></li>
+        <li><a href="#metodo">Standard Qualità</a></li>
         <li><a href="#contatti">Contatti</a></li>
       </ul>
+      <a href="#catalogo" class="nav-cta">Vedi Disponibilità</a>
     </div>
   </header>
 
-  <section class="hero" style="max-width: 100%; margin: 0;">
+  <section class="hero">
     <div class="hero-inner">
-      <div class="avatar-box" id="avatar-container">
-        <img src="foto.jpg" alt="Francesco Agatino Strano" onerror="this.style.display='none'; document.getElementById('initials-fallback').style.display='block';" />
-        <span class="avatar-initials" id="initials-fallback" style="display:none;">FS</span>
-      </div>
-
       <div>
-        <div class="badges-row">
-          <span class="badge badge-location">📍 Area di Catania</span>
-          <span class="badge badge-law">✓ Categorie Protette – Legge 68/99 (Art. 1)</span>
-        </div>
-
-        <h1>Francesco Agatino Strano</h1>
-        <div class="hero-subtitle">Laureato in Economia Aziendale • Perito Elettronico • Logistica &amp; Produzione Industriale</div>
-
-        <p class="hero-bio">
-          Profilo ibrido con solida formazione economica e tecnica in elettronica, elettrotecnica e automazione, unito a esperienza operativa sul campo in realtà strutturate come <strong>ADR Trasporti</strong>, <strong>Amazon</strong> e <strong>STMicroelectronics</strong>. Specializzato in gestione documentale e logistica, contabilità aziendale, controllo qualità e processi produttivi ad alta precisione.
+        <div class="hero-pill">⚡ Tech Ricondizionato &amp; Selezionato</div>
+        <h1>Elettronica testata al banco, <span>pronta all'uso.</span></h1>
+        <p>
+          Smartphone, tablet, console e componenti informatici verificati con strumentazione tecnica. Nessuna sorpresa: stato batteria reale, componenti originali controllati e spedizione protetta.
         </p>
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-primary">Esplora gli Annunci</a>
+          <a href="#metodo" class="btn btn-glass">Come testiamo i prodotti</a>
+        </div>
+      </div>
 
-        <div class="cta-group">
-          <a href="mailto:Stranofrancesco10@gmail.com" class="btn btn-primary">
-            ✉️ Invia Email
-          </a>
-          <a href="#contatti" class="btn btn-outline">
-            📝 Modulo di Contatto
-          </a>
-          <button onclick="window.print()" class="btn btn-outline">
-            🖨️ Stampa / Salva Profilo
-          </button>
+      <div class="hero-panel">
+        <div class="panel-title">Garanzia di Trasparenza</div>
+        <div class="check-row">
+          <div class="check-badge">✓</div>
+          <div>
+            <h4>Test Hardware Completo</h4>
+            <p>Verifica display, porte USB/Lightning, sensori, connettività Wi-Fi/Bluetooth e stress test termico.</p>
+          </div>
+        </div>
+        <div class="check-row">
+          <div class="check-badge">✓</div>
+          <div>
+            <h4>Stato Batteria &amp; Account Verificati</h4>
+            <p>Percentuale reale dichiarata e dispositivi completamente ripristinati senza blocchi iCloud o Google.</p>
+          </div>
+        </div>
+        <div class="check-row">
+          <div class="check-badge">✓</div>
+          <div>
+            <h4>Acquisto Sicuro</h4>
+            <p>Possibilità di acquisto tramite piattaforme tutelate (TuttoSubito / eBay / Vinted) o prenotazione diretta via email.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="competenze">
-    <div class="section-header">
-      <span class="section-tag">Aree Operative</span>
-      <h2>Competenze Chiave</h2>
+  <main class="container" id="catalogo">
+    <div class="controls-bar">
+      <div class="cat-pills" id="category-filters">
+        <button class="cat-btn active" data-cat="Tutti">Tutti</button>
+        <button class="cat-btn" data-cat="Smartphone & Tablet">Smartphone &amp; Tablet</button>
+        <button class="cat-btn" data-cat="Console & Gaming">Console &amp; Gaming</button>
+        <button class="cat-btn" data-cat="PC & Componenti">PC &amp; Componenti</button>
+      </div>
+
+      <div class="search-sort">
+        <input type="text" id="search-input" class="search-input" placeholder="Cerca modello o specifica..." />
+        <select id="sort-select" class="sort-select">
+          <option value="featured">Ordina: In evidenza</option>
+          <option value="price-asc">Prezzo: crescente</option>
+          <option value="price-desc">Prezzo: decrescente</option>
+        </select>
+      </div>
     </div>
 
-    <div class="skills-grid">
-      <div class="card">
-        <div class="card-icon">🚛</div>
-        <h3>Logistica &amp; Supply Chain</h3>
-        <p style="font-size: 0.92rem; color: #475569;">
-          Gestione completa dei flussi di spedizione nazionali e internazionali, tracciabilità e risoluzione tempestiva delle criticità operative.
-        </p>
-        <div class="tag-list">
-          <span class="skill-pill">Normativa ADR (Merci Pericolose)</span>
-          <span class="skill-pill">DDT, CMR &amp; Lettere di Vettura</span>
-          <span class="skill-pill">Pianificazione Spedizioni</span>
-          <span class="skill-pill">Gestione Anomalie</span>
-          <span class="skill-pill">Movimentazione Merci</span>
-        </div>
-      </div>
+    <div class="results-meta">
+      <span id="results-count">Caricamento catalogo...</span>
+      <span>Tutti i prezzi sono chiari e senza costi nascosti</span>
+    </div>
 
-      <div class="card">
-        <div class="card-icon">📊</div>
-        <h3>Amministrazione &amp; Economia</h3>
-        <p style="font-size: 0.92rem; color: #475569;">
-          Supporto amministrativo, inserimento ordini su gestionali, controllo cassa, analisi contabile e coordinamento tra reparti.
-        </p>
-        <div class="tag-list">
-          <span class="skill-pill">Contabilità &amp; Bilancio</span>
-          <span class="skill-pill">Software Gestionali</span>
-          <span class="skill-pill">Organizzazione Aziendale</span>
-          <span class="skill-pill">Gestione Cassa &amp; Transazioni</span>
-          <span class="skill-pill">Diritto Commerciale</span>
-        </div>
-      </div>
+    <div class="products-grid" id="products-grid"></div>
+  </main>
 
-      <div class="card">
-        <div class="card-icon">⚡</div>
-        <h3>Elettronica, Produzione &amp; Energia</h3>
-        <p style="font-size: 0.92rem; color: #475569;">
-          Competenze tecniche su sistemi digitali, saldatura di precisione in camera bianca e installazione di impianti fotovoltaici.
-        </p>
-        <div class="tag-list">
-          <span class="skill-pill">Elettronica &amp; Elettrotecnica</span>
-          <span class="skill-pill">Automazione Industriale</span>
-          <span class="skill-pill">Saldatura Alta Precisione</span>
-          <span class="skill-pill">Camera Bianca &amp; DPI</span>
-          <span class="skill-pill">Pannelli Fotovoltaici</span>
-        </div>
+  <section class="process-section" id="metodo">
+    <div class="section-head">
+      <span>Controllo Qualità</span>
+      <h2>Il Metodo StranoStore</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="process-num">01</div>
+        <h3>Diagnostica Elettronica</h3>
+        <p>Ogni dispositivo viene ispezionato a livello hardware e software: controllo tensioni di ricarica, integrità dei connettori, pixel del pannello e assenza di blocchi.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num">02</div>
+        <h3>Pulizia &amp; Manutenzione</h3>
+        <p>Igienizzazione accurata della scocca, pulizia delle griglie audio/ventole e, su console e PC, sostituzione della pasta termica quando necessario.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num">03</div>
+        <h3>Scheda Tecnica Onesta</h3>
+        <p>Ogni annuncio riporta lo stato estetico reale, la capacità della batteria e gli accessori inclusi, con imballaggio antiurto per la spedizione.</p>
       </div>
     </div>
   </section>
 
-  <section id="esperienze" style="padding-top: 10px;">
-    <div class="section-header">
-      <span class="section-tag">Percorso Lavorativo</span>
-      <h2>Esperienze Professionali</h2>
-    </div>
-
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="exp-top">
-          <div>
-            <div class="exp-role">Impiegato Ufficio Logistico</div>
-            <div class="exp-company">ADR Trasporti S.r.l.</div>
-          </div>
-          <span class="exp-date">Giu 2025 – Nov 2025</span>
-        </div>
-        <ul class="exp-list">
-          <li>Applicazione della normativa ADR per il trasporto di merci pericolose.</li>
-          <li>Gestione e controllo della documentazione di trasporto (DDT, CMR, lettere di vettura).</li>
-          <li>Inserimento ordini e aggiornamento dati su software gestionali aziendali.</li>
-          <li>Pianificazione e coordinamento delle spedizioni nazionali e internazionali.</li>
-          <li>Gestione delle anomalie di trasporto (ritardi, danneggiamenti, mancanze) in sinergia con magazzino, commerciale e amministrazione.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item">
-        <div class="exp-top">
-          <div>
-            <div class="exp-role">Magazziniere / Operaio Tecnico di Produzione</div>
-            <div class="exp-company">Amazon</div>
-          </div>
-          <span class="exp-date">2023 – 2024</span>
-        </div>
-        <ul class="exp-list">
-          <li>Gestione e movimentazione accurata delle merci secondo gli standard operativi aziendali.</li>
-          <li>Collaborazione con il team di produzione per l'approvvigionamento continuo dei materiali.</li>
-          <li>Controllo qualità e verifica dell'integrità dei prodotti in entrata e uscita.</li>
-          <li>Applicazione rigorosa delle norme di sicurezza sul lavoro e utilizzo dei DPI.</li>
-        </ul>
-      </div>
-
-      <div class="timeline-item">
-        <div class="exp-top">
-          <div>
-            <div class="exp-role">Terminalista Responsabile – Centro Scommesse</div>
-            <div class="exp-company">SNAI – Domus Bet</div>
-          </div>
-          <span class="exp-date">2017 – 2022</span>
-        </div>
-        <ul class="exp-list">
-          <li>Supervisione completa del punto vendita in assenza del titolare e coordinamento del personale.</li>
-          <li>Gestione della cassa, quadratura contabile e controllo delle transazioni economiche quotidiane.</li>
-          <li>Risoluzione rapida di problematiche operative, tecniche e organizzative con il pubblico.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="formazione" style="padding-top: 10px;">
-    <div class="section-header">
-      <span class="section-tag">Titoli &amp; Specializzazioni</span>
-      <h2>Istruzione e Certificazioni</h2>
-    </div>
-
-    <div class="edu-grid">
-      <div class="edu-card">
-        <span class="edu-year">2021 – 2024</span>
-        <h3>Laurea Triennale in Economia Aziendale</h3>
-        <div class="edu-inst">Università degli Studi</div>
-        <p class="edu-desc">Contabilità, bilancio d'esercizio, economia politica, diritto commerciale, marketing e organizzazione aziendale.</p>
-      </div>
-
-      <div class="edu-card">
-        <span class="edu-year">2011 – 2016</span>
-        <h3>Diploma di Perito Elettronico</h3>
-        <div class="edu-inst">Istituto Tecnico Industriale</div>
-        <p class="edu-desc">Elettronica ed elettrotecnica, sistemi digitali, microprocessori e automazione industriale.</p>
-      </div>
-
-      <div class="edu-card">
-        <span class="edu-year">Certificazione • 320 Ore</span>
-        <h3>Tecnico Installatore Pannelli Fotovoltaici</h3>
-        <div class="edu-inst">Green Skills Academy (Fondazione Snam ETS, Intesa Sanpaolo, Generation Italy)</div>
-        <p class="edu-desc">Formazione specialistica teorica e laboratori pratici in presenza sull'installazione di impianti fotovoltaici.</p>
-      </div>
-
-      <div class="edu-card">
-        <span class="edu-year">2022 – 2023</span>
-        <h3>Saldatura Industriale &amp; Camera Bianca</h3>
-        <div class="edu-inst">Meridionale Impianti / STMicroelectronics</div>
-        <p class="edu-desc">Saldatura manuale e a macchina ad alta precisione e operatività in camera bianca con protocolli sterili e DPI specifici.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contatti" style="padding-top: 10px;">
-    <div class="section-header">
-      <span class="section-tag">Contatto Professionale</span>
-      <h2>Scrivimi</h2>
-    </div>
-
-    <div class="contact-wrapper">
-      <div class="contact-cards">
-        <a href="mailto:Stranofrancesco10@gmail.com" class="contact-item">
-          <div class="contact-icon">✉️</div>
-          <div>
-            <span class="contact-label">Email Diretta</span>
-            <span class="contact-value">Stranofrancesco10@gmail.com</span>
-          </div>
-        </a>
-
-        <div class="contact-item">
-          <div class="contact-icon">💼</div>
-          <div>
-            <span class="contact-label">Disponibilità</span>
-            <span class="contact-value">Immediata • Provincia di Catania</span>
-          </div>
-        </div>
-      </div>
-
-      <form class="contact-form" onsubmit="sendQuickEmail(event)">
-        <h3 style="color: var(--bg-dark); font-size: 1.15rem;">Invia un messaggio rapido</h3>
-        <div class="form-group">
-          <label for="sender-name">Il tuo Nome / Azienda</label>
-          <input type="text" id="sender-name" placeholder="Es. Marco Rossi - Azienda S.r.l." required />
-        </div>
-        <div class="form-group">
-          <label for="sender-subject">Oggetto</label>
-          <input type="text" id="sender-subject" placeholder="Es. Opportunità Ufficio Logistico / Amministrativo" required />
-        </div>
-        <div class="form-group">
-          <label for="sender-msg">Messaggio</label>
-          <textarea id="sender-msg" rows="4" placeholder="Scrivi qui i dettagli della richiesta..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="justify-content: center;">
-          Invia Messaggio via Email
-        </button>
-      </form>
+  <section class="container" id="contatti">
+    <div class="contact-box">
+      <h2>Cerchi un dispositivo specifico o vuoi prenotare?</h2>
+      <p>
+        Scrivimi via email indicando l'articolo a cui sei interessato: riceverai risposta rapida con foto dettagliate e il link diretto per l'acquisto sicuro.
+      </p>
+      <a href="mailto:Stranofrancesco10@gmail.com?subject=Richiesta%20informazioni%20StranoStore" class="email-pill">
+        ✉️ Stranofrancesco10@gmail.com
+      </a>
     </div>
   </section>
 
   <footer>
-    <p><strong>Francesco Agatino Strano</strong> • Iscritto alle Categorie Protette Legge 68/99 (Art. 1)</p>
-    <p>Autorizzo il trattamento dei dati personali presenti ai sensi del D.Lgs. 196/2003 e del GDPR (Regolamento UE 2016/679).</p>
+    <p><strong>StranoStore Tech</strong> • Elettronica Selezionata &amp; Ricondizionata</p>
+    <p style="margin-top: 4px;">Contatto diretto: Stranofrancesco10@gmail.com</p>
+    <button class="admin-trigger" onclick="openAdminModal()">+ Genera Codice Nuovo Annuncio</button>
   </footer>
 
-  <script>
-    function sendQuickEmail(e) {
-      e.preventDefault();
-      const name = document.getElementById('sender-name').value.trim();
-      const subject = document.getElementById('sender-subject').value.trim();
-      const msg = document.getElementById('sender-msg').value.trim();
-      const body = `Ciao Francesco,\n\nSono ${name}.\n\n${msg}`;
-      window.location.href = `mailto:Stranofrancesco10@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  <!-- Modal Dettaglio Prodotto -->
+  <div class="modal-backdrop" id="product-modal" onclick="closeModalOnBg(event, 'product-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong id="modal-cat" style="color: var(--primary); font-size: 0.85rem; text-transform: uppercase;">Categoria</strong>
+        <button class="modal-close" onclick="closeModal('product-modal')">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body-content"></div>
+    </div>
+  </div>
+
+  <!-- Modal Generatore Annuncio per te -->
+  <div class="modal-backdrop" id="admin-modal" onclick="closeModalOnBg(event, 'admin-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>Strumento Venditore: Crea Nuovo Annuncio</strong>
+        <button class="modal-close" onclick="closeModal('admin-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; color: var(--text-secondary);">
+          Compila i campi per vedere subito l'anteprima sullo store e generare il blocco da incollare in <code>PRODUCTS</code> su GitHub.
+        </p>
+        <div class="admin-form">
+          <div class="full">
+            <label>Titolo Dispositivo</label>
+            <input type="text" id="new-title" placeholder="Es. iPad Pro 11 (2018) 64GB Wi-Fi" />
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="new-cat">
+              <option value="Smartphone & Tablet">Smartphone &amp; Tablet</option>
+              <option value="Console & Gaming">Console &amp; Gaming</option>
+              <option value="PC & Componenti">PC &amp; Componenti</option>
+            </select>
+          </div>
+          <div>
+            <label>Stato Disponibilità</label>
+            <select id="new-status">
+              <option value="Disponibile">Disponibile</option>
+              <option value="In Arrivo">In Arrivo</option>
+              <option value="Venduto">Venduto</option>
+            </select>
+          </div>
+          <div>
+            <label>Prezzo di Vendita (€)</label>
+            <input type="number" id="new-price" placeholder="245" />
+          </div>
+          <div>
+            <label>Prezzo Listino / Riferimento (€ - opzionale)</label>
+            <input type="number" id="new-oldprice" placeholder="320" />
+          </div>
+          <div>
+            <label>Grado / Stato Batteria</label>
+            <input type="text" id="new-grade" placeholder="Grado A • Batteria 94%" />
+          </div>
+          <div>
+            <label>Nome File Foto su GitHub (opzionale)</label>
+            <input type="text" id="new-img" placeholder="es. ipad-pro.jpg" />
+          </div>
+          <div class="full">
+            <label>Specifiche brevi (separate da virgola)</label>
+            <input type="text" id="new-specs" placeholder="64 GB, Display 120Hz, Face ID OK, No iCloud" />
+          </div>
+          <div class="full">
+            <label>Link Annuncio Subito / eBay / Vinted (opzionale)</label>
+            <input type="url" id="new-url" placeholder="https://www.subito.it/..." />
+          </div>
+          <div class="full">
+            <label>Descrizione dettagliata</label>
+            <textarea id="new-desc" rows="2" placeholder="Dispositivo testato al banco, completamente ripristinato..."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="generateProductCode()">Aggiungi all'anteprima &amp; Genera Codice</button>
+        <pre class="code-output" id="generated-code"></pre>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // =========================================================================
+  // CATALOGO PRODOTTI — Modifica o aggiungi qui i tuoi annunci su GitHub!
+  // =========================================================================
+  const STORE_EMAIL = "Stranofrancesco10@gmail.com";
+
+  const PRODUCTS = [
+    {
+      id: 1,
+      title: "Apple iPad Pro 11\" (2018) 64GB Wi-Fi",
+      category: "Smartphone & Tablet",
+      status: "In Arrivo",
+      grade: "Grado A • Batteria 94%",
+      price: 245,
+      oldPrice: 310,
+      image: "ipad.png", // Se carichi ipad.png su GitHub la mostra, altrimenti usa l'icona vettoriale
+      deviceType: "tablet",
+      specs: ["64 GB", "Display ProMotion 120Hz", "Batteria 94%", "Libero da iCloud"],
+      diagnostics: [
+        "Display Liquid Retina senza graffi o pixel bruciati",
+        "Face ID e fotocamere testate",
+        "Batteria verificata al 94% di capacità",
+        "Porta USB-C e ricarica rapida OK",
+        "Ripristinato e scollegato da iCloud"
+      ],
+      description: "iPad Pro 11 pollici in condizioni eccellenti, ideale per studio, lavoro e disegno. Completo di diagnostica hardware e completamente ripristinato.",
+      marketplaceUrl: ""
+    },
+    {
+      id: 2,
+      title: "Apple Pencil (2ª Generazione) Originale",
+      category: "Smartphone & Tablet",
+      status: "In Arrivo",
+      grade: "Come Nuova",
+      price: 59,
+      oldPrice: 89,
+      image: "pencil.png",
+      deviceType: "accessory",
+      specs: ["Aggancio Magnetico", "Ricarica Wireless", "Doppio Tap", "Punta Integra"],
+      diagnostics: [
+        "Accoppiamento magnetico istantaneo verificato",
+        "Sensibilità alla pressione e inclinazione testata",
+        "Ricarica induttiva regolare",
+        "Punta originale in ottimo stato"
+      ],
+      description: "Apple Pencil di seconda generazione originale Apple, testata su iPad Pro. Nessun segno di usura rilevante.",
+      marketplaceUrl: ""
+    },
+    {
+      id: 3,
+      title: "Sony PlayStation 4 Slim 500GB + DualShock 4",
+      category: "Console & Gaming",
+      status: "Disponibile",
+      grade: "Ricondizionata • Silenziosa",
+      price: 129,
+      oldPrice: 165,
+      image: "ps4.png",
+      deviceType: "console",
+      specs: ["500 GB", "1 Controller Originale", "Cavi Inclusi", "Pulizia Interna"],
+      diagnostics: [
+        "Lettore Blu-Ray testato con dischi originali",
+        "Pulizia interna ventola e dissipatore eseguita",
+        "Uscita HDMI e porte USB funzionanti",
+        "Controller DualShock 4 senza drift sugli analogici"
+      ],
+      description: "Console PS4 Slim revisionata internamente per garantire silenziosità e temperature ottimali. Pronta da collegare alla TV.",
+      marketplaceUrl: ""
+    },
+    {
+      id: 4,
+      title: "Apple iPhone 11 Pro Max 256GB",
+      category: "Smartphone & Tablet",
+      status: "Disponibile",
+      grade: "Grado A • 256 GB",
+      price: 215,
+      oldPrice: 280,
+      image: "iphone.png",
+      deviceType: "phone",
+      specs: ["256 GB", "Display OLED 6.5\"", "Face ID OK", "No BlocchI"],
+      diagnostics: [
+        "Schermo Super Retina XDR originale e reattivo",
+        "Face ID e tripla fotocamera testati",
+        "Altoparlanti stereo e microfoni puliti",
+        "IMEI pulito e libero da account iCloud"
+      ],
+      description: "iPhone 11 Pro Max versione capiente da 256GB. Testato in ogni componente e pronto per qualsiasi SIM.",
+      marketplaceUrl: ""
     }
-  </script>
+  ];
+
+  // =========================================================================
+  // MOTORE DI RENDERING & FILTRI
+  // =========================================================================
+  let activeCategory = "Tutti";
+  let searchQuery = "";
+  let sortOrder = "featured";
+
+  function getDeviceSVG(type) {
+    if (type === "tablet") {
+      return `<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
+    }
+    if (type === "console") {
+      return `<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/></svg>`;
+    }
+    if (type === "accessory") {
+      return `<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>`;
+    }
+    return `<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`;
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById("products-grid");
+    const countEl = document.getElementById("results-count");
+
+    let filtered = PRODUCTS.filter(p => {
+      const matchCat = activeCategory === "Tutti" || p.category === activeCategory;
+      const q = searchQuery.toLowerCase();
+      const matchText = !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.specs.some(s => s.toLowerCase().includes(q)) ||
+        p.category.toLowerCase().includes(q);
+      return matchCat && matchText;
+    });
+
+    if (sortOrder === "price-asc") {
+      filtered.sort((a, b) => a.price - b.price);
+    } else if (sortOrder === "price-desc") {
+      filtered.sort((a, b) => b.price - a.price);
+    }
+
+    countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "articolo trovato" : "articoli trovati"}`;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; background:#fff; border-radius:14px; border:1px solid #e2e8f0;">
+        <p style="font-weight:700; margin-bottom:6px;">Nessun articolo corrisponde alla ricerca.</p>
+        <p style="font-size:0.88rem; color:#64748b;">Prova a cambiare filtro o scrivimi via email per richieste specifiche.</p>
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => {
+      const statusClass = p.status === "Disponibile"
+        ? "status-available"
+        : p.status === "In Arrivo"
+          ? "status-incoming"
+          : "status-sold";
+
+      const specsHtml = p.specs.slice(0, 3).map(s => `<span class="spec-chip">${s}</span>`).join("");
+      const oldPriceHtml = p.oldPrice ? `<span class="old-price">${p.oldPrice} €</span>` : "";
+
+      return `
+        <article class="product-card">
+          <div class="product-media" onclick="openProductModal(${p.id})">
+            <span class="status-badge ${statusClass}">${p.status}</span>
+            <span class="grade-badge">${p.grade}</span>
+            <img src="${p.image}" alt="${p.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none; align-items:center; justify-content:center; width:100%; height:100%;">
+              ${getDeviceSVG(p.deviceType)}
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${p.category}</div>
+            <h3 class="product-title" onclick="openProductModal(${p.id})">${p.title}</h3>
+            <div class="specs-row">${specsHtml}</div>
+            <div class="product-footer">
+              <div class="price-box">
+                ${oldPriceHtml}
+                <span class="current-price">${p.price} €</span>
+              </div>
+              <button class="card-btn" onclick="openProductModal(${p.id})">Scheda &amp; Acquista</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function openProductModal(id) {
+    const p = PRODUCTS.find(item => item.id === id);
+    if (!p) return;
+
+    document.getElementById("modal-cat").textContent = `${p.category} • ${p.status}`;
+
+    const mailSubject = encodeURIComponent(`Interesse acquisto: ${p.title} (${p.price} €)`);
+    const mailBody = encodeURIComponent(`Ciao,\n\nsono interessato all'articolo "${p.title}" visto su StranoStore a ${p.price} €.\nVorrei avere conferma sulla disponibilità e sulle modalità di acquisto.\n\nGrazie!`);
+    const mailHref = `mailto:${STORE_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
+
+    const marketBtn = p.marketplaceUrl
+      ? `<a href="${p.marketplaceUrl}" target="_blank" rel="noopener" class="btn btn-primary">Acquista su Marketplace Esterno ↗</a>`
+      : "";
+
+    const diagHtml = (p.diagnostics || []).map(d => `<li>${d}</li>`).join("");
+    const specsHtml = p.specs.map(s => `<span class="spec-chip">${s}</span>`).join("");
+
+    document.getElementById("modal-body-content").innerHTML = `
+      <div>
+        <h2 style="font-size:1.45rem; margin-bottom:6px;">${p.title}</h2>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+          <span style="font-size:1.6rem; font-weight:800; color:var(--primary);">${p.price} €</span>
+          ${p.oldPrice ? `<span style="text-decoration:line-through; color:var(--text-muted);">${p.oldPrice} €</span>` : ""}
+          <span style="background:#f1f5f9; padding:4px 10px; border-radius:6px; font-size:0.8rem; font-weight:600;">${p.grade}</span>
+        </div>
+        <p style="color:var(--text-secondary); font-size:0.94rem;">${p.description}</p>
+      </div>
+
+      <div class="specs-row">${specsHtml}</div>
+
+      <div class="diag-box">
+        <h4>🔧 Report Diagnostica &amp; Controlli Eseguiti</h4>
+        <ul class="diag-list">${diagHtml}</ul>
+      </div>
+
+      <div class="modal-actions">
+        ${marketBtn}
+        <a href="${mailHref}" class="btn ${p.marketplaceUrl ? 'btn-glass' : 'btn-primary'}" style="${p.marketplaceUrl ? 'color:#0f172a; border-color:#cbd5e1;' : ''}">
+          ✉️ Prenota / Richiedi Info via Email
+        </a>
+      </div>
+    `;
+
+    document.getElementById("product-modal").classList.add("open");
+  }
+
+  function openAdminModal() {
+    document.getElementById("admin-modal").classList.add("open");
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function closeModalOnBg(e, id) {
+    if (e.target.id === id) closeModal(id);
+  }
+
+  function generateProductCode() {
+    const title = document.getElementById("new-title").value.trim() || "Nuovo Dispositivo";
+    const category = document.getElementById("new-cat").value;
+    const status = document.getElementById("new-status").value;
+    const price = Number(document.getElementById("new-price").value) || 99;
+    const oldPrice = Number(document.getElementById("new-oldprice").value) || null;
+    const grade = document.getElementById("new-grade").value.trim() || "Grado A • Testato";
+    const image = document.getElementById("new-img").value.trim() || "placeholder.png";
+    const specsRaw = document.getElementById("new-specs").value.trim();
+    const specs = specsRaw ? specsRaw.split(",").map(s => s.trim()).filter(Boolean) : ["Testato OK"];
+    const marketplaceUrl = document.getElementById("new-url").value.trim();
+    const description = document.getElementById("new-desc").value.trim() || "Dispositivo verificato al banco e pronto all'uso.";
+
+    const newItem = {
+      id: PRODUCTS.length + 1,
+      title,
+      category,
+      status,
+      grade,
+      price,
+      oldPrice,
+      image,
+      deviceType: category.includes("Console") ? "console" : "phone",
+      specs,
+      diagnostics: [
+        "Hardware e connettori verificati al banco",
+        "Pulizia e igienizzazione completata",
+        "Libero da account o blocchi"
+      ],
+      description,
+      marketplaceUrl
+    };
+
+    PRODUCTS.unshift(newItem);
+    renderProducts();
+
+    const out = document.getElementById("generated-code");
+    out.style.display = "block";
+    out.textContent = "// Copia questo blocco dentro const PRODUCTS = [ ... ] su GitHub:\n" + JSON.stringify(newItem, null, 2) + ",";
+  }
+
+  // Event Listeners Filtri
+  document.querySelectorAll(".cat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      renderProducts();
+    });
+  });
+
+  document.getElementById("search-input").addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderProducts();
+  });
+
+  document.getElementById("sort-select").addEventListener("change", (e) => {
+    sortOrder = e.target.value;
+    renderProducts();
+  });
+
+  renderProducts();
+</script>
 </body>
 </html>
