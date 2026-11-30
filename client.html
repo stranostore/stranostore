@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FarmWorld Client - Pixel RPG Edition</title>
+  <title>FarmWorld Client - Village Edition v0.4</title>
   <style>
     * {
       box-sizing: border-box;
@@ -27,7 +27,7 @@
       width: 100%;
       background: #0b0f15;
       border-bottom: 2px solid #2b384b;
-      padding: 6px 14px;
+      padding: 5px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -60,9 +60,9 @@
       color: #0f172a;
       border: 4px solid #1e293b;
       border-bottom: none;
-      margin-top: 6px;
+      margin-top: 5px;
       border-radius: 8px 8px 0 0;
-      padding: 7px 14px;
+      padding: 6px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -71,7 +71,7 @@
     }
     .stats-group {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
     }
     .stat-box {
@@ -80,7 +80,7 @@
       gap: 5px;
     }
     .bar-bg {
-      width: 82px;
+      width: 78px;
       height: 11px;
       background: #cbd5e1;
       border: 2px solid #1e293b;
@@ -93,7 +93,7 @@
     }
     .res-group {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       background: #e2e8f0;
       padding: 3px 10px;
       border-radius: 4px;
@@ -113,7 +113,7 @@
       max-width: 99vw;
       border-left: 4px solid #1e293b;
       border-right: 4px solid #1e293b;
-      background: #58a848;
+      background: #6ab04c;
     }
     canvas {
       display: block;
@@ -123,13 +123,13 @@
       image-rendering: pixelated;
     }
 
-    /* Box dialoghi stile Pokémon in basso sul canvas */
+    /* Box dialoghi stile RPG */
     #rpg-dialog {
       position: absolute;
       bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      width: 640px;
+      width: 660px;
       max-width: 92%;
       background: #ffffff;
       color: #0f172a;
@@ -146,6 +146,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      z-index: 15;
     }
     .dialog-arrow {
       color: #dc2626;
@@ -164,7 +165,7 @@
       color: #0f172a;
       border: 4px solid #1e293b;
       border-radius: 0 0 8px 8px;
-      padding: 7px 12px;
+      padding: 6px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -178,7 +179,7 @@
       background: #e2e8f0;
       border: 2px solid #475569;
       color: #0f172a;
-      padding: 5px 8px;
+      padding: 4px 8px;
       border-radius: 5px;
       cursor: pointer;
       font-size: 12px;
@@ -187,7 +188,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: 78px;
+      min-width: 76px;
     }
     .slot-btn.active {
       border-color: #dc2626;
@@ -202,7 +203,7 @@
       background: #fef3c7;
       border: 2px solid #b45309;
       color: #78350f;
-      padding: 5px 8px;
+      padding: 4px 8px;
       border-radius: 5px;
       cursor: pointer;
       font-size: 12px;
@@ -251,7 +252,7 @@
 <body>
 
   <div id="client-titlebar">
-    <div>🌾 <strong>FarmWorld Pixel RPG v0.3</strong> — Allenatore: <strong id="client-player-name">Ospite</strong></div>
+    <div>🏡 <strong>FarmWorld Village v0.4</strong> — Giocatore: <strong id="client-player-name">Ospite</strong></div>
     <div>
       <button class="save-btn" onclick="saveProgress(true)">💾 SALVA PARTITA</button>
     </div>
@@ -271,10 +272,10 @@
     </div>
 
     <div class="res-group">
-      <span>🪵 <span id="res-wood">0</span></span>
-      <span>🪨 <span id="res-stone">0</span></span>
-      <span>🌱 <span id="res-seeds">4</span></span>
-      <span>🍎 <span id="res-food">2</span></span>
+      <span title="Legno">🪵 <span id="res-wood">0</span></span>
+      <span title="Pietra">🪨 <span id="res-stone">0</span></span>
+      <span title="Semi">🌱 <span id="res-seeds">4</span></span>
+      <span title="Cibo (Bacche, Raccolti, Uova)">🍎 <span id="res-food">2</span></span>
     </div>
 
     <div class="day-badge" id="day-display">☀️ GIORNO 1</div>
@@ -283,7 +284,7 @@
   <div id="canvas-wrap">
     <canvas id="gameCanvas" width="960" height="528"></canvas>
     <div id="rpg-dialog">
-      <span id="dialog-text">Usa WASD o le Frecce per esplorare!</span>
+      <span id="dialog-text">Benvenuto nel tuo villaggio! Usa WASD per muoverti.</span>
       <span class="dialog-arrow">▼</span>
     </div>
     <div id="gameover-overlay">
@@ -327,476 +328,443 @@
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
 
-  const TILE = 48; // 16x16 pixel scalati x3
+  const TILE = 48; // 16x16 pixel art scalati 3x
   const COLS = 20;
   const ROWS = 11;
 
   // =========================================================
-  // GENERATORE SPRITE PIXEL ART 16-BIT (Stile Pokémon GBA/DS)
+  // MOTORE DI DISEGNO PIXEL ART 16-BIT (Stile Fantasy Dreamland)
   // =========================================================
-  function bakePixelArt(palette, rows) {
+  function createCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const x = c.getContext('2d');
+    x.imageSmoothingEnabled = false;
+    return [c, x];
+  }
+
+  function bakeGrid(palette, rows) {
     const h = rows.length;
     const w = rows[0].length;
-    const off = document.createElement('canvas');
-    off.width = w;
-    off.height = h;
-    const octx = off.getContext('2d');
-    for (let y = 0; y < h; y++) {
-      for (let x = 0; x < w; x++) {
-        const ch = rows[y][x];
+    const [c, x] = createCanvas(w, h);
+    for (let r = 0; r < h; r++) {
+      for (let col = 0; col < w; col++) {
+        const ch = rows[r][col];
         if (ch !== '.' && palette[ch]) {
-          octx.fillStyle = palette[ch];
-          octx.fillRect(x, y, 1, 1);
+          x.fillStyle = palette[ch];
+          x.fillRect(col, r, 1, 1);
         }
       }
     }
-    return off;
+    return c;
   }
 
-  const SPRITES = {};
+  const SPR = {};
 
-  // 1. Erba base e con fiori (stile percorsi Pokémon)
-  SPRITES.grass1 = bakePixelArt(
-    { g: '#58b048', l: '#6cc458', d: '#489838' },
+  // 1. Erba con ciuffi a V e fiorellini (stile Fantasy Dreamland)
+  SPR.grassPlain = bakeGrid(
+    { g: '#74b856', l: '#86c866', d: '#58983e' },
     [
-      'gggggggggggggggg',
-      'gglggggggggggggg',
-      'ggggggggggdggggg',
-      'gggggggggggggggg',
-      'gggggdgggggggglg',
-      'gggggggggggggggg',
-      'gggggggggggggggg',
-      'gglggggggggggggg',
-      'ggggggggggggdggg',
-      'gggggggggggggggg',
-      'ggggggdggggggggg',
-      'gggggggggggglggg',
-      'gggggggggggggggg',
-      'ggdggggggggggggg',
-      'gggggggggggggggg',
-      'ggggggggglgggggg'
+      'gggggggggggggggg','gggggggggggggggg','ggdgggdggggggggg','gggdgdgggggggggg',
+      'ggggdgggggggglgg','gggggggggggggggg','gggggggggggggggg','gggggggggggggggg',
+      'gggggggggggdgggd','ggggggggggggdgdg','gglggggggggggdgg','gggggggggggggggg',
+      'gggggggggggggggg','gggggggggggggggg','gggggggggggggggg','gggggggggggggggg'
     ]
   );
 
-  SPRITES.grassFlower = bakePixelArt(
-    { g: '#58b048', l: '#6cc458', w: '#ffffff', y: '#facc15', d: '#3c8430' },
+  SPR.grassFlower = bakeGrid(
+    { g: '#74b856', d: '#4e8a36', w: '#ffffff', y: '#facc15', r: '#f87171' },
     [
-      'gggggggggggggggg',
-      'gggggggggggggggg',
-      'ggggwggggggggggg',
-      'gggwywgggggggggg',
-      'ggggwggggggggggg',
-      'ggggdggggggwgggg',
-      'ggggggggggwywggg',
-      'gggggggggggwgggg',
-      'gggggggggggggggg',
-      'gggggggggggggggg',
-      'gggwgggggggggggg',
-      'ggwywggggglggggg',
-      'gggwgggggggggggg',
-      'gggggggggggggggg',
-      'gggggggggggggggg',
-      'gggggggggggggggg'
+      'gggggggggggggggg','gggggggggggggggg','gggwgggggggggggg','ggwywggggggggggg',
+      'gggwgggggggggggg','gggddggggggggggg','ggggggggggggwggg','gggggggggggwrwgg',
+      'ggggggggggggwggg','ggggggggggggddgg','gggggggggggggggg','gggggwgggggggggg',
+      'ggggwywggggggggg','gggggwgggggggggg','gggggggggggggggg','gggggggggggggggg'
     ]
   );
 
-  // 2. Acqua animata (2 frame)
-  SPRITES.water1 = bakePixelArt(
-    { b: '#3890d8', c: '#60b8f0', w: '#d8f4ff' },
+  // 2. Sentiero lastricato in pietra (stile villaggio)
+  SPR.pathStone = bakeGrid(
+    { g: '#74b856', o: '#2d3436', l: '#cbd5e1', m: '#94a3b8', d: '#64748b' },
     [
-      'bbbbbbbbbbbbbbbb',
-      'bbwwcbbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbbbcwwcbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbcwwcbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbcwwcbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbwwcbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbbbcwwcbb',
-      'bbbbbbbbbbbbbbbb'
+      'ggoooooooooooogg','gollllllllllllog','gommmmmmmmmmmmog','goddddddddddddog',
+      'ggoooooooooooogg','gggggggggggggggg','ggoooooooooooogg','gollllllllllllog',
+      'gommmmmmmmmmmmog','goddddddddddddog','ggoooooooooooogg','gggggggggggggggg',
+      'ggoooooooooooogg','gollllllllllllog','goddddddddddddog','ggoooooooooooogg'
     ]
   );
 
-  SPRITES.water2 = bakePixelArt(
-    { b: '#3890d8', c: '#60b8f0', w: '#d8f4ff' },
+  // 3. Fiume animato (2 frame con onde bianche)
+  SPR.water1 = bakeGrid(
+    { b: '#52a8dc', c: '#7cc4ec', w: '#e0f4ff' },
     [
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbbbcwwcbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbwwcbbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbcwwcbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbcwwcbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbbbbbbbbcwwcbb',
-      'bbbbbbbbbbbbbbbb',
-      'bbbwwcbbbbbbbbbb',
-      'bbbbbbbbbbbbbbbb'
+      'bbbbbbbbbbbbbbbb','bbwwcbbbbbbbbbbb','bcbbwbbbbbbbbbbb','bbbbbbbbbbbbbbbb',
+      'bbbbbbbbbbcwwcbb','bbbbbbbbbbwbbwbb','bbbbbbbbbbbbbbbb','bbcwwcbbbbbbbbbb',
+      'bbwbbwbbbbbbbbbb','bbbbbbbbbbbbbbbb','bbbbbbbbbbwwcbbb','bbbbbbbbbcbbwbbb',
+      'bbbbbbbbbbbbbbbb','bbbwwcbbbbbbbbbb','bbcbbwbbbbbbbbbb','bbbbbbbbbbbbbbbb'
     ]
   );
 
-  // 3. Terra arata (asciutta e bagnata)
-  SPRITES.soilDry = bakePixelArt(
-    { b: '#a86c3c', d: '#845028', l: '#c4844c' },
+  SPR.water2 = bakeGrid(
+    { b: '#52a8dc', c: '#7cc4ec', w: '#e0f4ff' },
     [
-      'dddddddddddddddd',
-      'llllllllllllllll',
-      'bbbbbbbbbbbbbbbb',
-      'dddddddddddddddd',
-      'llllllllllllllll',
-      'bbbbbbbbbbbbbbbb',
-      'dddddddddddddddd',
-      'llllllllllllllll',
-      'bbbbbbbbbbbbbbbb',
-      'dddddddddddddddd',
-      'llllllllllllllll',
-      'bbbbbbbbbbbbbbbb',
-      'dddddddddddddddd',
-      'llllllllllllllll',
-      'bbbbbbbbbbbbbbbb',
-      'dddddddddddddddd'
+      'bbbbbbbbbbbbbbbb','bbbbbbbbbbcwwcbb','bbbbbbbbbbwbbwbb','bbbbbbbbbbbbbbbb',
+      'bbwwcbbbbbbbbbbb','bcbbwbbbbbbbbbbb','bbbbbbbbbbbbbbbb','bbbbbbbbbbwwcbbb',
+      'bbbbbbbbbcbbwbbb','bbbbbbbbbbbbbbbb','bbcwwcbbbbbbbbbb','bbwbbwbbbbbbbbbb',
+      'bbbbbbbbbbbbbbbb','bbbbbbbbbbwwcbbb','bbbbbbbbbcbbwbbb','bbbbbbbbbbbbbbbb'
     ]
   );
 
-  SPRITES.soilWet = bakePixelArt(
-    { b: '#5c381c', d: '#3e2410', l: '#744826' },
+  // 4. Terra arata
+  SPR.soilDry = bakeGrid(
+    { b: '#a86c3c', d: '#7c4c24', l: '#c4844c' },
     [
-      'dddddddddddddddd',
-      'llllllllllllllll',
-      'bbbbbbbbbbbbbbbb',
-      'dddddddddddddddd',
-      'llllllllllllllll',
-      'bbbbbbbbbbbbbbbb',
-      'dddddddddddddddd',
-      'llllllllllllllll',
-      'bbbbbbbbbbbbbbbb',
-      'dddddddddddddddd',
-      'llllllllllllllll',
-      'bbbbbbbbbbbbbbbb',
-      'dddddddddddddddd',
-      'llllllllllllllll',
-      'bbbbbbbbbbbbbbbb',
-      'dddddddddddddddd'
+      'dddddddddddddddd','llllllllllllllll','bbbbbbbbbbbbbbbb','dddddddddddddddd',
+      'llllllllllllllll','bbbbbbbbbbbbbbbb','dddddddddddddddd','llllllllllllllll',
+      'bbbbbbbbbbbbbbbb','dddddddddddddddd','llllllllllllllll','bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd','llllllllllllllll','bbbbbbbbbbbbbbbb','dddddddddddddddd'
+    ]
+  );
+  SPR.soilWet = bakeGrid(
+    { b: '#5c381c', d: '#3c2210', l: '#744826' },
+    [
+      'dddddddddddddddd','llllllllllllllll','bbbbbbbbbbbbbbbb','dddddddddddddddd',
+      'llllllllllllllll','bbbbbbbbbbbbbbbb','dddddddddddddddd','llllllllllllllll',
+      'bbbbbbbbbbbbbbbb','dddddddddddddddd','llllllllllllllll','bbbbbbbbbbbbbbbb',
+      'dddddddddddddddd','llllllllllllllll','bbbbbbbbbbbbbbbb','dddddddddddddddd'
     ]
   );
 
-  // 4. Grande Albero stile Pokémon (24x28 pixel -> scalato 72x84)
-  SPRITES.tree = bakePixelArt(
-    { o: '#183018', d: '#286028', m: '#3c8c34', l: '#64bc48', t: '#6c4424', s: '#482814' },
+  // 5. Albero con fiori bianchi (24x28 pixel art)
+  SPR.treeBlossom = bakeGrid(
+    { o: '#1d2b1e', d: '#3b7a38', m: '#58a848', l: '#82cc64', w: '#ffffff', p: '#ffd6e0', t: '#784824', s: '#4c2c14' },
     [
       '........oooooooo........',
       '......oolllllllloo......',
       '.....ollllllllllllo.....',
-      '....ollllmmmmmmllllo....',
-      '...olllmmmmmmmmmmlllo...',
+      '....olllwmmmmmmwlllo....',
+      '...olllwpmmmmmmwplllo...',
       '..ollmmmmmmmmmmmmmmllo..',
-      '..olmmmmmmmmmmmmmmmmlo..',
-      '.olmmmmmmmmmmmmmmmmmmlo.',
-      '.ommmmmmmmmmmmmmmmmmmmo.',
-      '.odmmmmmmmmmmmmmmmmmmdo.',
-      '.oodmmmmmmmmmmmmmmmmdoo.',
-      'ooollllllllllllllllllooo',
-      'ollllmmmmmmmmmmmmmmllllo',
-      'olmmmmmmmmmmmmmmmmmmmmlo',
-      'ommmmmmmmmmmmmmmmmmmmmmo',
-      'odmmmmmmmmmmmmmmmmmmmmdo',
-      'oodmmmmmmmmmmmmmmmmmmdoo',
-      '.ooddmmmmmmmmmmmmmmddoo.',
-      '..oooddddddddddddddooo..',
-      '....oooooooooooooooo....',
-      '........ootttsoo........',
-      '........ootttsoo........',
-      '........ootttsoo........',
-      '........ootttsoo........',
-      '.......ooottttsooo......',
-      '......ooooooooooooo.....',
+      '..olmmmmwmmmmmmwmmmmmlo.',
+      '.olmmmmwpmmmmmmwpmmmmmlo',
+      '.ommmmmmmmmmmmmmmmmmmmmo',
+      '.odmmmwmmmmmmmmmmwmmmmdo',
+      '.oodmwpmmmmmmmmmwpmmmdoo',
+      '.ooodmmmmmmmmmmmmmmmdooo',
+      '..oooddmmmmmmmmmmdddooo.',
+      '...ooooddddddddddoooo...',
+      '.....oooooooooooooooo...',
+      '.........ootttsoo.......',
+      '.........ootttsoo.......',
+      '.........ootttsoo.......',
+      '........ooottttsooo.....',
+      '.......ooooooooooooo....',
       '........................',
       '........................'
     ]
   );
 
-  // 5. Roccia pixel art (16x16)
-  SPRITES.rock = bakePixelArt(
-    { o: '#242830', l: '#b8c4d0', m: '#84909c', d: '#545e68' },
+  // 6. Albero stretto (16x28 pixel art)
+  SPR.treeTall = bakeGrid(
+    { o: '#1d2b1e', d: '#3b7a38', m: '#58a848', l: '#82cc64', t: '#784824', s: '#4c2c14' },
     [
-      '................',
-      '................',
-      '.....oooooo.....',
-      '...oolllllmoo...',
-      '..olllllmmmmmo..',
-      '.ollllmmmmmmmmo.',
-      '.olllmmmmmmmddo.',
-      'ollmmmmmmmmddddo',
-      'olmmmmmmmmdddddo',
-      'ommmmmmmmdddddo.',
-      '.odddmddddddddo.',
-      '.oodddddddddoo..',
-      '...ooooooooo....',
-      '................',
+      '......oooo......',
+      '....oolllloo....',
+      '...ollllllllo...',
+      '..olllmmmmlllo..',
+      '..olmmmmmmmmlo..',
+      '.olmmmmmmmmmmlo.',
+      '.olmmmmmmmmmmlo.',
+      '.ommmmmmmmmmmmo.',
+      '.ommmmmmmmmmmmo.',
+      '.ommmmmmmmmmmmo.',
+      '.odmmmmmmmmmmdo.',
+      '.odmmmmmmmmmmdo.',
+      '..oddddddddddo..',
+      '...ooddddddoo...',
+      '....oooooooo....',
+      '......otts......',
+      '......otts......',
+      '......otts......',
+      '.....oottso.....',
+      '....oooooooo....',
       '................',
       '................'
     ]
   );
 
-  // 6. Cespuglio Bacche (maturo e vuoto)
-  SPRITES.bushRipe = bakePixelArt(
-    { o: '#183418', d: '#245824', m: '#388434', l: '#5cb044', r: '#ef233c', w: '#ffb3c1' },
+  // 7. Roccia, Cespuglio bacche, Steccato, Lampione
+  SPR.rock = bakeGrid(
+    { o: '#242830', l: '#cbd5e1', m: '#94a3b8', d: '#64748b' },
     [
-      '................',
-      '................',
-      '....oooooooo....',
-      '..oolllllllloo..',
-      '.ollmmmmmmmmllo.',
-      '.olmmrwmmmmmmmo.',
-      'olmmmrrwmmrwmmmo',
-      'ommmmmmmmmrrmmmo',
-      'odmmmmrwmmmmmmmo',
-      'oodmmmrrmmmrwmdo',
-      '.oodddddmmmrrmo.',
-      '..ooodddddddoo..',
-      '....oooooooo....',
-      '................',
-      '................',
-      '................'
+      '................','................','.....oooooo.....','...oolllllmoo...',
+      '..olllllmmmmmo..','.ollllmmmmmmmmo.','.olllmmmmmmmddo.','ollmmmmmmmmddddo',
+      'olmmmmmmmmdddddo','ommmmmmmmdddddo.','.odddmddddddddo.','.oodddddddddoo..',
+      '...ooooooooo....','................','................','................'
     ]
   );
 
-  SPRITES.bushEmpty = bakePixelArt(
-    { o: '#183418', d: '#245824', m: '#388434', l: '#5cb044' },
+  SPR.bushRipe = bakeGrid(
+    { o: '#1d2b1e', d: '#3b7a38', m: '#58a848', l: '#82cc64', r: '#ef233c', w: '#ffb3c1' },
     [
-      '................',
-      '................',
-      '....oooooooo....',
-      '..oolllllllloo..',
-      '.ollmmmmmmmmllo.',
-      '.olmmmmmmmmmmmo.',
-      'olmmmmmmmmmmmmmo',
-      'ommmmmmmmmmmmmmo',
-      'odmmmmmmmmmmmmmo',
-      'oodmmmmmmmmmmmdo',
-      '.oodddddddddmmo.',
-      '..ooodddddddoo..',
-      '....oooooooo....',
-      '................',
-      '................',
-      '................'
+      '................','................','....oooooooo....','..oolllllllloo..',
+      '.ollmmmmmmmmllo.','.olmmrwmmmmmmmo.','olmmmrrwmmrwmmmo','ommmmmmmmmrrmmmo',
+      'odmmmmrwmmmmmmmo','oodmmmrrmmmrwmdo','.oodddddmmmrrmo.','..ooodddddddoo..',
+      '....oooooooo....','................','................','................'
     ]
   );
 
-  // 7. Colture (4 stadi)
-  SPRITES.crop0 = bakePixelArt(
-    { o: '#1a3a1a', l: '#84cc16' },
+  SPR.bushEmpty = bakeGrid(
+    { o: '#1d2b1e', d: '#3b7a38', m: '#58a848', l: '#82cc64' },
     [
-      '................','................','................','................',
-      '................','......oo..oo....','.....ollo.ollo..','......oo...oo...',
-      '................','................','......oo..oo....','.....ollo.ollo..',
-      '......oo...oo...','................','................','................'
+      '................','................','....oooooooo....','..oolllllllloo..',
+      '.ollmmmmmmmmllo.','.olmmmmmmmmmmmo.','olmmmmmmmmmmmmmo','ommmmmmmmmmmmmmo',
+      'odmmmmmmmmmmmmmo','oodmmmmmmmmmmmdo','.oodddddddddmmo.','..ooodddddddoo..',
+      '....oooooooo....','................','................','................'
     ]
   );
-  SPRITES.crop1 = bakePixelArt(
-    { o: '#1a3a1a', m: '#22c55e', l: '#84cc16' },
+
+  SPR.fence = bakeGrid(
+    { o: '#2c180c', l: '#d49358', m: '#b0723c', d: '#784824' },
     [
-      '................','................','................','.....oo....oo...',
-      '....ollo..ollo..','....ommo..ommo..','.....oo....oo...','................',
-      '....oo....oo....','...ollo..ollo...','...ommo..ommo...','....oo....oo....',
+      '................','................','..oooo....oooo..','..olllo..olllo..',
+      '..ommmo..ommmo..','ooolllooooollloo','ollllllllllllllo','ommmmmmmmmmmmmmo',
+      'ooddddoooooddddo','..ommmo..ommmo..','..ommmo..ommmo..','..oddmo..oddmo..',
+      '..oooo....oooo..','................','................','................'
+    ]
+  );
+
+  SPR.lamp = bakeGrid(
+    { o: '#1e293b', m: '#64748b', l: '#94a3b8', b: '#38bdf8', y: '#fef08a' },
+    [
+      '......oooo......','.....obbbbo.....','.....obyybo.....','.....obbbbo.....',
+      '......oooo......','.......oo.......','......ommo......','......ommo......',
+      '......ommo......','......ommo......','......ommo......','......ommo......',
+      '.....oommoo.....','....ooommooo....','....oooooooo....','................'
+    ]
+  );
+
+  // 8. Ponte in legno (3x2 tiles = 144x96)
+  function bakeBridge() {
+    const [c, x] = createCanvas(48, 32);
+    // Tavole orizzontali
+    for (let y = 2; y < 30; y += 4) {
+      x.fillStyle = '#2c180c'; x.fillRect(2, y, 44, 4);
+      x.fillStyle = '#d49358'; x.fillRect(3, y, 42, 1);
+      x.fillStyle = '#b0723c'; x.fillRect(3, y + 1, 42, 2);
+    }
+    // Parapetti superiore e inferiore con pali
+    const posts = [2, 21, 40];
+    x.fillStyle = '#2c180c';
+    x.fillRect(2, 0, 44, 5);
+    x.fillRect(2, 27, 44, 5);
+    x.fillStyle = '#8c5428';
+    x.fillRect(3, 1, 42, 3);
+    x.fillRect(3, 28, 42, 3);
+    for (const px of posts) {
+      x.fillStyle = '#2c180c'; x.fillRect(px, 0, 6, 7); x.fillRect(px, 25, 6, 7);
+      x.fillStyle = '#d49358'; x.fillRect(px + 1, 1, 4, 5); x.fillRect(px + 1, 26, 4, 5);
+    }
+    return c;
+  }
+  SPR.bridge = bakeBridge();
+
+  // 9. Casa del Villaggio con tetto rosso (4x3 tiles = 64x48 pixel base)
+  function bakeHouse(nightLights = false) {
+    const [c, x] = createCanvas(64, 48);
+    // Camino
+    x.fillStyle = '#1e293b'; x.fillRect(10, 1, 7, 10);
+    x.fillStyle = '#94a3b8'; x.fillRect(11, 2, 5, 8);
+    x.fillStyle = '#475569'; x.fillRect(12, 3, 3, 2);
+
+    // Tetto rosso a tegole
+    x.fillStyle = '#2c1212'; x.fillRect(3, 6, 58, 20);
+    x.fillStyle = '#d63031'; x.fillRect(4, 7, 56, 18);
+    x.fillStyle = '#ff7675'; x.fillRect(4, 7, 56, 2);
+    // Righe tegole
+    x.fillStyle = '#9b1c1c';
+    for (let ry = 10; ry <= 22; ry += 4) {
+      x.fillRect(4, ry, 56, 1);
+      for (let rx = (ry % 8 === 2 ? 6 : 9); rx < 58; rx += 6) {
+        x.fillRect(rx, ry - 3, 1, 3);
+      }
+    }
+    // Abbaino centrale sul tetto
+    x.fillStyle = '#2c180c'; x.fillRect(28, 14, 8, 10);
+    x.fillStyle = '#d49358'; x.fillRect(29, 15, 6, 8);
+    x.fillStyle = nightLights ? '#fef08a' : '#38bdf8'; x.fillRect(30, 17, 4, 4);
+
+    // Muri in pietra e travi di legno
+    x.fillStyle = '#1e293b'; x.fillRect(5, 25, 54, 22);
+    x.fillStyle = '#94a3b8'; x.fillRect(6, 26, 52, 20);
+    // Mattoncini muro
+    x.fillStyle = '#64748b';
+    for (let wy = 28; wy < 45; wy += 4) {
+      x.fillRect(6, wy, 52, 1);
+    }
+    // Travi verticali e orizzontali in legno
+    x.fillStyle = '#784824';
+    x.fillRect(6, 26, 3, 20);
+    x.fillRect(55, 26, 3, 20);
+    x.fillRect(23, 26, 2, 20);
+    x.fillRect(39, 26, 2, 20);
+    x.fillRect(6, 34, 52, 2);
+
+    // Porta centrale con arco e fiori
+    x.fillStyle = '#2c180c'; x.fillRect(26, 31, 12, 16);
+    x.fillStyle = '#b0723c'; x.fillRect(27, 32, 10, 15);
+    x.fillStyle = '#d49358'; x.fillRect(28, 33, 8, 13);
+    x.fillStyle = '#facc15'; x.fillRect(34, 40, 2, 2); // maniglia
+    // Ghirlanda fiori sopra la porta
+    x.fillStyle = '#22c55e'; x.fillRect(27, 29, 10, 3);
+    x.fillStyle = '#ffffff'; x.fillRect(28, 29, 2, 2); x.fillRect(34, 29, 2, 2);
+    x.fillStyle = '#facc15'; x.fillRect(31, 29, 2, 2);
+
+    // Finestre sinistra e destra
+    const winColor = nightLights ? '#fef08a' : '#38bdf8';
+    const winShade = nightLights ? '#f59e0b' : '#0284c7';
+    for (const wx of [11, 45]) {
+      x.fillStyle = '#2c180c'; x.fillRect(wx, 36, 8, 8);
+      x.fillStyle = winColor; x.fillRect(wx + 1, 37, 6, 6);
+      x.fillStyle = winShade; x.fillRect(wx + 1, 41, 6, 2);
+      x.fillStyle = '#784824'; x.fillRect(wx + 3, 37, 2, 6); x.fillRect(wx + 1, 39, 6, 2);
+    }
+    return c;
+  }
+  SPR.houseDay = bakeHouse(false);
+  SPR.houseNight = bakeHouse(true);
+
+  // 10. Pollaio (2x2 tiles = 32x32 pixel base)
+  function bakeCoop() {
+    const [c, x] = createCanvas(32, 32);
+    // Tetto legno
+    x.fillStyle = '#2c180c'; x.fillRect(4, 2, 24, 14);
+    x.fillStyle = '#c88448'; x.fillRect(5, 3, 22, 12);
+    x.fillStyle = '#9c5c2c';
+    for (let px = 8; px < 26; px += 4) x.fillRect(px, 3, 1, 12);
+    // Corpo pollaio
+    x.fillStyle = '#2c180c'; x.fillRect(6, 15, 20, 13);
+    x.fillStyle = '#b0723c'; x.fillRect(7, 16, 18, 11);
+    // Ingresso galline
+    x.fillStyle = '#1c1008'; x.fillRect(13, 19, 6, 8);
+    // Rampa
+    x.fillStyle = '#d49358'; x.fillRect(13, 27, 6, 4);
+    return c;
+  }
+  SPR.coop = bakeCoop();
+
+  // 11. Galline (Bianca e Marrone) + Uovo
+  SPR.chickenWhite = bakeGrid(
+    { o: '#1e293b', w: '#ffffff', g: '#e2e8f0', r: '#ef4444', y: '#f59e0b' },
+    [
+      '................','................','......rr........','.....owwo.......',
+      '....owwwwo......','...yowwwwo......','....owwwwwo.....','...owwwwwwwwo...',
+      '..owwwgggwwwwo..','..owwwwwwwwwwo..','...owwwwwwwwo...',
+      '....oooooooo....','.....y....y.....','....yy....yy....','................','................'
+    ]
+  );
+
+  SPR.chickenBrown = bakeGrid(
+    { o: '#1e293b', w: '#b45309', g: '#92400e', r: '#ef4444', y: '#f59e0b' },
+    [
+      '................','................','......rr........','.....owwo.......',
+      '....owwwwo......','...yowwwwo......','....owwwwwo.....','...owwwwwwwwo...',
+      '..owwwgggwwwwo..','..owwwwwwwwwwo..','...owwwwwwwwo...',
+      '....oooooooo....','.....y....y.....','....yy....yy....','................','................'
+    ]
+  );
+
+  SPR.egg = bakeGrid(
+    { o: '#334155', w: '#ffffff', s: '#fef3c7' },
+    [
+      '................','................','................','......oooo......',
+      '.....owwwwo.....','....owwwwwwo....','....owwwwwso....','....owwwwsso....',
+      '.....osssso.....','......oooo......','................','................',
       '................','................','................','................'
     ]
   );
-  SPRITES.crop2 = bakePixelArt(
-    { o: '#1a3a1a', m: '#16a34a', l: '#4ade80', y: '#fde047' },
-    [
-      '................','................','....ooo....ooo..','...olylo..olylo.',
-      '...ommmo..ommmo.','....ooo....ooo..','................','...ooo....ooo...',
-      '..olylo..olylo..','..ommmo..ommmo..','...ooo....ooo...','................',
-      '................','................','................','................'
-    ]
-  );
-  SPRITES.crop3 = bakePixelArt(
-    { o: '#271a0c', m: '#16a34a', p: '#f97316', h: '#fdba74' },
-    [
-      '................','......oooo......','.....ommmmo.....','....ooppppoo....',
-      '...ophppppppo...','...ophppppppo...','...oppppppppo...','....ooppppoo....',
-      '......oooo......','................','................','................',
-      '................','................','................','................'
-    ]
-  );
 
-  // 8. Steccato & Falò (2 frame)
-  SPRITES.fence = bakePixelArt(
-    { o: '#2c180c', l: '#c88448', m: '#9c5c2c', d: '#6c3c18' },
-    [
-      '................','................','...ooo....ooo...',
-      '..olllo..olllo..','..ommmo..ommmo..','ooolllooooollloo',
-      'ollllllllllllllo','ommmmmmmmmmmmmmo','ooddddoooooddddo',
-      '..ommmo..ommmo..','..ommmo..ommmo..','..oddmo..oddmo..',
-      '...ooo....ooo...','................','................','................'
-    ]
-  );
+  // 12. Colture, Falò e Nemico
+  SPR.crop0 = bakeGrid({ o: '#1a3a1a', l: '#84cc16' }, [
+    '................','................','................','................','................',
+    '......oo..oo....','.....ollo.ollo..','......oo...oo...','................','................',
+    '......oo..oo....','.....ollo.ollo..','......oo...oo...','................','................','................'
+  ]);
+  SPR.crop1 = bakeGrid({ o: '#1a3a1a', m: '#22c55e', l: '#84cc16' }, [
+    '................','................','................','.....oo....oo...','....ollo..ollo..',
+    '....ommo..ommo..','.....oo....oo...','................','....oo....oo....','...ollo..ollo...',
+    '...ommo..ommo...','....oo....oo....','................','................','................','................'
+  ]);
+  SPR.crop2 = bakeGrid({ o: '#1a3a1a', m: '#16a34a', l: '#4ade80', y: '#fde047' }, [
+    '................','................','....ooo....ooo..','...olylo..olylo.','...ommmo..ommmo.',
+    '....ooo....ooo..','................','...ooo....ooo...','..olylo..olylo..','..ommmo..ommmo..',
+    '...ooo....ooo...','................','................','................','................','................'
+  ]);
+  SPR.crop3 = bakeGrid({ o: '#271a0c', m: '#16a34a', p: '#f97316', h: '#fdba74' }, [
+    '................','......oooo......','.....ommmmo.....','....ooppppoo....','...ophppppppo...',
+    '...ophppppppo...','...oppppppppo...','....ooppppoo....','......oooo......','................',
+    '................','................','................','................','................','................'
+  ]);
 
-  SPRITES.campfire1 = bakePixelArt(
-    { o: '#1c1917', s: '#78716c', w: '#78350f', r: '#ef4444', a: '#f97316', y: '#fde047' },
-    [
-      '................','.......oo.......','......orao......','.....orayao.....',
-      '.....orayao.....','....orayyyao....','....ooraayoo....','...oowwoowwoo...',
-      '..oossowwossoo..','.ossssoooosssso.','.ossssoooosssso.','..oooooooooooo..',
-      '................','................','................','................'
-    ]
-  );
+  SPR.campfire1 = bakeGrid({ o: '#1c1917', s: '#78716c', w: '#78350f', r: '#ef4444', a: '#f97316', y: '#fde047' }, [
+    '................','.......oo.......','......orao......','.....orayao.....','.....orayao.....',
+    '....orayyyao....','....ooraayoo....','...oowwoowwoo...','..oossowwossoo..','.ossssoooosssso.',
+    '.ossssoooosssso.','..oooooooooooo..','................','................','................','................'
+  ]);
+  SPR.campfire2 = bakeGrid({ o: '#1c1917', s: '#78716c', w: '#78350f', r: '#ef4444', a: '#f97316', y: '#fde047' }, [
+    '........oo......','.......orao.....','......orayao....','.....orayyyao...','....orayyyrao...',
+    '.....oraayao....','.....oorraoo....','...oowwoowwoo...','..oossowwossoo..','.ossssoooosssso.',
+    '.ossssoooosssso.','..oooooooooooo..','................','................','................','................'
+  ]);
 
-  SPRITES.campfire2 = bakePixelArt(
-    { o: '#1c1917', s: '#78716c', w: '#78350f', r: '#ef4444', a: '#f97316', y: '#fde047' },
-    [
-      '........oo......','.......orao.....','......orayao....','.....orayyyao...',
-      '....orayyyrao...','.....oraayao....','.....oorraoo....','...oowwoowwoo...',
-      '..oossowwossoo..','.ossssoooosssso.','.ossssoooosssso.','..oooooooooooo..',
-      '................','................','................','................'
-    ]
-  );
+  SPR.enemy = bakeGrid({ o: '#090d16', p: '#312e81', l: '#4f46e5', e: '#ef4444', w: '#fecaca' }, [
+    '....oooooooo....','..ooppllllppoo..','.oppllllllllppo.','.opllllllllllpo.','opllllllllllllpo',
+    'oplllewllwelllpo','opllleellleellpo','oppllllllllllppo','opppllllllllpppo','.oppppllllppppo.',
+    '.ooppppppppppoo.','..oooppppppooo..','...oo.oooo.oo...','................','................','................'
+  ]);
 
-  // 9. Allenatore / Contadino Pixel Art (16x20)
-  const charPalette = {
-    o: '#141820', // contorno nero
-    r: '#e63946', // cappellino rosso stile Pokémon
-    w: '#ffffff', // visiera/dettagli bianchi
-    h: '#3d2516', // capelli
-    s: '#f4c095', // pelle
-    b: '#2563eb', // giacca blu
-    c: '#60a5fa', // riflesso giacca
-    p: '#1e293b', // pantaloni
-    k: '#dc2626'  // scarpe
+  // 13. Personaggio Pixel Art RPG
+  const charPal = {
+    o: '#141820', r: '#e63946', w: '#ffffff', h: '#3d2516',
+    s: '#f4c095', b: '#2563eb', c: '#60a5fa', p: '#1e293b', k: '#dc2626'
   };
-
-  SPRITES.playerDown0 = bakePixelArt(charPalette, [
-    '....oooooooo....',
-    '...orrrrrrrro...',
-    '..orrrwwwwrrro..',
-    '..orrrrrrrrrro..',
-    '..ohhhhhhhhhho..',
-    '..ohssssssssho..',
-    '..ohsossossso...',
-    '...osssssssso...',
-    '....oooooooo....',
-    '...obbbbbbbbo...',
-    '..osbcbbbbcbso..',
-    '..osbbbbbbbbso..',
-    '..osbbbbbbbbs...',
-    '...oppppppppo...',
-    '....opp..ppo....',
-    '....opp..ppo....',
-    '....okk..kko....',
-    '....ooo..ooo....',
-    '................',
-    '................'
+  SPR.pDown0 = bakeGrid(charPal, [
+    '....oooooooo....','...orrrrrrrro...','..orrrwwwwrrro..','..orrrrrrrrrro..',
+    '..ohhhhhhhhhho..','..ohssssssssho..','..ohsossossso...','...osssssssso...',
+    '....oooooooo....','...obbbbbbbbo...','..osbcbbbbcbso..','..osbbbbbbbbso..',
+    '..osbbbbbbbbs...','...oppppppppo...','....opp..ppo....','....opp..ppo....',
+    '....okk..kko....','....ooo..ooo....','................','................'
   ]);
-
-  SPRITES.playerDown1 = bakePixelArt(charPalette, [
-    '....oooooooo....',
-    '...orrrrrrrro...',
-    '..orrrwwwwrrro..',
-    '..orrrrrrrrrro..',
-    '..ohhhhhhhhhho..',
-    '..ohssssssssho..',
-    '..ohsossossso...',
-    '...osssssssso...',
-    '....oooooooo....',
-    '...obbbbbbbbo...',
-    '..osbcbbbbcbso..',
-    '..osbbbbbbbbso..',
-    '...oppppppppo...',
-    '....opp..ppo....',
-    '....okk..ppo....',
-    '....ooo..kko....',
-    '.........ooo....',
-    '................',
-    '................',
-    '................'
+  SPR.pDown1 = bakeGrid(charPal, [
+    '....oooooooo....','...orrrrrrrro...','..orrrwwwwrrro..','..orrrrrrrrrro..',
+    '..ohhhhhhhhhho..','..ohssssssssho..','..ohsossossso...','...osssssssso...',
+    '....oooooooo....','...obbbbbbbbo...','..osbcbbbbcbso..','..osbbbbbbbbso..',
+    '...oppppppppo...','....opp..ppo....','....okk..ppo....','....ooo..kko....',
+    '.........ooo....','................','................','................'
   ]);
-
-  SPRITES.playerUp0 = bakePixelArt(charPalette, [
-    '....oooooooo....',
-    '...orrrrrrrro...',
-    '..orrrrrrrrrro..',
-    '..orrrrrrrrrro..',
-    '..ohhhhhhhhhho..',
-    '..ohhhhhhhhhho..',
-    '..ohhhhhhhhhho..',
-    '...ohhhhhhhho...',
-    '....oooooooo....',
-    '...obbbbbbbbo...',
-    '..osbbbbbbbbso..',
-    '..osbbbbbbbbso..',
-    '..osbbbbbbbbso..',
-    '...oppppppppo...',
-    '....opp..ppo....',
-    '....opp..ppo....',
-    '....okk..kko....',
-    '....ooo..ooo....',
-    '................',
-    '................'
+  SPR.pUp0 = bakeGrid(charPal, [
+    '....oooooooo....','...orrrrrrrro...','..orrrrrrrrrro..','..orrrrrrrrrro..',
+    '..ohhhhhhhhhho..','..ohhhhhhhhhho..','..ohhhhhhhhhho..','...ohhhhhhhho...',
+    '....oooooooo....','...obbbbbbbbo...','..osbbbbbbbbso..','..osbbbbbbbbso..',
+    '..osbbbbbbbbso..','...oppppppppo...','....opp..ppo....','....opp..ppo....',
+    '....okk..kko....','....ooo..ooo....','................','................'
   ]);
-
-  SPRITES.playerSide0 = bakePixelArt(charPalette, [
-    '....oooooooo....',
-    '...orrrrrrrro...',
-    '..orrrrrrwwwwo..',
-    '..orrrrrrrrrro..',
-    '...ohhhhhhhho...',
-    '...ohssssssho...',
-    '...ohsssssoso...',
-    '....osssssso....',
-    '.....oooooo.....',
-    '....obbbbbbo....',
-    '....obbcbbso....',
-    '....obbbbbso....',
-    '....oppppppo....',
-    '.....oppppo.....',
-    '.....oppppo.....',
-    '.....okkkko.....',
-    '.....oooooo.....',
-    '................',
-    '................',
-    '................'
+  SPR.pSide0 = bakeGrid(charPal, [
+    '....oooooooo....','...orrrrrrrro...','..orrrrrrwwwwo..','..orrrrrrrrrro..',
+    '...ohhhhhhhho...','...ohssssssho...','...ohsssssoso...','....osssssso....',
+    '.....oooooo.....','....obbbbbbo....','....obbcbbso....','....obbbbbso....',
+    '....oppppppo....','.....oppppo.....','.....oppppo.....','.....okkkko.....',
+    '.....oooooo.....','................','................','................'
   ]);
-
-  // 10. Ombra Notturna Pixel Art
-  SPRITES.enemy = bakePixelArt(
-    { o: '#090d16', p: '#312e81', l: '#4f46e5', e: '#ef4444', w: '#fecaca' },
-    [
-      '....oooooooo....',
-      '..ooppllllppoo..',
-      '.oppllllllllppo.',
-      '.opllllllllllpo.',
-      'opllllllllllllpo',
-      'oplllewllwelllpo',
-      'opllleellleellpo',
-      'oppllllllllllppo',
-      'opppllllllllpppo',
-      '.oppppllllppppo.',
-      '.ooppppppppppoo.',
-      '..oooppppppooo..',
-      '...oo.oooo.oo...',
-      '................',
-      '................',
-      '................'
-    ]
-  );
 
   // =========================================================
-  // LOGICA DI GIOCO
+  // COSTRUZIONE DEL VILLAGGIO & LOGICA DI GIOCO
   // =========================================================
+  // Terreni: 0 = erba, 1 = acqua, 2 = terra arata asciutta, 3 = terra arata bagnata, 4 = sentiero pietra, 5 = ponte legno
   let map = [];
   let flowerMap = [];
   let objects = [];
+  let chickens = [];
   let enemies = [];
   let floatingTexts = [];
   let particles = [];
@@ -810,7 +778,7 @@
   };
 
   const player = {
-    x: 480,
+    x: 408, // Davanti alla casa sul sentiero
     y: 264,
     speed: 2.8,
     hp: 100,
@@ -847,7 +815,7 @@
         toolLevel: player.toolLevel
       };
       localStorage.setItem('farmworld_users', JSON.stringify(db));
-      if (manual) showDialog('💾 Partita salvata sul tuo profilo allenatore!');
+      if (manual) showDialog('💾 Partita salvata sul tuo profilo!');
     }
   }
 
@@ -856,7 +824,7 @@
     document.getElementById('dialog-text').textContent = msg;
     box.style.opacity = 1;
     clearTimeout(dialogTimeout);
-    dialogTimeout = setTimeout(() => { box.style.opacity = 0; }, 2500);
+    dialogTimeout = setTimeout(() => { box.style.opacity = 0; }, 2600);
   }
 
   function addFloatingText(x, y, text, color = '#fff') {
@@ -870,15 +838,16 @@
         vx: (Math.random() - 0.5) * 3,
         vy: -Math.random() * 2.5 - 0.5,
         color,
-        life: 25 + Math.random() * 15
+        life: 24 + Math.random() * 12
       });
     }
   }
 
-  function initWorld() {
+  function initVillage() {
     map = [];
     flowerMap = [];
     objects = [];
+    chickens = [];
     enemies = [];
     floatingTexts = [];
     particles = [];
@@ -887,34 +856,97 @@
       const row = [];
       const fRow = [];
       for (let c = 0; c < COLS; c++) {
-        // Laghetto stile Percorso Pokémon in basso a destra
-        if (c >= 15 && c <= 18 && r >= 7 && r <= 9) {
+        // Fiume sinuoso a destra (colonne 13-15)
+        if ((r <= 3 && c >= 14 && c <= 16) ||
+            (r >= 4 && r <= 7 && c >= 13 && c <= 15) ||
+            (r >= 8 && c >= 14 && c <= 16)) {
           row.push(1);
         } else {
           row.push(0);
         }
-        fRow.push(Math.random() < 0.22);
+        fRow.push(Math.random() < 0.25);
       }
       map.push(row);
       flowerMap.push(fRow);
     }
 
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        if (map[r][c] === 1) continue;
-        // Area centrale libera attorno allo spawn
-        if (Math.abs(c - 10) <= 2 && Math.abs(r - 5) <= 2) continue;
-
-        const rand = Math.random();
-        if (rand < 0.14) objects.push({ gx: c, gy: r, type: 'tree', hp: 3 });
-        else if (rand < 0.21) objects.push({ gx: c, gy: r, type: 'rock', hp: 3 });
-        else if (rand < 0.27) objects.push({ gx: c, gy: r, type: 'berry', ripe: true, timer: 0 });
+    // Ponte in legno sul fiume (righe 5-6, colonne 13-15)
+    for (let r = 5; r <= 6; r++) {
+      for (let c = 13; c <= 15; c++) {
+        map[r][c] = 5;
       }
     }
+
+    // Sentiero in pietra dalla casa fino al ponte e verso sud
+    const pathCoords = [
+      [8, 4], [8, 5], [8, 6], [8, 7], [8, 8], [8, 9],
+      [9, 5], [10, 5], [11, 5], [12, 5],
+      [16, 5], [17, 5], [18, 5],
+      [4, 5], [5, 5], [6, 5], [7, 5]
+    ];
+    for (const [c, r] of pathCoords) {
+      if (map[r][c] === 0) map[r][c] = 4;
+    }
+
+    // Terreno già zappato pronto per coltivare in basso a sinistra
+    for (let r = 7; r <= 9; r++) {
+      for (let c = 2; c <= 4; c++) {
+        map[r][c] = 2;
+      }
+    }
+
+    // Casa principale del villaggio (occupa colonne 6..9, righe 1..3)
+    objects.push({ gx: 6, gy: 1, w: 4, h: 3, type: 'house' });
+
+    // Pollaio (colonne 1..2, righe 1..2)
+    objects.push({ gx: 1, gy: 1, w: 2, h: 2, type: 'coop' });
+
+    // Staccionate attorno all'orto e al pollaio
+    const fences = [
+      [1, 4], [2, 4], [3, 4],
+      [1, 6], [5, 7], [5, 8], [5, 9]
+    ];
+    for (const [c, r] of fences) {
+      objects.push({ gx: c, gy: r, type: 'fence', hp: 5 });
+    }
+
+    // Lampioni del villaggio
+    objects.push({ gx: 7, gy: 5, type: 'lamp' });
+    objects.push({ gx: 17, gy: 6, type: 'lamp' });
+
+    // Alberi fioriti e alberi alti stile villaggio
+    const blossomTrees = [
+      [4, 2], [11, 2], [2, 5], [10, 8], [18, 2], [18, 8]
+    ];
+    for (const [c, r] of blossomTrees) {
+      objects.push({ gx: c, gy: r, type: 'treeBlossom', hp: 3 });
+    }
+
+    const tallTrees = [
+      [11, 6], [17, 3], [19, 6], [12, 9]
+    ];
+    for (const [c, r] of tallTrees) {
+      objects.push({ gx: c, gy: r, type: 'treeTall', hp: 3 });
+    }
+
+    // Rocce e cespugli di bacche per risorse
+    const rocks = [[0, 8], [0, 9], [19, 1], [19, 9]];
+    for (const [c, r] of rocks) {
+      objects.push({ gx: c, gy: r, type: 'rock', hp: 3 });
+    }
+
+    const bushes = [[4, 3], [10, 3], [17, 8], [6, 9]];
+    for (const [c, r] of bushes) {
+      objects.push({ gx: c, gy: r, type: 'berry', ripe: true, timer: 0 });
+    }
+
+    // Due galline vicino al pollaio che depongono uova
+    chickens.push({ x: 115, y: 155, homeX: 115, homeY: 165, color: 'white', dir: 1, timer: 60, eggTimer: 500 });
+    chickens.push({ x: 155, y: 170, homeX: 145, homeY: 170, color: 'brown', dir: -1, timer: 90, eggTimer: 850 });
   }
 
   function resetGame() {
-    player.x = 480;
+    player.x = 408;
     player.y = 264;
     player.hp = 100;
     player.hunger = 100;
@@ -931,7 +963,7 @@
     saveProgress(false);
     document.getElementById('gameover-overlay').style.display = 'none';
     selectTool(0);
-    initWorld();
+    initVillage();
   }
 
   function selectTool(index) {
@@ -943,7 +975,7 @@
   }
 
   function eatFood() {
-    if (player.food <= 0) return showDialog('Non hai bacche o cibo nello zaino!');
+    if (player.food <= 0) return showDialog('Non hai cibo! Raccogli uova, bacche o ortaggi.');
     player.food--;
     player.hunger = Math.min(100, player.hunger + 30);
     player.hp = Math.min(100, player.hp + 20);
@@ -952,41 +984,49 @@
   }
 
   function getObjAt(gx, gy) {
-    return objects.find(o => o.gx === gx && o.gy === gy);
+    return objects.find(o => {
+      const w = o.w || 1;
+      const h = o.h || 1;
+      return gx >= o.gx && gx < o.gx + w && gy >= o.gy && gy < o.gy + h;
+    });
   }
 
   function isSolidAt(px, py) {
     const gx = Math.floor(px / TILE);
     const gy = Math.floor(py / TILE);
     if (gx < 0 || gx >= COLS || gy < 0 || gy >= ROWS) return true;
+    // Acqua è solida (ma il ponte type 5 è calpestabile!)
     if (map[gy][gx] === 1) return true;
     const obj = getObjAt(gx, gy);
-    return obj && (obj.type === 'tree' || obj.type === 'rock' || obj.type === 'fence');
+    if (!obj) return false;
+    return ['house', 'coop', 'treeBlossom', 'treeTall', 'rock', 'fence', 'lamp'].includes(obj.type);
   }
 
   function craftCampfire() {
-    if (player.wood < 5 || player.stone < 3) return showDialog('Servono 5 Legno e 3 Pietra per costruire un Falò!');
+    if (player.wood < 5 || player.stone < 3) return showDialog('Servono 5 Legno e 3 Pietra per il Falò!');
     const gx = Math.floor(player.x / TILE);
     const gy = Math.floor(player.y / TILE);
-    if (getObjAt(gx, gy) || map[gy][gx] === 1) return showDialog('Spostati su un prato libero per accendere il Falò.');
+    if (getObjAt(gx, gy) || map[gy][gx] === 1 || map[gy][gx] === 5) {
+      return showDialog('Spostati su un prato libero per accendere il Falò.');
+    }
     player.wood -= 5;
     player.stone -= 3;
     objects.push({ gx, gy, type: 'campfire', fuel: 3600 });
-    showDialog('Hai acceso un Falò! La sua luce tiene lontane le ombre.');
+    showDialog('Hai acceso un Falò! Ti protegge dal buio della notte.');
   }
 
   function craftFence() {
-    if (player.wood < 3) return showDialog('Servono 3 Legno per costruire uno Steccato!');
+    if (player.wood < 3) return showDialog('Servono 3 Legno per uno Steccato!');
     const gx = mouse.gx >= 0 ? mouse.gx : Math.floor(player.x / TILE);
     const gy = mouse.gy >= 0 ? mouse.gy : Math.floor(player.y / TILE);
     const dist = Math.hypot((gx + 0.5) * TILE - player.x, (gy + 0.5) * TILE - player.y);
-    if (dist > 95 || getObjAt(gx, gy) || map[gy][gx] === 1) return showDialog('Punta una casella vicina libera per lo Steccato.');
+    if (dist > 95 || getObjAt(gx, gy) || map[gy][gx] === 1) return showDialog('Punta una casella libera vicina.');
     player.wood -= 3;
     objects.push({ gx, gy, type: 'fence', hp: 5 });
   }
 
   function upgradeTool() {
-    if (player.toolLevel >= 2) return showDialog('I tuoi attrezzi sono già potenziati al massimo!');
+    if (player.toolLevel >= 2) return showDialog('Attrezzi già potenziati al massimo!');
     if (player.wood < 10 || player.stone < 8) return showDialog('Servono 10 Legno e 8 Pietra per potenziare!');
     player.wood -= 10;
     player.stone -= 8;
@@ -1006,6 +1046,7 @@
     if (isGameOver) return;
     player.swingTimer = 12;
 
+    // Attacco nemici notturni
     for (let i = enemies.length - 1; i >= 0; i--) {
       const en = enemies[i];
       if (Math.hypot(en.x - mouse.x, en.y - mouse.y) < 38 &&
@@ -1016,7 +1057,7 @@
         if (en.hp <= 0) {
           enemies.splice(i, 1);
           player.food++;
-          addFloatingText(en.x, en.y, '+1 Bacca', '#4ade80');
+          addFloatingText(en.x, en.y, '+1 Cibo', '#4ade80');
         }
         return;
       }
@@ -1028,28 +1069,34 @@
 
     const tileCenterX = (gx + 0.5) * TILE;
     const tileCenterY = (gy + 0.5) * TILE;
-    if (Math.hypot(tileCenterX - player.x, tileCenterY - player.y) > 95) {
+    if (Math.hypot(tileCenterX - player.x, tileCenterY - player.y) > 98) {
       return showDialog('È troppo lontano! Avvicinati di più.');
     }
 
     const obj = getObjAt(gx, gy);
     const tileType = map[gy][gx];
 
+    // Interazione con porta di casa (riposo)
+    if (obj && obj.type === 'house') {
+      player.energy = Math.min(100, player.energy + 30);
+      return showDialog('🏡 Casa tua: ti sei riposato un po\' (+30 Energia).');
+    }
+
     if (player.tool === 0) {
-      if (obj && obj.type === 'tree') {
-        if (player.energy < 4) return showDialog('Sei troppo stanco! Mangia una bacca.');
+      if (obj && (obj.type === 'treeBlossom' || obj.type === 'treeTall')) {
+        if (player.energy < 4) return showDialog('Sei troppo stanco! Mangia qualcosa.');
         player.energy -= 4;
         obj.hp -= player.toolLevel;
-        spawnParticles(tileCenterX, tileCenterY - 12, '#4ade80', 7);
+        spawnParticles(tileCenterX, tileCenterY - 12, '#82cc64', 7);
         if (obj.hp <= 0) {
           objects = objects.filter(o => o !== obj);
           const gain = 2 + player.toolLevel;
           player.wood += gain;
-          if (Math.random() < 0.45) player.seeds++;
+          if (Math.random() < 0.5) player.seeds++;
           addFloatingText(tileCenterX, tileCenterY, `+${gain} Legno`, '#bef264');
         }
       } else if (obj && obj.type === 'rock') {
-        if (player.energy < 5) return showDialog('Sei troppo stanco! Mangia una bacca.');
+        if (player.energy < 5) return showDialog('Sei troppo stanco! Mangia qualcosa.');
         player.energy -= 5;
         obj.hp -= player.toolLevel;
         spawnParticles(tileCenterX, tileCenterY, '#cbd5e1', 7);
@@ -1061,10 +1108,14 @@
         }
       } else if (obj && obj.type === 'berry' && obj.ripe) {
         obj.ripe = false;
-        obj.timer = 1200;
+        obj.timer = 1100;
         player.food += 2;
         spawnParticles(tileCenterX, tileCenterY, '#ef4444', 6);
         addFloatingText(tileCenterX, tileCenterY, '+2 Bacche', '#fda4af');
+      } else if (obj && obj.type === 'egg') {
+        objects = objects.filter(o => o !== obj);
+        player.food += 2;
+        addFloatingText(tileCenterX, tileCenterY, '+2 Uova Fresche', '#fef08a');
       } else if (obj && obj.type === 'crop' && obj.stage >= 3) {
         objects = objects.filter(o => o !== obj);
         map[gy][gx] = 2;
@@ -1074,7 +1125,7 @@
         addFloatingText(tileCenterX, tileCenterY, '+3 Raccolto +2 Semi', '#4ade80');
       }
     } else if (player.tool === 1 && tileType === 0 && !obj) {
-      if (player.energy < 3) return showDialog('Sei troppo stanco! Mangia una bacca.');
+      if (player.energy < 3) return showDialog('Sei troppo stanco! Mangia qualcosa.');
       player.energy -= 3;
       map[gy][gx] = 2;
       spawnParticles(tileCenterX, tileCenterY, '#a86c3c', 5);
@@ -1128,21 +1179,48 @@
 
     if (player.swingTimer > 0) player.swingTimer--;
 
+    // Galline del pollaio che si muovono e depongono uova
+    for (const ch of chickens) {
+      ch.timer--;
+      if (ch.timer <= 0) {
+        ch.timer = 50 + Math.floor(Math.random() * 70);
+        ch.vx = (Math.random() - 0.5) * 0.9;
+        ch.vy = (Math.random() - 0.5) * 0.9;
+        if (ch.vx > 0.1) ch.dir = 1;
+        if (ch.vx < -0.1) ch.dir = -1;
+      }
+      const nx = ch.x + (ch.vx || 0);
+      const ny = ch.y + (ch.vy || 0);
+      if (Math.hypot(nx - ch.homeX, ny - ch.homeY) < 42 && !isSolidAt(nx, ny)) {
+        ch.x = nx;
+        ch.y = ny;
+      }
+      ch.eggTimer--;
+      if (ch.eggTimer <= 0) {
+        ch.eggTimer = 1400;
+        const egx = Math.floor(ch.x / TILE);
+        const egy = Math.floor(ch.y / TILE);
+        if (!getObjAt(egx, egy) && map[egy][egx] === 0) {
+          objects.push({ gx: egx, gy: egy, type: 'egg' });
+        }
+      }
+    }
+
     gameTime++;
     if (gameTime >= DAY_LENGTH) {
       gameTime = 0;
       dayCount++;
       enemies = [];
       saveProgress(false);
-      showDialog(`☀️ È spuntato il Giorno ${dayCount}! Partita salvata.`);
+      showDialog(`☀️ Giorno ${dayCount}! Partita salvata automaticamente.`);
     }
     const wasNight = isNight;
     isNight = gameTime > DAY_LENGTH * 0.65;
-    if (!wasNight && isNight) showDialog('🌙 Cala la notte! Resta vicino a un Falò!');
+    if (!wasNight && isNight) showDialog('🌙 Cala la notte sul villaggio! Accendi un Falò!');
 
     if (isNight && enemies.length < 2 + dayCount && Math.random() < 0.012) spawnNightEnemy();
 
-    player.hunger = Math.max(0, player.hunger - 0.011);
+    player.hunger = Math.max(0, player.hunger - 0.01);
     if (player.hunger === 0) player.hp = Math.max(0, player.hp - 0.05);
     else if (player.hunger > 70 && player.hp < 100) player.hp = Math.min(100, player.hp + 0.012);
     player.energy = Math.min(100, player.energy + 0.025);
@@ -1201,7 +1279,6 @@
       floatingTexts[i].y -= 0.45;
       if (--floatingTexts[i].life <= 0) floatingTexts.splice(i, 1);
     }
-
     for (let i = particles.length - 1; i >= 0; i--) {
       particles[i].x += particles[i].vx;
       particles[i].y += particles[i].vy;
@@ -1225,10 +1302,9 @@
   }
 
   function drawPlayerSprite() {
-    // Ombra ovale stile Pokémon
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
     ctx.beginPath();
-    ctx.ellipse(player.x, player.y + 16, 14, 6, 0, 0, Math.PI * 2);
+    ctx.ellipse(player.x, player.y + 16, 13, 6, 0, 0, Math.PI * 2);
     ctx.fill();
 
     const step = Math.floor(player.walkTick / 10) % 2 === 1;
@@ -1242,23 +1318,21 @@
       if (step) {
         ctx.translate(player.x, 0);
         ctx.scale(-1, 1);
-        ctx.drawImage(SPRITES.playerUp0, -w / 2, drawY, w, h);
+        ctx.drawImage(SPR.pUp0, -w / 2, drawY, w, h);
       } else {
-        ctx.drawImage(SPRITES.playerUp0, drawX, drawY, w, h);
+        ctx.drawImage(SPR.pUp0, drawX, drawY, w, h);
       }
     } else if (player.dir === 'right') {
-      ctx.drawImage(SPRITES.playerSide0, drawX, drawY - (step ? 2 : 0), w, h);
+      ctx.drawImage(SPR.pSide0, drawX, drawY - (step ? 2 : 0), w, h);
     } else if (player.dir === 'left') {
       ctx.translate(player.x, 0);
       ctx.scale(-1, 1);
-      ctx.drawImage(SPRITES.playerSide0, -w / 2, drawY - (step ? 2 : 0), w, h);
+      ctx.drawImage(SPR.pSide0, -w / 2, drawY - (step ? 2 : 0), w, h);
     } else {
-      const spr = step ? SPRITES.playerDown1 : SPRITES.playerDown0;
-      ctx.drawImage(spr, drawX, drawY, w, h);
+      ctx.drawImage(step ? SPR.pDown1 : SPR.pDown0, drawX, drawY, w, h);
     }
     ctx.restore();
 
-    // Targhetta nome allenatore
     ctx.font = 'bold 11px Courier New, monospace';
     const nw = ctx.measureText(playerName).width;
     ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
@@ -1278,62 +1352,98 @@
   }
 
   function draw() {
-    const waterFrame = Math.floor(Date.now() / 450) % 2 === 0 ? SPRITES.water1 : SPRITES.water2;
+    const waterFrame = Math.floor(Date.now() / 420) % 2 === 0 ? SPR.water1 : SPR.water2;
 
-    // 1. Terreno Pixel Art
+    // 1. Disegno Terreni, Acqua, Sentieri e Ponte
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const t = map[r][c];
-        let tileImg = flowerMap[r][c] ? SPRITES.grassFlower : SPRITES.grass1;
-        if (t === 1) tileImg = waterFrame;
-        else if (t === 2) tileImg = SPRITES.soilDry;
-        else if (t === 3) tileImg = SPRITES.soilWet;
-        ctx.drawImage(tileImg, c * TILE, r * TILE, TILE, TILE);
+        if (t === 1) {
+          ctx.drawImage(waterFrame, c * TILE, r * TILE, TILE, TILE);
+        } else if (t === 5) {
+          ctx.drawImage(waterFrame, c * TILE, r * TILE, TILE, TILE);
+        } else if (t === 4) {
+          ctx.drawImage(SPR.pathStone, c * TILE, r * TILE, TILE, TILE);
+        } else if (t === 2) {
+          ctx.drawImage(SPR.soilDry, c * TILE, r * TILE, TILE, TILE);
+        } else if (t === 3) {
+          ctx.drawImage(SPR.soilWet, c * TILE, r * TILE, TILE, TILE);
+        } else {
+          ctx.drawImage(flowerMap[r][c] ? SPR.grassFlower : SPR.grassPlain, c * TILE, r * TILE, TILE, TILE);
+        }
       }
     }
 
-    // 2. Evidenziazione casella selezionata
+    // Ponte di legno intero sopra l'acqua (colonne 13..15, righe 5..6)
+    ctx.drawImage(SPR.bridge, 13 * TILE, 5 * TILE, TILE * 3, TILE * 2);
+
+    // 2. Evidenziazione casella cursore
     if (mouse.gx >= 0 && mouse.gx < COLS && mouse.gy >= 0 && mouse.gy < ROWS) {
       const dist = Math.hypot((mouse.gx + 0.5) * TILE - player.x, (mouse.gy + 0.5) * TILE - player.y);
-      ctx.strokeStyle = dist <= 95 ? 'rgba(255, 255, 255, 0.85)' : 'rgba(239, 68, 68, 0.5)';
+      ctx.strokeStyle = dist <= 98 ? 'rgba(255, 255, 255, 0.85)' : 'rgba(239, 68, 68, 0.5)';
       ctx.lineWidth = 3;
       ctx.strokeRect(mouse.gx * TILE + 2, mouse.gy * TILE + 2, TILE - 4, TILE - 4);
     }
 
-    // 3. Y-Sorting (Profondità 2.5D: cammini dietro le chiome degli alberi!)
+    // 3. Y-Sorting (Profondità 2.5D per edifici, alberi, galline e personaggio)
     const renderList = [];
 
     for (const o of objects) {
       const x = o.gx * TILE;
       const y = o.gy * TILE;
-      if (o.type === 'tree') {
+      if (o.type === 'house') {
+        renderList.push({
+          sortY: y + TILE * 3 - 4,
+          draw: () => ctx.drawImage(isNight ? SPR.houseNight : SPR.houseDay, x, y - 12, TILE * 4, TILE * 3 + 12)
+        });
+      } else if (o.type === 'coop') {
+        renderList.push({
+          sortY: y + TILE * 2 - 4,
+          draw: () => ctx.drawImage(SPR.coop, x, y - 6, TILE * 2, TILE * 2 + 6)
+        });
+      } else if (o.type === 'treeBlossom') {
         renderList.push({
           sortY: y + TILE - 4,
-          draw: () => ctx.drawImage(SPRITES.tree, x - 12, y - 36, 72, 84)
+          draw: () => ctx.drawImage(SPR.treeBlossom, x - 12, y - 24, 72, 66)
+        });
+      } else if (o.type === 'treeTall') {
+        renderList.push({
+          sortY: y + TILE - 4,
+          draw: () => ctx.drawImage(SPR.treeTall, x, y - 24, 48, 66)
         });
       } else if (o.type === 'rock') {
         renderList.push({
           sortY: y + TILE - 6,
-          draw: () => ctx.drawImage(SPRITES.rock, x, y, TILE, TILE)
+          draw: () => ctx.drawImage(SPR.rock, x, y, TILE, TILE)
         });
       } else if (o.type === 'berry') {
         renderList.push({
           sortY: y + TILE - 6,
-          draw: () => ctx.drawImage(o.ripe ? SPRITES.bushRipe : SPRITES.bushEmpty, x, y, TILE, TILE)
+          draw: () => ctx.drawImage(o.ripe ? SPR.bushRipe : SPR.bushEmpty, x, y, TILE, TILE)
+        });
+      } else if (o.type === 'egg') {
+        renderList.push({
+          sortY: y + TILE - 10,
+          draw: () => ctx.drawImage(SPR.egg, x + 6, y + 6, 36, 36)
         });
       } else if (o.type === 'crop') {
-        const cropSprites = [SPRITES.crop0, SPRITES.crop1, SPRITES.crop2, SPRITES.crop3];
+        const crops = [SPR.crop0, SPR.crop1, SPR.crop2, SPR.crop3];
         renderList.push({
           sortY: y + 10,
-          draw: () => ctx.drawImage(cropSprites[o.stage], x, y, TILE, TILE)
+          draw: () => ctx.drawImage(crops[o.stage], x, y, TILE, TILE)
         });
       } else if (o.type === 'fence') {
         renderList.push({
           sortY: y + TILE - 4,
-          draw: () => ctx.drawImage(SPRITES.fence, x, y, TILE, TILE)
+          draw: () => ctx.drawImage(SPR.fence, x, y, TILE, TILE)
+        });
+      } else if (o.type === 'lamp') {
+        renderList.push({
+          sortY: y + TILE - 4,
+          draw: () => ctx.drawImage(SPR.lamp, x, y - 8, TILE, TILE + 8)
         });
       } else if (o.type === 'campfire') {
-        const fireSpr = Math.floor(Date.now() / 180) % 2 === 0 ? SPRITES.campfire1 : SPRITES.campfire2;
+        const fireSpr = Math.floor(Date.now() / 180) % 2 === 0 ? SPR.campfire1 : SPR.campfire2;
         renderList.push({
           sortY: y + TILE - 8,
           draw: () => ctx.drawImage(fireSpr, x, y, TILE, TILE)
@@ -1341,17 +1451,33 @@
       }
     }
 
-    renderList.push({
-      sortY: player.y + 16,
-      draw: drawPlayerSprite
-    });
+    // Galline
+    for (const ch of chickens) {
+      renderList.push({
+        sortY: ch.y + 12,
+        draw: () => {
+          ctx.save();
+          const spr = ch.color === 'white' ? SPR.chickenWhite : SPR.chickenBrown;
+          if (ch.dir === 1) {
+            ctx.translate(ch.x, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(spr, -18, ch.y - 18, 36, 36);
+          } else {
+            ctx.drawImage(spr, ch.x - 18, ch.y - 18, 36, 36);
+          }
+          ctx.restore();
+        }
+      });
+    }
+
+    renderList.push({ sortY: player.y + 16, draw: drawPlayerSprite });
 
     for (const en of enemies) {
       renderList.push({
         sortY: en.y + 16,
         draw: () => {
           const hover = Math.sin(Date.now() * 0.008) * 3;
-          ctx.drawImage(SPRITES.enemy, en.x - 24, en.y - 24 + hover, 48, 48);
+          ctx.drawImage(SPR.enemy, en.x - 24, en.y - 24 + hover, 48, 48);
         }
       });
     }
@@ -1365,16 +1491,21 @@
       ctx.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
     }
 
-    // 5. Oscurità Notturna con coni di luce
+    // 5. Oscurità Notturna con coni di luce (Giocatore, Falò e Lampioni del villaggio!)
     if (isNight) {
       ctx.save();
-      ctx.fillStyle = 'rgba(8, 12, 28, 0.82)';
+      ctx.fillStyle = 'rgba(8, 12, 28, 0.80)';
       ctx.beginPath();
       ctx.rect(0, 0, canvas.width, canvas.height);
       ctx.arc(player.x, player.y, 110, 0, Math.PI * 2, true);
+
       for (const cf of objects.filter(o => o.type === 'campfire')) {
         ctx.moveTo((cf.gx + 0.5) * TILE + 165, (cf.gy + 0.5) * TILE);
         ctx.arc((cf.gx + 0.5) * TILE, (cf.gy + 0.5) * TILE, 165, 0, Math.PI * 2, true);
+      }
+      for (const lp of objects.filter(o => o.type === 'lamp')) {
+        ctx.moveTo((lp.gx + 0.5) * TILE + 115, (lp.gy + 0.5) * TILE);
+        ctx.arc((lp.gx + 0.5) * TILE, (lp.gy + 0.5) * TILE, 115, 0, Math.PI * 2, true);
       }
       ctx.fill();
       ctx.restore();
@@ -1397,7 +1528,7 @@
     requestAnimationFrame(loop);
   }
 
-  initWorld();
+  initVillage();
   loop();
 </script>
 </body>
