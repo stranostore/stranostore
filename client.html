@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmWorld Client v0.2</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+    body {
+      background: #0f172a;
+      color: #f1f5f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Barra titolo stile client desktop */
+    #client-titlebar {
+      width: 100%;
+      background: #020617;
+      border-bottom: 1px solid #334155;
+      padding: 6px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    #client-titlebar strong {
+      color: #4ade80;
+    }
+    .save-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .save-btn:hover {
+      background: #3b82f6;
+    }
+
+    /* HUD Superiore */
+    #hud-top {
+      width: 960px;
+      max-width: 99vw;
+      background: #1e252d;
+      border: 2px solid #334155;
+      border-bottom: none;
+      margin-top: 6px;
+      border-radius: 8px 8px 0 0;
+      padding: 7px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .stats-group {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .stat-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .bar-bg {
+      width: 85px;
+      height: 11px;
+      background: #0f172a;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #475569;
+    }
+    .bar-fill {
+      height: 100%;
+      transition: width 0.15s;
+    }
+    .res-group {
+      display: flex;
+      gap: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .day-badge {
+      background: #2b3544;
+      padding: 4px 10px;
+      border-radius: 6px;
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    /* Area Canvas */
+    #canvas-wrap {
+      position: relative;
+      width: 960px;
+      max-width: 99vw;
+      border: 2px solid #334155;
+      background: #2d5a27;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: crosshair;
+    }
+
+    /* Barra Strumenti e Crafting Inferiore */
+    #hud-bottom {
+      width: 960px;
+      max-width: 99vw;
+      background: #1e252d;
+      border: 2px solid #334155;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .toolbar, .crafting {
+      display: flex;
+      gap: 6px;
+    }
+    .slot-btn {
+      background: #29323d;
+      border: 2px solid #475569;
+      color: #fff;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 78px;
+    }
+    .slot-btn.active {
+      border-color: #38bdf8;
+      background: #1e3a5f;
+    }
+    .slot-btn small {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+    .craft-btn {
+      background: #3f2e21;
+      border: 2px solid #78553a;
+      color: #fde68a;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .craft-btn small {
+      font-size: 10px;
+      color: #cbd5e1;
+    }
+
+    #toast {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #f8fafc;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    #gameover-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 12, 16, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 20;
+    }
+    #gameover-overlay h2 {
+      font-size: 30px;
+      color: #ef4444;
+    }
+    #gameover-overlay button {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="client-titlebar">
+    <div>🌾 <strong>FarmWorld Client v0.2</strong> — Connesso come: <strong id="client-player-name">Ospite</strong></div>
+    <div>
+      <button class="save-btn" onclick="saveProgress(true)">💾 Salva Partita</button>
+    </div>
+  </div>
+
+  <div id="hud-top">
+    <div class="stats-group">
+      <div class="stat-box">❤️
+        <div class="bar-bg"><div id="bar-hp" class="bar-fill" style="width:100%; background:#ef4444;"></div></div>
+      </div>
+      <div class="stat-box">🍖
+        <div class="bar-bg"><div id="bar-hunger" class="bar-fill" style="width:100%; background:#f59e0b;"></div></div>
+      </div>
+      <div class="stat-box">⚡
+        <div class="bar-bg"><div id="bar-energy" class="bar-fill" style="width:100%; background:#38bdf8;"></div></div>
+      </div>
+    </div>
+
+    <div class="res-group">
+      <span>🪵 <span id="res-wood">0</span></span>
+      <span>🪨 <span id="res-stone">0</span></span>
+      <span>🌱 <span id="res-seeds">4</span></span>
+      <span>🍎 <span id="res-food">2</span></span>
+    </div>
+
+    <div class="day-badge" id="day-display">☀️ Giorno 1</div>
+  </div>
+
+  <div id="canvas-wrap">
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
+    <div id="toast">Usa WASD per muoverti e Clicca per raccogliere/coltivare</div>
+    <div id="gameover-overlay">
+      <h2>Sei stato sopraffatto!</h2>
+      <p id="gameover-stats">Sei sopravvissuto fino al Giorno 1.</p>
+      <button onclick="resetGame()">Ricomincia Partita</button>
+    </div>
+  </div>
+
+  <div id="hud-bottom">
+    <div class="toolbar">
+      <button class="slot-btn active" id="tool-0" onclick="selectTool(0)">🪓 Ascia<small>[1] Raccogli</small></button>
+      <button class="slot-btn" id="tool-1" onclick="selectTool(1)">⛏️ Zappa<small>[2] Ara terra</small></button>
+      <button class="slot-btn" id="tool-2" onclick="selectTool(2)">🌱 Semi<small>[3] Pianta</small></button>
+      <button class="slot-btn" id="tool-3" onclick="selectTool(3)">💧 Annaffia<small>[4] Crescita</small></button>
+      <button class="slot-btn" id="tool-4" onclick="selectTool(4)">🍎 Mangia<small>[5] +Fame/Vita</small></button>
+    </div>
+
+    <div class="crafting">
+      <button class="craft-btn" onclick="craftCampfire()">🔥 Falò<small>5🪵 3🪨</small></button>
+      <button class="craft-btn" onclick="craftFence()">🚧 Staccionata<small>3🪵</small></button>
+      <button class="craft-btn" onclick="upgradeTool()">⬆️ Migliora<small>10🪵 8🪨</small></button>
+    </div>
+  </div>
+
+<script>
+  // Verifica sessione utente dal portale
+  const currentKey = localStorage.getItem('farmworld_current_user');
+  const usersDB = JSON.parse(localStorage.getItem('farmworld_users') || '{}');
+  const currentUser = currentKey ? usersDB[currentKey] : null;
+
+  if (!currentUser) {
+    alert('Devi prima effettuare il login dal portale!');
+    window.location.href = 'index.html';
+  }
+
+  const playerName = currentUser ? currentUser.username : 'Ospite';
+  document.getElementById('client-player-name').textContent = playerName;
+
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const TILE = 40;
+  const COLS = 24;
+  const ROWS = 13;
+
+  let map = [];
+  let objects = [];
+  let enemies = [];
+  let floatingTexts = [];
+
+  const keys = {};
+  let mouse = { x: 0, y: 0, gx: -1, gy: -1 };
+  let toastTimeout = null;
+
+  const savedData = (currentUser && currentUser.save) ? currentUser.save : {
+    day: 1, wood: 0, stone: 0, seeds: 4, food: 2, toolLevel: 1
+  };
+
+  const player = {
+    x: 480,
+    y: 260,
+    speed: 2.6,
+    hp: 100,
+    hunger: 100,
+    energy: 100,
+    wood: savedData.wood,
+    stone: savedData.stone,
+    seeds: savedData.seeds,
+    food: savedData.food,
+    tool: 0,
+    toolLevel: savedData.toolLevel || 1,
+    swingTimer: 0
+  };
+
+  let gameTime = 0;
+  const DAY_LENGTH = 3600;
+  let dayCount = savedData.day || 1;
+  let isNight = false;
+  let isGameOver = false;
+
+  function saveProgress(manual = false) {
+    if (!currentKey) return;
+    const db = JSON.parse(localStorage.getItem('farmworld_users') || '{}');
+    if (db[currentKey]) {
+      db[currentKey].save = {
+        day: dayCount,
+        wood: player.wood,
+        stone: player.stone,
+        seeds: player.seeds,
+        food: player.food,
+        toolLevel: player.toolLevel
+      };
+      localStorage.setItem('farmworld_users', JSON.stringify(db));
+      if (manual) showToast('💾 Progressi salvati sul tuo profilo!');
+    }
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.opacity = 1;
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => { el.style.opacity = 0; }, 2200);
+  }
+
+  function addFloatingText(x, y, text, color = '#fff') {
+    floatingTexts.push({ x, y, text, color, life: 55 });
+  }
+
+  function initWorld() {
+    map = [];
+    objects = [];
+    enemies = [];
+    floatingTexts = [];
+
+    for (let r = 0; r < ROWS; r++) {
+      const row = [];
+      for (let c = 0; c < COLS; c++) {
+        if (c >= 18 && c <= 21 && r >= 8 && r <= 10) row.push(1);
+        else row.push(0);
+      }
+      map.push(row);
+    }
+
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        if (map[r][c] === 1) continue;
+        if (Math.abs(c - 12) <= 2 && Math.abs(r - 6) <= 2) continue;
+        const rand = Math.random();
+        if (rand < 0.14) objects.push({ gx: c, gy: r, type: 'tree', hp: 3 });
+        else if (rand < 0.21) objects.push({ gx: c, gy: r, type: 'rock', hp: 3 });
+        else if (rand < 0.26) objects.push({ gx: c, gy: r, type: 'berry', ripe: true, timer: 0 });
+      }
+    }
+  }
+
+  function resetGame() {
+    player.x = 480;
+    player.y = 260;
+    player.hp = 100;
+    player.hunger = 100;
+    player.energy = 100;
+    player.wood = 0;
+    player.stone = 0;
+    player.seeds = 4;
+    player.food = 2;
+    player.toolLevel = 1;
+    gameTime = 0;
+    dayCount = 1;
+    isNight = false;
+    isGameOver = false;
+    saveProgress(false);
+    document.getElementById('gameover-overlay').style.display = 'none';
+    selectTool(0);
+    initWorld();
+  }
+
+  function selectTool(index) {
+    player.tool = index;
+    for (let i = 0; i < 5; i++) {
+      document.getElementById('tool-' + i).classList.toggle('active', i === index);
+    }
+    if (index === 4) eatFood();
+  }
+
+  function eatFood() {
+    if (player.food <= 0) return showToast('Non hai cibo! Raccogli bacche o coltiva.');
+    player.food--;
+    player.hunger = Math.min(100, player.hunger + 30);
+    player.hp = Math.min(100, player.hp + 15);
+    player.energy = Math.min(100, player.energy + 25);
+    addFloatingText(player.x, player.y - 20, '+30 Fame  +15 Vita', '#4ade80');
+  }
+
+  function getObjAt(gx, gy) {
+    return objects.find(o => o.gx === gx && o.gy === gy);
+  }
+
+  function isSolidAt(px, py) {
+    const gx = Math.floor(px / TILE);
+    const gy = Math.floor(py / TILE);
+    if (gx < 0 || gx >= COLS || gy < 0 || gy >= ROWS) return true;
+    if (map[gy][gx] === 1) return true;
+    const obj = getObjAt(gx, gy);
+    return obj && (obj.type === 'tree' || obj.type === 'rock' || obj.type === 'fence');
+  }
+
+  function craftCampfire() {
+    if (player.wood < 5 || player.stone < 3) return showToast('Servono 5 Legno e 3 Pietra!');
+    const gx = Math.floor(player.x / TILE);
+    const gy = Math.floor(player.y / TILE);
+    if (getObjAt(gx, gy) || map[gy][gx] === 1) return showToast('Spostati su una casella libera.');
+    player.wood -= 5;
+    player.stone -= 3;
+    objects.push({ gx, gy, type: 'campfire', fuel: 3600 });
+    showToast('Falò acceso!');
+  }
+
+  function craftFence() {
+    if (player.wood < 3) return showToast('Servono 3 Legno!');
+    const gx = mouse.gx >= 0 ? mouse.gx : Math.floor(player.x / TILE);
+    const gy = mouse.gy >= 0 ? mouse.gy : Math.floor(player.y / TILE);
+    const dist = Math.hypot((gx + 0.5) * TILE - player.x, (gy + 0.5) * TILE - player.y);
+    if (dist > 85 || getObjAt(gx, gy) || map[gy][gx] === 1) return showToast('Punta una casella libera vicina.');
+    player.wood -= 3;
+    objects.push({ gx, gy, type: 'fence', hp: 5 });
+  }
+
+  function upgradeTool() {
+    if (player.toolLevel >= 2) return showToast('Attrezzi già al massimo!');
+    if (player.wood < 10 || player.stone < 8) return showToast('Servono 10 Legno e 8 Pietra!');
+    player.wood -= 10;
+    player.stone -= 8;
+    player.toolLevel = 2;
+    showToast('Attrezzi potenziati!');
+  }
+
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = (e.clientX - rect.left) * (canvas.width / rect.width);
+    mouse.y = (e.clientY - rect.top) * (canvas.height / rect.height);
+    mouse.gx = Math.floor(mouse.x / TILE);
+    mouse.gy = Math.floor(mouse.y / TILE);
+  });
+
+  canvas.addEventListener('mousedown', () => {
+    if (isGameOver) return;
+    player.swingTimer = 12;
+
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const en = enemies[i];
+      if (Math.hypot(en.x - mouse.x, en.y - mouse.y) < 35 &&
+          Math.hypot(en.x - player.x, en.y - player.y) < 85) {
+        en.hp -= player.toolLevel;
+        addFloatingText(en.x, en.y - 15, `-${player.toolLevel}`, '#ef4444');
+        if (en.hp <= 0) {
+          enemies.splice(i, 1);
+          player.food++;
+          addFloatingText(en.x, en.y, '+1 Cibo', '#4ade80');
+        }
+        return;
+      }
+    }
+
+    const gx = mouse.gx;
+    const gy = mouse.gy;
+    if (gx < 0 || gx >= COLS || gy < 0 || gy >= ROWS) return;
+
+    const tileCenterX = (gx + 0.5) * TILE;
+    const tileCenterY = (gy + 0.5) * TILE;
+    if (Math.hypot(tileCenterX - player.x, tileCenterY - player.y) > 85) {
+      return showToast('Troppo lontano!');
+    }
+
+    const obj = getObjAt(gx, gy);
+    const tileType = map[gy][gx];
+
+    if (player.tool === 0) {
+      if (obj && obj.type === 'tree') {
+        if (player.energy < 4) return showToast('Troppo stanco!');
+        player.energy -= 4;
+        obj.hp -= player.toolLevel;
+        if (obj.hp <= 0) {
+          objects = objects.filter(o => o !== obj);
+          const gain = 2 + player.toolLevel;
+          player.wood += gain;
+          if (Math.random() < 0.4) player.seeds++;
+          addFloatingText(tileCenterX, tileCenterY, `+${gain} Legno`, '#a3e635');
+        }
+      } else if (obj && obj.type === 'rock') {
+        if (player.energy < 5) return showToast('Troppo stanco!');
+        player.energy -= 5;
+        obj.hp -= player.toolLevel;
+        if (obj.hp <= 0) {
+          objects = objects.filter(o => o !== obj);
+          const gain = 2 + player.toolLevel;
+          player.stone += gain;
+          addFloatingText(tileCenterX, tileCenterY, `+${gain} Pietra`, '#cbd5e1');
+        }
+      } else if (obj && obj.type === 'berry' && obj.ripe) {
+        obj.ripe = false;
+        obj.timer = 1200;
+        player.food += 2;
+        addFloatingText(tileCenterX, tileCenterY, '+2 Bacche', '#f43f5e');
+      } else if (obj && obj.type === 'crop' && obj.stage >= 3) {
+        objects = objects.filter(o => o !== obj);
+        map[gy][gx] = 2;
+        player.food += 3;
+        player.seeds += 2;
+        addFloatingText(tileCenterX, tileCenterY, '+3 Raccolto +2 Semi', '#4ade80');
+      }
+    } else if (player.tool === 1 && tileType === 0 && !obj) {
+      if (player.energy < 3) return showToast('Troppo stanco!');
+      player.energy -= 3;
+      map[gy][gx] = 2;
+    } else if (player.tool === 2 && (tileType === 2 || tileType === 3) && !obj) {
+      if (player.seeds <= 0) return showToast('Non hai semi!');
+      player.seeds--;
+      objects.push({ gx, gy, type: 'crop', stage: 0, growth: 0 });
+    } else if (player.tool === 3 && (tileType === 2 || tileType === 3)) {
+      map[gy][gx] = 3;
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    keys[e.key.toLowerCase()] = true;
+    if (['1','2','3','4','5'].includes(e.key)) selectTool(Number(e.key) - 1);
+  });
+  window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+
+  function spawnNightEnemy() {
+    const edge = Math.floor(Math.random() * 4);
+    let x = 20, y = 20;
+    if (edge === 0) { x = Math.random() * canvas.width; y = 10; }
+    if (edge === 1) { x = Math.random() * canvas.width; y = canvas.height - 10; }
+    if (edge === 2) { x = 10; y = Math.random() * canvas.height; }
+    if (edge === 3) { x = canvas.width - 10; y = Math.random() * canvas.height; }
+    enemies.push({ x, y, hp: 3, speed: 1.15, attackCooldown: 0 });
+  }
+
+  function update() {
+    if (isGameOver) return;
+
+    let dx = 0, dy = 0;
+    if (keys['w'] || keys['arrowup']) dy -= 1;
+    if (keys['s'] || keys['arrowdown']) dy += 1;
+    if (keys['a'] || keys['arrowleft']) dx -= 1;
+    if (keys['d'] || keys['arrowright']) dx += 1;
+
+    if (dx !== 0 || dy !== 0) {
+      const len = Math.hypot(dx, dy);
+      dx = (dx / len) * player.speed;
+      dy = (dy / len) * player.speed;
+      if (!isSolidAt(player.x + dx, player.y)) player.x = Math.max(16, Math.min(canvas.width - 16, player.x + dx));
+      if (!isSolidAt(player.x, player.y + dy)) player.y = Math.max(16, Math.min(canvas.height - 16, player.y + dy));
+    }
+
+    if (player.swingTimer > 0) player.swingTimer--;
+
+    gameTime++;
+    if (gameTime >= DAY_LENGTH) {
+      gameTime = 0;
+      dayCount++;
+      enemies = [];
+      saveProgress(false); // Salvataggio automatico a ogni nuovo giorno
+      showToast(`☀️ Giorno ${dayCount} — Partita salvata!`);
+    }
+    const wasNight = isNight;
+    isNight = gameTime > DAY_LENGTH * 0.65;
+    if (!wasNight && isNight) showToast('🌙 Cala la notte!');
+
+    if (isNight && enemies.length < 2 + dayCount && Math.random() < 0.012) spawnNightEnemy();
+
+    player.hunger = Math.max(0, player.hunger - 0.012);
+    if (player.hunger === 0) player.hp = Math.max(0, player.hp - 0.05);
+    else if (player.hunger > 70 && player.hp < 100) player.hp = Math.min(100, player.hp + 0.01);
+    player.energy = Math.min(100, player.energy + 0.025);
+
+    for (let i = objects.length - 1; i >= 0; i--) {
+      const o = objects[i];
+      if (o.type === 'berry' && !o.ripe) {
+        if (--o.timer <= 0) o.ripe = true;
+      } else if (o.type === 'crop' && o.stage < 3) {
+        const watered = map[o.gy][o.gx] === 3;
+        o.growth += watered ? 2.2 : 0.6;
+        if (o.growth >= 400) {
+          o.growth = 0;
+          o.stage++;
+          if (watered) map[o.gy][o.gx] = 2;
+        }
+      } else if (o.type === 'campfire' && --o.fuel <= 0) {
+        objects.splice(i, 1);
+      }
+    }
+
+    const campfires = objects.filter(o => o.type === 'campfire');
+    for (const en of enemies) {
+      const tx = player.x - en.x;
+      const ty = player.y - en.y;
+      const distPlayer = Math.hypot(tx, ty) || 1;
+      let repelled = false;
+      for (const cf of campfires) {
+        const cfx = (cf.gx + 0.5) * TILE;
+        const cfy = (cf.gy + 0.5) * TILE;
+        const dCamp = Math.hypot(en.x - cfx, en.y - cfy);
+        if (dCamp < 120) {
+          en.x += ((en.x - cfx) / (dCamp || 1)) * 1.5;
+          en.y += ((en.y - cfy) / (dCamp || 1)) * 1.5;
+          repelled = true;
+        }
+      }
+      if (!repelled) {
+        const vx = (tx / distPlayer) * en.speed;
+        const vy = (ty / distPlayer) * en.speed;
+        if (!isSolidAt(en.x + vx, en.y)) en.x += vx;
+        if (!isSolidAt(en.x, en.y + vy)) en.y += vy;
+      }
+      if (en.attackCooldown > 0) en.attackCooldown--;
+      if (distPlayer < 26 && en.attackCooldown === 0) {
+        player.hp = Math.max(0, player.hp - 12);
+        en.attackCooldown = 60;
+        addFloatingText(player.x, player.y - 20, '-12 Vita!', '#ef4444');
+      }
+    }
+
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      floatingTexts[i].y -= 0.4;
+      if (--floatingTexts[i].life <= 0) floatingTexts.splice(i, 1);
+    }
+
+    if (player.hp <= 0) {
+      isGameOver = true;
+      document.getElementById('gameover-stats').textContent = `Sei sopravvissuto fino al Giorno ${dayCount}.`;
+      document.getElementById('gameover-overlay').style.display = 'flex';
+    }
+
+    document.getElementById('bar-hp').style.width = player.hp + '%';
+    document.getElementById('bar-hunger').style.width = player.hunger + '%';
+    document.getElementById('bar-energy').style.width = player.energy + '%';
+    document.getElementById('res-wood').textContent = player.wood;
+    document.getElementById('res-stone').textContent = player.stone;
+    document.getElementById('res-seeds').textContent = player.seeds;
+    document.getElementById('res-food').textContent = player.food;
+    document.getElementById('day-display').textContent = isNight ? `🌙 Notte ${dayCount}` : `☀️ Giorno ${dayCount}`;
+  }
+
+  function draw() {
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const t = map[r][c];
+        ctx.fillStyle = t === 0 ? ((r + c) % 2 === 0 ? '#3a6b35' : '#356330')
+          : t === 1 ? '#2563eb' : t === 2 ? '#78350f' : '#451a03';
+        ctx.fillRect(c * TILE, r * TILE, TILE, TILE);
+      }
+    }
+
+    for (const o of objects) {
+      const x = o.gx * TILE, y = o.gy * TILE;
+      const cx = x + TILE / 2, cy = y + TILE / 2;
+      if (o.type === 'tree') {
+        ctx.fillStyle = '#5c3a21'; ctx.fillRect(cx - 5, cy, 10, 16);
+        ctx.fillStyle = '#15803d'; ctx.beginPath(); ctx.arc(cx, cy - 4, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(cx - 4, cy - 8, 10, 0, Math.PI * 2); ctx.fill();
+      } else if (o.type === 'rock') {
+        ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(cx, cy + 4, 14, 0, Math.PI * 2); ctx.fill();
+      } else if (o.type === 'berry') {
+        ctx.fillStyle = '#166534'; ctx.beginPath(); ctx.arc(cx, cy + 4, 12, 0, Math.PI * 2); ctx.fill();
+        if (o.ripe) {
+          ctx.fillStyle = '#f43f5e'; ctx.beginPath();
+          ctx.arc(cx - 4, cy + 2, 3, 0, Math.PI * 2);
+          ctx.arc(cx + 4, cy + 4, 3, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (o.type === 'crop') {
+        const sizes = [4, 8, 12, 16];
+        const colors = ['#a3e635', '#84cc16', '#eab308', '#f97316'];
+        ctx.fillStyle = colors[o.stage]; ctx.beginPath(); ctx.arc(cx, cy + 2, sizes[o.stage], 0, Math.PI * 2); ctx.fill();
+      } else if (o.type === 'fence') {
+        ctx.fillStyle = '#92400e'; ctx.fillRect(x + 4, y + 10, TILE - 8, 20);
+      } else if (o.type === 'campfire') {
+        ctx.fillStyle = '#57534e'; ctx.beginPath(); ctx.arc(cx, cy + 4, 12, 0, Math.PI * 2); ctx.fill();
+        const flicker = Math.sin(Date.now() * 0.02) * 3;
+        ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(cx, cy, 9 + flicker, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    if (mouse.gx >= 0 && mouse.gx < COLS && mouse.gy >= 0 && mouse.gy < ROWS) {
+      const dist = Math.hypot((mouse.gx + 0.5) * TILE - player.x, (mouse.gy + 0.5) * TILE - player.y);
+      ctx.strokeStyle = dist <= 85 ? 'rgba(255,255,255,0.7)' : 'rgba(239,68,68,0.45)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(mouse.gx * TILE + 1, mouse.gy * TILE + 1, TILE - 2, TILE - 2);
+    }
+
+    // Giocatore + Nome sopra la testa
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.beginPath(); ctx.ellipse(player.x, player.y + 12, 12, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.arc(player.x, player.y, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath(); ctx.arc(player.x, player.y - 6, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Etichetta Nome Utente
+    ctx.font = 'bold 11px Segoe UI, sans-serif';
+    const nw = ctx.measureText(playerName).width;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+    ctx.fillRect(player.x - nw / 2 - 4, player.y - 34, nw + 8, 15);
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.fillText(playerName, player.x, player.y - 23);
+
+    if (player.swingTimer > 0) {
+      ctx.strokeStyle = player.toolLevel === 2 ? '#38bdf8' : '#e2e8f0';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(player.x, player.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+    }
+
+    for (const en of enemies) {
+      ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.arc(en.x, en.y, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(en.x - 6, en.y - 4, 4, 4); ctx.fillRect(en.x + 2, en.y - 4, 4, 4);
+    }
+
+    if (isNight) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(5, 8, 20, 0.84)';
+      ctx.beginPath();
+      ctx.rect(0, 0, canvas.width, canvas.height);
+      ctx.arc(player.x, player.y, 95, 0, Math.PI * 2, true);
+      for (const cf of objects.filter(o => o.type === 'campfire')) {
+        ctx.moveTo((cf.gx + 0.5) * TILE + 150, (cf.gy + 0.5) * TILE);
+        ctx.arc((cf.gx + 0.5) * TILE, (cf.gy + 0.5) * TILE, 150, 0, Math.PI * 2, true);
+      }
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.font = 'bold 13px Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    for (const ft of floatingTexts) {
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, ft.x, ft.y);
+    }
+  }
+
+  function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  initWorld();
+  loop();
+</script>
+</body>
+</html>
